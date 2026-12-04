@@ -1,0 +1,12 @@
+from_latest_tag = false
+ignore_merge_commits = true
+branch_whitelist = ["main"]
+tag_prefix = "v"
+
+[git_hooks.commit-msg]
+script = """#!/bin/sh
+cog verify --file "$1" || exit $?
+cargo fmt --all --check || exit $?
+cargo clippy --lib -- -D warnings || exit $?
+cargo clippy --tests -- -D warnings || exit $?
+"""

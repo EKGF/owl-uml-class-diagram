@@ -1,0 +1,23 @@
+[package]
+name = "owl-uml-class-diagram"
+description = "Typed UML class neighbourhoods computed from OWL/RDF triples"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+keywords = ["owl", "rdf", "uml", "ontology", "diagram"]
+categories = ["visualization", "data-structures"]
+
+[dependencies]
+oxrdf.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true
+
+# oxrdf draws random blank-node identifiers; browsers supply the entropy.
+[target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dependencies]
+getrandom = { version = "0.3", features = ["wasm_js"] }
