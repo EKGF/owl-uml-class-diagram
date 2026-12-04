@@ -43,6 +43,9 @@ fn gallery_classes_match_grapharch() -> Result<()> {
     let mut compared = 0;
     for gallery in std::fs::read_dir(&root)? {
         let directory = gallery?.path();
+        if !directory.is_dir() {
+            continue;
+        }
         let input = std::fs::read_to_string(directory.join("input.nt"))?;
         let options = options(&directory)?;
         for entry in std::fs::read_dir(&directory)? {
