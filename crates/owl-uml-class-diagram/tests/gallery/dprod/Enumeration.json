@@ -1,0 +1,15 @@
+{
+  "description": "UML class diagram of enumeration. enumeration is a class.",
+  "diagram": {
+    "edges": [],
+    "focus": {
+      "id": "https://www.omg.org/spec/DPROD/dprod/Enumeration",
+      "kind": "Class",
+      "label": "enumeration",
+      "link": "https://www.omg.org/spec/DPROD/dprod/Enumeration"
+    },
+    "limited": false
+  },
+  "focus": "https://www.omg.org/spec/DPROD/dprod/Enumeration",
+  "source": "@startuml\n!pragma layout smetana\nallowmixing\nleft to right direction\nhide empty members\nhide circle\nskinparam shadowing false\nskinparam backgroundColor transparent\nskinparam defaultFontName Arial\nskinparam defaultFontSize 14\nskinparam ArrowColor #68758A\nskinparam nodesep 30\nskinparam ranksep 45\nclass \"enumeration\" as n0 [[./owl-uml-node/n0]] #E9EDFF {\n}\n@enduml\n"
+}

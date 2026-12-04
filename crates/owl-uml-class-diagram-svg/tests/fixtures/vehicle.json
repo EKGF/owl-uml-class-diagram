@@ -1,208 +1,210 @@
 {
-  "schema": 1,
-  "focus": {
-    "id": "https://example.org/fleet#Vehicle",
-    "label": "Vehicle",
-    "kind": "Class",
-    "link": "#Vehicle"
-  },
-  "edges": [
-    {
-      "from": {
-        "id": "https://example.org/fleet#Vehicle",
-        "label": "Vehicle",
-        "kind": "Class",
-        "link": "#Vehicle"
-      },
-      "relation": "subClassOf",
-      "predicate": "http://www.w3.org/2000/01/rdf-schema#subClassOf",
-      "to": {
-        "id": "https://example.org/assets#Asset",
-        "label": "Asset (assets:Asset)",
-        "kind": "Resource",
-        "link": null,
-        "imported": true
-      }
+  "schema": 2,
+  "diagram": {
+    "focus": {
+      "id": "https://example.org/fleet#Vehicle",
+      "label": "Vehicle",
+      "kind": "Class",
+      "link": "#Vehicle"
     },
-    {
-      "from": {
-        "id": "https://example.org/fleet#Car",
-        "label": "Car",
-        "kind": "Class",
-        "link": "#Car"
+    "edges": [
+      {
+        "from": {
+          "id": "https://example.org/fleet#Vehicle",
+          "label": "Vehicle",
+          "kind": "Class",
+          "link": "#Vehicle"
+        },
+        "relation": "subClassOf",
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+        "to": {
+          "id": "https://example.org/assets#Asset",
+          "label": "Asset (assets:Asset)",
+          "kind": "Resource",
+          "link": null,
+          "imported": true
+        }
       },
-      "relation": "subClassOf",
-      "predicate": "http://www.w3.org/2000/01/rdf-schema#subClassOf",
-      "to": {
-        "id": "https://example.org/fleet#Vehicle",
-        "label": "Vehicle",
-        "kind": "Class",
-        "link": "#Vehicle"
-      }
-    },
-    {
-      "from": {
-        "id": "https://example.org/fleet#Truck",
-        "label": "Truck",
-        "kind": "Class",
-        "link": "#Truck"
+      {
+        "from": {
+          "id": "https://example.org/fleet#Car",
+          "label": "Car",
+          "kind": "Class",
+          "link": "#Car"
+        },
+        "relation": "subClassOf",
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+        "to": {
+          "id": "https://example.org/fleet#Vehicle",
+          "label": "Vehicle",
+          "kind": "Class",
+          "link": "#Vehicle"
+        }
       },
-      "relation": "subClassOf",
-      "predicate": "http://www.w3.org/2000/01/rdf-schema#subClassOf",
-      "to": {
-        "id": "https://example.org/fleet#Vehicle",
-        "label": "Vehicle",
-        "kind": "Class",
-        "link": "#Vehicle"
-      }
-    },
-    {
-      "from": {
-        "id": "https://example.org/fleet#Car",
-        "label": "Car",
-        "kind": "Class",
-        "link": "#Car"
+      {
+        "from": {
+          "id": "https://example.org/fleet#Truck",
+          "label": "Truck",
+          "kind": "Class",
+          "link": "#Truck"
+        },
+        "relation": "subClassOf",
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+        "to": {
+          "id": "https://example.org/fleet#Vehicle",
+          "label": "Vehicle",
+          "kind": "Class",
+          "link": "#Vehicle"
+        }
       },
-      "relation": "disjointWith",
-      "predicate": "http://www.w3.org/2002/07/owl#disjointWith",
-      "to": {
-        "id": "https://example.org/fleet#Truck",
-        "label": "Truck",
-        "kind": "Class",
-        "link": "#Truck"
-      }
-    },
-    {
-      "from": {
-        "id": "https://example.org/fleet#Vehicle",
-        "label": "Vehicle",
-        "kind": "Class",
-        "link": "#Vehicle"
+      {
+        "from": {
+          "id": "https://example.org/fleet#Car",
+          "label": "Car",
+          "kind": "Class",
+          "link": "#Car"
+        },
+        "relation": "disjointWith",
+        "predicate": "http://www.w3.org/2002/07/owl#disjointWith",
+        "to": {
+          "id": "https://example.org/fleet#Truck",
+          "label": "Truck",
+          "kind": "Class",
+          "link": "#Truck"
+        }
       },
-      "relation": "equivalentClass",
-      "predicate": "http://www.w3.org/2002/07/owl#equivalentClass",
-      "to": {
-        "id": "https://example.org/fleet#Conveyance",
-        "label": "Conveyance",
-        "kind": "Class",
-        "link": "#Conveyance"
-      }
-    },
-    {
-      "from": {
-        "id": "https://example.org/fleet#hasOwner",
-        "label": "has owner",
-        "kind": "Object property",
-        "link": "#hasOwner"
+      {
+        "from": {
+          "id": "https://example.org/fleet#Vehicle",
+          "label": "Vehicle",
+          "kind": "Class",
+          "link": "#Vehicle"
+        },
+        "relation": "equivalentClass",
+        "predicate": "http://www.w3.org/2002/07/owl#equivalentClass",
+        "to": {
+          "id": "https://example.org/fleet#Conveyance",
+          "label": "Conveyance",
+          "kind": "Class",
+          "link": "#Conveyance"
+        }
       },
-      "relation": "domain",
-      "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
-      "to": {
-        "id": "https://example.org/fleet#Vehicle",
-        "label": "Vehicle",
-        "kind": "Class",
-        "link": "#Vehicle"
-      }
-    },
-    {
-      "from": {
-        "id": "https://example.org/fleet#hasOwner",
-        "label": "has owner",
-        "kind": "Object property",
-        "link": "#hasOwner"
+      {
+        "from": {
+          "id": "https://example.org/fleet#hasOwner",
+          "label": "has owner",
+          "kind": "Object property",
+          "link": "#hasOwner"
+        },
+        "relation": "domain",
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "to": {
+          "id": "https://example.org/fleet#Vehicle",
+          "label": "Vehicle",
+          "kind": "Class",
+          "link": "#Vehicle"
+        }
       },
-      "relation": "range",
-      "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
-      "to": {
-        "id": "https://example.org/people#Person",
-        "label": "Person (people:Person)",
-        "kind": "Resource",
-        "link": null,
-        "imported": true
-      }
-    },
-    {
-      "from": {
-        "id": "https://example.org/fleet#vin",
-        "label": "vehicle identification number",
-        "kind": "Datatype property",
-        "link": "#vin"
+      {
+        "from": {
+          "id": "https://example.org/fleet#hasOwner",
+          "label": "has owner",
+          "kind": "Object property",
+          "link": "#hasOwner"
+        },
+        "relation": "range",
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+        "to": {
+          "id": "https://example.org/people#Person",
+          "label": "Person (people:Person)",
+          "kind": "Resource",
+          "link": null,
+          "imported": true
+        }
       },
-      "relation": "domain",
-      "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
-      "to": {
-        "id": "https://example.org/fleet#Vehicle",
-        "label": "Vehicle",
-        "kind": "Class",
-        "link": "#Vehicle"
-      }
-    },
-    {
-      "from": {
-        "id": "https://example.org/fleet#vin",
-        "label": "vehicle identification number",
-        "kind": "Datatype property",
-        "link": "#vin"
+      {
+        "from": {
+          "id": "https://example.org/fleet#vin",
+          "label": "vehicle identification number",
+          "kind": "Datatype property",
+          "link": "#vin"
+        },
+        "relation": "domain",
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "to": {
+          "id": "https://example.org/fleet#Vehicle",
+          "label": "Vehicle",
+          "kind": "Class",
+          "link": "#Vehicle"
+        }
       },
-      "relation": "range",
-      "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
-      "to": {
-        "id": "http://www.w3.org/2001/XMLSchema#string",
-        "label": "string",
-        "kind": "Resource",
-        "link": null,
-        "datatype": true
-      }
-    },
-    {
-      "from": {
-        "id": "https://example.org/fleet#builtOn",
-        "label": "built on",
-        "kind": "Datatype property",
-        "link": "#builtOn"
+      {
+        "from": {
+          "id": "https://example.org/fleet#vin",
+          "label": "vehicle identification number",
+          "kind": "Datatype property",
+          "link": "#vin"
+        },
+        "relation": "range",
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+        "to": {
+          "id": "http://www.w3.org/2001/XMLSchema#string",
+          "label": "string",
+          "kind": "Resource",
+          "link": null,
+          "datatype": true
+        }
       },
-      "relation": "domain",
-      "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
-      "to": {
-        "id": "https://example.org/fleet#Vehicle",
-        "label": "Vehicle",
-        "kind": "Class",
-        "link": "#Vehicle"
-      }
-    },
-    {
-      "from": {
-        "id": "https://example.org/fleet#builtOn",
-        "label": "built on",
-        "kind": "Datatype property",
-        "link": "#builtOn"
+      {
+        "from": {
+          "id": "https://example.org/fleet#builtOn",
+          "label": "built on",
+          "kind": "Datatype property",
+          "link": "#builtOn"
+        },
+        "relation": "domain",
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "to": {
+          "id": "https://example.org/fleet#Vehicle",
+          "label": "Vehicle",
+          "kind": "Class",
+          "link": "#Vehicle"
+        }
       },
-      "relation": "range",
-      "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
-      "to": {
-        "id": "http://www.w3.org/2001/XMLSchema#date",
-        "label": "date",
-        "kind": "Resource",
-        "link": null,
-        "datatype": true
-      }
-    },
-    {
-      "from": {
-        "id": "https://example.org/fleet#registeredIn",
-        "label": "registered in",
-        "kind": "Object property",
-        "link": "#registeredIn"
+      {
+        "from": {
+          "id": "https://example.org/fleet#builtOn",
+          "label": "built on",
+          "kind": "Datatype property",
+          "link": "#builtOn"
+        },
+        "relation": "range",
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+        "to": {
+          "id": "http://www.w3.org/2001/XMLSchema#date",
+          "label": "date",
+          "kind": "Resource",
+          "link": null,
+          "datatype": true
+        }
       },
-      "relation": "range",
-      "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
-      "to": {
-        "id": "https://example.org/fleet#Country",
-        "label": "Country",
-        "kind": "Class",
-        "link": "#Country"
+      {
+        "from": {
+          "id": "https://example.org/fleet#registeredIn",
+          "label": "registered in",
+          "kind": "Object property",
+          "link": "#registeredIn"
+        },
+        "relation": "range",
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+        "to": {
+          "id": "https://example.org/fleet#Country",
+          "label": "Country",
+          "kind": "Class",
+          "link": "#Country"
+        }
       }
-    }
-  ],
-  "limited": false
+    ],
+    "limited": false
+  }
 }

@@ -1,0 +1,64 @@
+{
+  "description": "UML class diagram of Authority publishing role. Authority is a class. Authority publishing role is a class. Organization category is a class. Authority is associated with Authority publishing role by Publishing role. Organization category and Authority publishing role are disjoint.",
+  "diagram": {
+    "edges": [
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-governance#OrganizationCategory",
+          "kind": "Class",
+          "label": "Organization category",
+          "link": "https://ekgf.org/ontology/artifact-governance#OrganizationCategory"
+        },
+        "predicate": "http://www.w3.org/2002/07/owl#disjointWith",
+        "relation": "owl:disjointWith",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-governance#AuthorityPublishingRole",
+          "kind": "Class",
+          "label": "Authority publishing role",
+          "link": "https://ekgf.org/ontology/artifact-governance#AuthorityPublishingRole"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-governance#publishingRole",
+          "kind": "Object property",
+          "label": "Publishing role",
+          "link": "https://ekgf.org/ontology/artifact-governance#publishingRole"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "relation": "rdfs:domain",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-governance#Authority",
+          "kind": "Class",
+          "label": "Authority",
+          "link": "https://ekgf.org/ontology/artifact-governance#Authority"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-governance#publishingRole",
+          "kind": "Object property",
+          "label": "Publishing role",
+          "link": "https://ekgf.org/ontology/artifact-governance#publishingRole"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+        "relation": "rdfs:range",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-governance#AuthorityPublishingRole",
+          "kind": "Class",
+          "label": "Authority publishing role",
+          "link": "https://ekgf.org/ontology/artifact-governance#AuthorityPublishingRole"
+        }
+      }
+    ],
+    "focus": {
+      "id": "https://ekgf.org/ontology/artifact-governance#AuthorityPublishingRole",
+      "kind": "Class",
+      "label": "Authority publishing role",
+      "link": "https://ekgf.org/ontology/artifact-governance#AuthorityPublishingRole"
+    },
+    "limited": false
+  },
+  "focus": "https://ekgf.org/ontology/artifact-governance#AuthorityPublishingRole",
+  "source": "@startuml\n!pragma layout smetana\nallowmixing\ntop to bottom direction\nhide empty members\nhide circle\nskinparam shadowing false\nskinparam backgroundColor transparent\nskinparam defaultFontName Arial\nskinparam defaultFontSize 14\nskinparam ArrowColor #68758A\nskinparam nodesep 30\nskinparam ranksep 45\nclass \"Authority\" as n0 [[./owl-uml-node/n0]] #FFFFFF {\n}\nclass \"Authority publishing\\nrole\" as n1 [[./owl-uml-node/n1]] #E9EDFF {\n}\nclass \"Organization category\" as n2 [[./owl-uml-node/n2]] #FFFFFF {\n}\nn0 --> n1 [[./owl-uml-node/n3]] : Publishing role\nn2 .. n1 : {disjoint}\n@enduml\n"
+}

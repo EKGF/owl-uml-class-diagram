@@ -1,0 +1,182 @@
+{
+  "description": "UML class diagram of Dependency resolution. Dependency is a class. Dependency resolution is a class. Dependency resolution has attribute load hint of type anyURI. Dependency resolution has attribute resolution branch. Dependency resolution has attribute resolution commit. Dependency resolution has attribute resolution message of type string. Dependency is associated with Dependency resolution by resolution.",
+  "diagram": {
+    "edges": [
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#loadHint",
+          "kind": "Datatype property",
+          "label": "load hint",
+          "link": "https://ekgf.org/ontology/artifact-dependency#loadHint"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "relation": "rdfs:domain",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#DependencyResolution",
+          "kind": "Class",
+          "label": "Dependency resolution",
+          "link": "https://ekgf.org/ontology/artifact-dependency#DependencyResolution"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#loadHint",
+          "kind": "Datatype property",
+          "label": "load hint",
+          "link": "https://ekgf.org/ontology/artifact-dependency#loadHint"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+        "relation": "rdfs:range",
+        "to": {
+          "datatype": true,
+          "id": "http://www.w3.org/2001/XMLSchema#anyURI",
+          "imported": true,
+          "kind": "Resource",
+          "label": "anyURI",
+          "link": "http://www.w3.org/2001/XMLSchema#anyURI"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#resolution",
+          "kind": "Object property",
+          "label": "resolution",
+          "link": "https://ekgf.org/ontology/artifact-dependency#resolution"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "relation": "rdfs:domain",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#Dependency",
+          "kind": "Class",
+          "label": "Dependency",
+          "link": "https://ekgf.org/ontology/artifact-dependency#Dependency"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#resolution",
+          "kind": "Object property",
+          "label": "resolution",
+          "link": "https://ekgf.org/ontology/artifact-dependency#resolution"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+        "relation": "rdfs:range",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#DependencyResolution",
+          "kind": "Class",
+          "label": "Dependency resolution",
+          "link": "https://ekgf.org/ontology/artifact-dependency#DependencyResolution"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#resolutionBranch",
+          "kind": "Object property",
+          "label": "resolution branch",
+          "link": "https://ekgf.org/ontology/artifact-dependency#resolutionBranch"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "relation": "rdfs:domain",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#DependencyResolution",
+          "kind": "Class",
+          "label": "Dependency resolution",
+          "link": "https://ekgf.org/ontology/artifact-dependency#DependencyResolution"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#resolutionBranch",
+          "kind": "Object property",
+          "label": "resolution branch",
+          "link": "https://ekgf.org/ontology/artifact-dependency#resolutionBranch"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+        "relation": "rdfs:range",
+        "to": {
+          "id": "http://www.w3.org/2000/01/rdf-schema#Resource",
+          "imported": true,
+          "kind": "Resource",
+          "label": "rdfs:Resource",
+          "link": "http://www.w3.org/2000/01/rdf-schema#Resource"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#resolutionCommit",
+          "kind": "Object property",
+          "label": "resolution commit",
+          "link": "https://ekgf.org/ontology/artifact-dependency#resolutionCommit"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "relation": "rdfs:domain",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#DependencyResolution",
+          "kind": "Class",
+          "label": "Dependency resolution",
+          "link": "https://ekgf.org/ontology/artifact-dependency#DependencyResolution"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#resolutionCommit",
+          "kind": "Object property",
+          "label": "resolution commit",
+          "link": "https://ekgf.org/ontology/artifact-dependency#resolutionCommit"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+        "relation": "rdfs:range",
+        "to": {
+          "id": "http://www.w3.org/2000/01/rdf-schema#Resource",
+          "imported": true,
+          "kind": "Resource",
+          "label": "rdfs:Resource",
+          "link": "http://www.w3.org/2000/01/rdf-schema#Resource"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#resolutionMessage",
+          "kind": "Datatype property",
+          "label": "resolution message",
+          "link": "https://ekgf.org/ontology/artifact-dependency#resolutionMessage"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "relation": "rdfs:domain",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#DependencyResolution",
+          "kind": "Class",
+          "label": "Dependency resolution",
+          "link": "https://ekgf.org/ontology/artifact-dependency#DependencyResolution"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#resolutionMessage",
+          "kind": "Datatype property",
+          "label": "resolution message",
+          "link": "https://ekgf.org/ontology/artifact-dependency#resolutionMessage"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+        "relation": "rdfs:range",
+        "to": {
+          "datatype": true,
+          "id": "http://www.w3.org/2001/XMLSchema#string",
+          "imported": true,
+          "kind": "Resource",
+          "label": "string",
+          "link": "http://www.w3.org/2001/XMLSchema#string"
+        }
+      }
+    ],
+    "focus": {
+      "id": "https://ekgf.org/ontology/artifact-dependency#DependencyResolution",
+      "kind": "Class",
+      "label": "Dependency resolution",
+      "link": "https://ekgf.org/ontology/artifact-dependency#DependencyResolution"
+    },
+    "limited": true
+  },
+  "focus": "https://ekgf.org/ontology/artifact-dependency#DependencyResolution",
+  "source": "@startuml\n!pragma layout smetana\nallowmixing\ntop to bottom direction\nhide empty members\nhide circle\nskinparam shadowing false\nskinparam backgroundColor transparent\nskinparam defaultFontName Arial\nskinparam defaultFontSize 14\nskinparam ArrowColor #68758A\nskinparam nodesep 30\nskinparam ranksep 45\nclass \"Dependency\" as n3 [[./owl-uml-node/n3]] #FFFFFF {\n}\nclass \"Dependency resolution\" as n4 [[./owl-uml-node/n4]] #E9EDFF {\n  {field} load hint : anyURI [[[./owl-uml-node/n5]]]\n  {field} resolution branch [[[./owl-uml-node/n7]]]\n  {field} resolution commit [[[./owl-uml-node/n8]]]\n  {field} resolution message : string [[[./owl-uml-node/n9]]]\n}\nn3 --> n4 [[./owl-uml-node/n6]] : resolution\n@enduml\n"
+}

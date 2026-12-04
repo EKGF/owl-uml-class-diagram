@@ -1,0 +1,33 @@
+{
+  "description": "UML class diagram of fibo-be:Corporations/Corporations/JointStockCompany. fibo-be:Corporations/Corporations/JointStockCompany is a class. joint stock company (fibo-be:LegalEntities/CorporateBodies/JointStockCompany) is a class. fibo-be:Corporations/Corporations/JointStockCompany and joint stock company (fibo-be:LegalEntities/CorporateBodies/JointStockCompany) are equivalent.",
+  "diagram": {
+    "edges": [
+      {
+        "from": {
+          "id": "https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/JointStockCompany",
+          "kind": "Class",
+          "label": "fibo-be:Corporations/Corporations/JointStockCompany",
+          "link": "https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/JointStockCompany"
+        },
+        "predicate": "http://www.w3.org/2002/07/owl#equivalentClass",
+        "relation": "owl:equivalentClass",
+        "to": {
+          "id": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/JointStockCompany",
+          "imported": true,
+          "kind": "Class",
+          "label": "joint stock company (fibo-be:LegalEntities/CorporateBodies/JointStockCompany)",
+          "link": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/JointStockCompany"
+        }
+      }
+    ],
+    "focus": {
+      "id": "https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/JointStockCompany",
+      "kind": "Class",
+      "label": "fibo-be:Corporations/Corporations/JointStockCompany",
+      "link": "https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/JointStockCompany"
+    },
+    "limited": false
+  },
+  "focus": "https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/JointStockCompany",
+  "source": "@startuml\n!pragma layout smetana\nallowmixing\nleft to right direction\nhide empty members\nhide circle\nskinparam shadowing false\nskinparam backgroundColor transparent\nskinparam defaultFontName Arial\nskinparam defaultFontSize 14\nskinparam ArrowColor #68758A\nskinparam nodesep 30\nskinparam ranksep 45\nclass \"fibo-be:\\nCorporations&#47;\\nCorporations&#47;\\nJointStock\\nCompany\" as n0 [[./owl-uml-node/n0]] #E9EDFF {\n}\nclass \"joint stock company\\n&#40;fibo-be:Legal\\nEntities&#47;Corporate\\nBodies&#47;Joint\\nStockCompany&#41;\" as n1 [[./owl-uml-node/n1]] #FFFFFF {\n}\nn0 .. n1 : &#171;equivalent&#187;\n@enduml\n"
+}

@@ -1,0 +1,185 @@
+{
+  "description": "UML class diagram of Authority. Authority is a class. Authority has attribute Authority acronym of type string. Authority has attribute Authority host of type string. Authority has attribute Auto-load of type boolean. Authority has attribute Base IRI of type anyURI. Organization is a class, external. Authority is associated with Organization by Community organization.",
+  "diagram": {
+    "edges": [
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-governance#authorityAcronym",
+          "kind": "Datatype property",
+          "label": "Authority acronym",
+          "link": "https://ekgf.org/ontology/artifact-governance#authorityAcronym"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "relation": "rdfs:domain",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-governance#Authority",
+          "kind": "Class",
+          "label": "Authority",
+          "link": "https://ekgf.org/ontology/artifact-governance#Authority"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-governance#authorityAcronym",
+          "kind": "Datatype property",
+          "label": "Authority acronym",
+          "link": "https://ekgf.org/ontology/artifact-governance#authorityAcronym"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+        "relation": "rdfs:range",
+        "to": {
+          "datatype": true,
+          "id": "http://www.w3.org/2001/XMLSchema#string",
+          "imported": true,
+          "kind": "Resource",
+          "label": "string",
+          "link": "http://www.w3.org/2001/XMLSchema#string"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-governance#authorityHost",
+          "kind": "Datatype property",
+          "label": "Authority host",
+          "link": "https://ekgf.org/ontology/artifact-governance#authorityHost"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "relation": "rdfs:domain",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-governance#Authority",
+          "kind": "Class",
+          "label": "Authority",
+          "link": "https://ekgf.org/ontology/artifact-governance#Authority"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-governance#authorityHost",
+          "kind": "Datatype property",
+          "label": "Authority host",
+          "link": "https://ekgf.org/ontology/artifact-governance#authorityHost"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+        "relation": "rdfs:range",
+        "to": {
+          "datatype": true,
+          "id": "http://www.w3.org/2001/XMLSchema#string",
+          "imported": true,
+          "kind": "Resource",
+          "label": "string",
+          "link": "http://www.w3.org/2001/XMLSchema#string"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-governance#autoLoad",
+          "kind": "Datatype property",
+          "label": "Auto-load",
+          "link": "https://ekgf.org/ontology/artifact-governance#autoLoad"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "relation": "rdfs:domain",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-governance#Authority",
+          "kind": "Class",
+          "label": "Authority",
+          "link": "https://ekgf.org/ontology/artifact-governance#Authority"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-governance#autoLoad",
+          "kind": "Datatype property",
+          "label": "Auto-load",
+          "link": "https://ekgf.org/ontology/artifact-governance#autoLoad"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+        "relation": "rdfs:range",
+        "to": {
+          "datatype": true,
+          "id": "http://www.w3.org/2001/XMLSchema#boolean",
+          "imported": true,
+          "kind": "Resource",
+          "label": "boolean",
+          "link": "http://www.w3.org/2001/XMLSchema#boolean"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-governance#baseIri",
+          "kind": "Datatype property",
+          "label": "Base IRI",
+          "link": "https://ekgf.org/ontology/artifact-governance#baseIri"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "relation": "rdfs:domain",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-governance#Authority",
+          "kind": "Class",
+          "label": "Authority",
+          "link": "https://ekgf.org/ontology/artifact-governance#Authority"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-governance#baseIri",
+          "kind": "Datatype property",
+          "label": "Base IRI",
+          "link": "https://ekgf.org/ontology/artifact-governance#baseIri"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+        "relation": "rdfs:range",
+        "to": {
+          "datatype": true,
+          "id": "http://www.w3.org/2001/XMLSchema#anyURI",
+          "imported": true,
+          "kind": "Resource",
+          "label": "anyURI",
+          "link": "http://www.w3.org/2001/XMLSchema#anyURI"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-governance#communityOrganization",
+          "kind": "Object property",
+          "label": "Community organization",
+          "link": "https://ekgf.org/ontology/artifact-governance#communityOrganization"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "relation": "rdfs:domain",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-governance#Authority",
+          "kind": "Class",
+          "label": "Authority",
+          "link": "https://ekgf.org/ontology/artifact-governance#Authority"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-governance#communityOrganization",
+          "kind": "Object property",
+          "label": "Community organization",
+          "link": "https://ekgf.org/ontology/artifact-governance#communityOrganization"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+        "relation": "rdfs:range",
+        "to": {
+          "id": "https://www.omg.org/spec/Commons/Organizations/Organization",
+          "imported": true,
+          "kind": "Resource",
+          "label": "Organization",
+          "link": "https://www.omg.org/spec/Commons/Organizations/Organization"
+        }
+      }
+    ],
+    "focus": {
+      "id": "https://ekgf.org/ontology/artifact-governance#Authority",
+      "kind": "Class",
+      "label": "Authority",
+      "link": "https://ekgf.org/ontology/artifact-governance#Authority"
+    },
+    "limited": true
+  },
+  "focus": "https://ekgf.org/ontology/artifact-governance#Authority",
+  "source": "@startuml\n!pragma layout smetana\nallowmixing\ntop to bottom direction\nhide empty members\nhide circle\nskinparam shadowing false\nskinparam backgroundColor transparent\nskinparam defaultFontName Arial\nskinparam defaultFontSize 14\nskinparam ArrowColor #68758A\nskinparam nodesep 30\nskinparam ranksep 45\nclass \"Authority\" as n3 [[./owl-uml-node/n3]] #E9EDFF {\n  {field} Authority acronym : string [[[./owl-uml-node/n4]]]\n  {field} Authority host : string [[[./owl-uml-node/n5]]]\n  {field} Auto-load : boolean [[[./owl-uml-node/n6]]]\n  {field} Base IRI : anyURI [[[./owl-uml-node/n7]]]\n}\nclass \"Organization\" as n9 <<external>> [[./owl-uml-node/n9]] #FFFFFF {\n}\nn3 --> n9 [[./owl-uml-node/n8]] : Community organization\n@enduml\n"
+}

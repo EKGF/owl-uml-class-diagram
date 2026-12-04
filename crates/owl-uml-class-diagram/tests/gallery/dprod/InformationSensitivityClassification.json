@@ -1,0 +1,68 @@
+{
+  "description": "UML class diagram of information sensitivity classification. dcat:Dataset is a class, external. information sensitivity classification is a class. dcat:Dataset is associated with information sensitivity classification by information sensitivity classification.",
+  "diagram": {
+    "edges": [
+      {
+        "from": {
+          "id": "https://www.omg.org/spec/DPROD/dprod/informationSensitivityClassification",
+          "kind": "Object property",
+          "label": "information sensitivity classification",
+          "link": "https://www.omg.org/spec/DPROD/dprod/informationSensitivityClassification"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "relation": "rdfs:domain",
+        "to": {
+          "id": "http://www.w3.org/ns/dcat#Dataset",
+          "imported": true,
+          "kind": "Resource",
+          "label": "dcat:Dataset",
+          "link": "http://www.w3.org/ns/dcat#Dataset"
+        }
+      },
+      {
+        "from": {
+          "id": "https://www.omg.org/spec/DPROD/dprod/informationSensitivityClassification",
+          "kind": "Object property",
+          "label": "information sensitivity classification",
+          "link": "https://www.omg.org/spec/DPROD/dprod/informationSensitivityClassification"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+        "relation": "rdfs:range",
+        "to": {
+          "id": "https://www.omg.org/spec/DPROD/dprod/InformationSensitivityClassification",
+          "kind": "Class",
+          "label": "information sensitivity classification",
+          "link": "https://www.omg.org/spec/DPROD/dprod/InformationSensitivityClassification"
+        }
+      }
+    ],
+    "focus": {
+      "id": "https://www.omg.org/spec/DPROD/dprod/InformationSensitivityClassification",
+      "kind": "Class",
+      "label": "information sensitivity classification",
+      "link": "https://www.omg.org/spec/DPROD/dprod/InformationSensitivityClassification"
+    },
+    "limited": false,
+    "shapes": [
+      {
+        "class": {
+          "id": "https://www.omg.org/spec/DPROD/dprod/InformationSensitivityClassification",
+          "kind": "Class",
+          "label": "information sensitivity classification",
+          "link": "https://www.omg.org/spec/DPROD/dprod/InformationSensitivityClassification"
+        },
+        "fields": [],
+        "omitted": 0,
+        "source": {
+          "id": "https://www.omg.org/spec/DPROD/shapes/InformationSensitivityClassificationShape",
+          "imported": true,
+          "kind": "Resource",
+          "label": "information sensitivity classification shape (InformationSensitivityClassificationShape)",
+          "link": "https://www.omg.org/spec/DPROD/shapes/InformationSensitivityClassificationShape"
+        }
+      }
+    ]
+  },
+  "focus": "https://www.omg.org/spec/DPROD/dprod/InformationSensitivityClassification",
+  "source": "@startuml\n!pragma layout smetana\nallowmixing\ntop to bottom direction\nhide empty members\nhide circle\nskinparam shadowing false\nskinparam backgroundColor transparent\nskinparam defaultFontName Arial\nskinparam defaultFontSize 14\nskinparam ArrowColor #68758A\nskinparam nodesep 30\nskinparam ranksep 45\nclass \"dcat:\\nDataset\" as n0 <<external>> [[./owl-uml-node/n0]] #FFFFFF {\n}\nclass \"information sensitivity\\nclassification\" as n1 [[./owl-uml-node/n1]] #E9EDFF {\n}\nn0 --> n1 [[./owl-uml-node/n2]] : information sensitivity\\nclassification\n@enduml\n"
+}

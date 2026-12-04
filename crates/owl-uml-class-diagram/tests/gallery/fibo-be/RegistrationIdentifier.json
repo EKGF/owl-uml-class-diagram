@@ -1,0 +1,164 @@
+{
+  "description": "UML class diagram of fibo-be:Corporations/Corporations/RegistrationIdentifier. fibo-be:Corporations/Corporations/RegistrationIdentifier is a class. registration identifier (fibo-be:LegalEntities/CorporateBodies/RegistrationIdentifier) is a class. registration identifier (fibo-be:LegalEntities/CorporateBodies/RegistrationIdentifier) has attribute cmns:Designators/isDefinedIn of type registration identifier scheme (fibo-be:LegalEntities/CorporateBodies/RegistrationIdentifierScheme), multiplicity 1..*, qualified. registration identifier (fibo-be:LegalEntities/CorporateBodies/RegistrationIdentifier) has attribute cmns:Identifiers/identifies of type cmns:Organizations/FormalOrganization, multiplicity 1, qualified. fibo-be:Corporations/Corporations/RegistrationIdentifier and registration identifier (fibo-be:LegalEntities/CorporateBodies/RegistrationIdentifier) are equivalent.",
+  "diagram": {
+    "context": {
+      "axioms": [
+        {
+          "class": {
+            "id": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/RegistrationIdentifier",
+            "imported": true,
+            "kind": "Class",
+            "label": "registration identifier (fibo-be:LegalEntities/CorporateBodies/RegistrationIdentifier)",
+            "link": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/RegistrationIdentifier"
+          },
+          "expression": {
+            "restriction": {
+              "property": {
+                "named": {
+                  "id": "https://www.omg.org/spec/Commons/RegulatoryAgencies/isGovernedBy",
+                  "imported": true,
+                  "kind": "Resource",
+                  "label": "cmns:RegulatoryAgencies/isGovernedBy",
+                  "link": "https://www.omg.org/spec/Commons/RegulatoryAgencies/isGovernedBy"
+                }
+              },
+              "quantifier": {
+                "count": {
+                  "bound": "minimum",
+                  "count": 0,
+                  "filler": {
+                    "named": {
+                      "id": "https://www.omg.org/spec/Commons/RegulatoryAgencies/Jurisdiction",
+                      "imported": true,
+                      "kind": "Resource",
+                      "label": "cmns:RegulatoryAgencies/Jurisdiction",
+                      "link": "https://www.omg.org/spec/Commons/RegulatoryAgencies/Jurisdiction"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "id": "expression-08a01488f5076b4c8959850f5f5cf0ba374a62188dc53c7e76585770a7447ee4",
+          "relation": "subclass"
+        },
+        {
+          "class": {
+            "id": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/RegistrationIdentifier",
+            "imported": true,
+            "kind": "Class",
+            "label": "registration identifier (fibo-be:LegalEntities/CorporateBodies/RegistrationIdentifier)",
+            "link": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/RegistrationIdentifier"
+          },
+          "expression": {
+            "restriction": {
+              "property": {
+                "named": {
+                  "id": "https://www.omg.org/spec/Commons/Designators/isDefinedIn",
+                  "imported": true,
+                  "kind": "Resource",
+                  "label": "cmns:Designators/isDefinedIn",
+                  "link": "https://www.omg.org/spec/Commons/Designators/isDefinedIn"
+                }
+              },
+              "quantifier": {
+                "some": {
+                  "named": {
+                    "id": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/RegistrationIdentifierScheme",
+                    "imported": true,
+                    "kind": "Class",
+                    "label": "registration identifier scheme (fibo-be:LegalEntities/CorporateBodies/RegistrationIdentifierScheme)",
+                    "link": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/RegistrationIdentifierScheme"
+                  }
+                }
+              }
+            }
+          },
+          "id": "expression-382b8aa1b3c230f0b6a2cf5f1221d71f40e3836ae72088d81e0ed5577399da25",
+          "relation": "subclass"
+        },
+        {
+          "class": {
+            "id": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/RegistrationIdentifier",
+            "imported": true,
+            "kind": "Class",
+            "label": "registration identifier (fibo-be:LegalEntities/CorporateBodies/RegistrationIdentifier)",
+            "link": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/RegistrationIdentifier"
+          },
+          "expression": {
+            "restriction": {
+              "property": {
+                "named": {
+                  "id": "https://www.omg.org/spec/Commons/Identifiers/identifies",
+                  "imported": true,
+                  "kind": "Resource",
+                  "label": "cmns:Identifiers/identifies",
+                  "link": "https://www.omg.org/spec/Commons/Identifiers/identifies"
+                }
+              },
+              "quantifier": {
+                "count": {
+                  "bound": "exact",
+                  "count": 1,
+                  "filler": {
+                    "named": {
+                      "id": "https://www.omg.org/spec/Commons/Organizations/FormalOrganization",
+                      "imported": true,
+                      "kind": "Resource",
+                      "label": "cmns:Organizations/FormalOrganization",
+                      "link": "https://www.omg.org/spec/Commons/Organizations/FormalOrganization"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "id": "expression-51a26ef4e801661d12656372a9e85db06a4b030b85f63083c9e054f1671f8c80",
+          "relation": "subclass"
+        }
+      ],
+      "properties": [
+        {
+          "class": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/RegistrationIdentifier",
+          "property": "https://www.omg.org/spec/Commons/Designators/isDefinedIn"
+        },
+        {
+          "class": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/RegistrationIdentifier",
+          "property": "https://www.omg.org/spec/Commons/Identifiers/identifies"
+        },
+        {
+          "class": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/RegistrationIdentifier",
+          "property": "https://www.omg.org/spec/Commons/RegulatoryAgencies/isGovernedBy"
+        }
+      ]
+    },
+    "edges": [
+      {
+        "from": {
+          "id": "https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/RegistrationIdentifier",
+          "kind": "Class",
+          "label": "fibo-be:Corporations/Corporations/RegistrationIdentifier",
+          "link": "https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/RegistrationIdentifier"
+        },
+        "predicate": "http://www.w3.org/2002/07/owl#equivalentClass",
+        "relation": "owl:equivalentClass",
+        "to": {
+          "id": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/RegistrationIdentifier",
+          "imported": true,
+          "kind": "Class",
+          "label": "registration identifier (fibo-be:LegalEntities/CorporateBodies/RegistrationIdentifier)",
+          "link": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/RegistrationIdentifier"
+        }
+      }
+    ],
+    "focus": {
+      "id": "https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/RegistrationIdentifier",
+      "kind": "Class",
+      "label": "fibo-be:Corporations/Corporations/RegistrationIdentifier",
+      "link": "https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/RegistrationIdentifier"
+    },
+    "limited": false
+  },
+  "focus": "https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/RegistrationIdentifier",
+  "source": "@startuml\n!pragma layout smetana\nallowmixing\ntop to bottom direction\nhide empty members\nhide circle\nskinparam shadowing false\nskinparam backgroundColor transparent\nskinparam defaultFontName Arial\nskinparam defaultFontSize 14\nskinparam ArrowColor #68758A\nskinparam nodesep 30\nskinparam ranksep 45\nclass \"fibo-be:\\nCorporations&#47;\\nCorporations&#47;\\nRegistration\\nIdentifier\" as n0 [[./owl-uml-node/n0]] #E9EDFF {\n}\nclass \"registration identifier\\n&#40;fibo-be:Legal\\nEntities&#47;Corporate\\nBodies&#47;Registration\\nIdentifier&#41;\" as n1 [[./owl-uml-node/n1]] #FFFFFF {\n  {field} cmns:Designators&#47;isDefinedIn : registration identifier scheme &#40;fibo-be:LegalEntities&#47;CorporateBodies&#47;RegistrationIdentifierScheme&#41; [1..*] {qualified} [[[./owl-uml-node/n3]]]\n  {field} cmns:Identifiers&#47;identifies : cmns:Organizations&#47;FormalOrganization [1] {qualified} [[[./owl-uml-node/n4]]]\n}\nn0 .. n1 : &#171;equivalent&#187;\n@enduml\n"
+}

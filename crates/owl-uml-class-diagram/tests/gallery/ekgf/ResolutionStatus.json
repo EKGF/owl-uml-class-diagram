@@ -1,0 +1,48 @@
+{
+  "description": "UML class diagram of Resolution status. Dependency resolution is a class. Resolution status is a class. Dependency resolution is associated with Resolution status by resolution status.",
+  "diagram": {
+    "edges": [
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#resolutionStatus",
+          "kind": "Object property",
+          "label": "resolution status",
+          "link": "https://ekgf.org/ontology/artifact-dependency#resolutionStatus"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "relation": "rdfs:domain",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#DependencyResolution",
+          "kind": "Class",
+          "label": "Dependency resolution",
+          "link": "https://ekgf.org/ontology/artifact-dependency#DependencyResolution"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#resolutionStatus",
+          "kind": "Object property",
+          "label": "resolution status",
+          "link": "https://ekgf.org/ontology/artifact-dependency#resolutionStatus"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+        "relation": "rdfs:range",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#ResolutionStatus",
+          "kind": "Class",
+          "label": "Resolution status",
+          "link": "https://ekgf.org/ontology/artifact-dependency#ResolutionStatus"
+        }
+      }
+    ],
+    "focus": {
+      "id": "https://ekgf.org/ontology/artifact-dependency#ResolutionStatus",
+      "kind": "Class",
+      "label": "Resolution status",
+      "link": "https://ekgf.org/ontology/artifact-dependency#ResolutionStatus"
+    },
+    "limited": false
+  },
+  "focus": "https://ekgf.org/ontology/artifact-dependency#ResolutionStatus",
+  "source": "@startuml\n!pragma layout smetana\nallowmixing\ntop to bottom direction\nhide empty members\nhide circle\nskinparam shadowing false\nskinparam backgroundColor transparent\nskinparam defaultFontName Arial\nskinparam defaultFontSize 14\nskinparam ArrowColor #68758A\nskinparam nodesep 30\nskinparam ranksep 45\nclass \"Dependency resolution\" as n0 [[./owl-uml-node/n0]] #FFFFFF {\n}\nclass \"Resolution status\" as n1 [[./owl-uml-node/n1]] #E9EDFF {\n}\nn0 --> n1 [[./owl-uml-node/n2]] : resolution status\n@enduml\n"
+}

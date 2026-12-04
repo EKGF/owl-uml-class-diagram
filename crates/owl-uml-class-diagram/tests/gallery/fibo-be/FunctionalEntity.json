@@ -1,0 +1,279 @@
+{
+  "description": "UML class diagram of functional entity. functional business entity is a class. functional entity is a class. government (fibo-be:GovernmentEntities/GovernmentEntities/Government) is a class. government (fibo-be:GovernmentEntities/GovernmentEntities/Government) has attribute cmns:RegulatoryAgencies/governs of type cmns:Locations/GeopoliticalEntity, multiplicity 1..*, qualified. cmns:Organizations/ServiceProvider is a class. cmns:RolesAndCompositions/FunctionalRole is a class, external. functional business entity is a kind of functional entity. government (fibo-be:GovernmentEntities/GovernmentEntities/Government) is a kind of functional entity. cmns:Organizations/ServiceProvider is a kind of functional entity. functional entity is a kind of cmns:RolesAndCompositions/FunctionalRole.",
+  "diagram": {
+    "axioms": [
+      {
+        "class": {
+          "id": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalEntity",
+          "kind": "Class",
+          "label": "functional entity",
+          "link": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalEntity"
+        },
+        "expression": {
+          "restriction": {
+            "property": {
+              "named": {
+                "id": "https://www.omg.org/spec/Commons/RolesAndCompositions/isPlayedBy",
+                "imported": true,
+                "kind": "Resource",
+                "label": "cmns:RolesAndCompositions/isPlayedBy",
+                "link": "https://www.omg.org/spec/Commons/RolesAndCompositions/isPlayedBy"
+              }
+            },
+            "quantifier": {
+              "count": {
+                "bound": "minimum",
+                "count": 0,
+                "filler": {
+                  "named": {
+                    "id": "https://www.omg.org/spec/Commons/PartiesAndSituations/Party",
+                    "imported": true,
+                    "kind": "Resource",
+                    "label": "cmns:PartiesAndSituations/Party",
+                    "link": "https://www.omg.org/spec/Commons/PartiesAndSituations/Party"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "id": "expression-976467dbce56f36a53a4805af8f53bef0dead28d772f1133433aea7d568111d5",
+        "relation": "subclass"
+      }
+    ],
+    "context": {
+      "axioms": [
+        {
+          "class": {
+            "id": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalBusinessEntity",
+            "kind": "Class",
+            "label": "functional business entity",
+            "link": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalBusinessEntity"
+          },
+          "expression": {
+            "restriction": {
+              "property": {
+                "named": {
+                  "id": "https://www.omg.org/spec/Commons/RolesAndCompositions/isPlayedBy",
+                  "imported": true,
+                  "kind": "Resource",
+                  "label": "cmns:RolesAndCompositions/isPlayedBy",
+                  "link": "https://www.omg.org/spec/Commons/RolesAndCompositions/isPlayedBy"
+                }
+              },
+              "quantifier": {
+                "count": {
+                  "bound": "minimum",
+                  "count": 0,
+                  "filler": {
+                    "named": {
+                      "id": "https://www.omg.org/spec/Commons/Organizations/FormalOrganization",
+                      "imported": true,
+                      "kind": "Resource",
+                      "label": "cmns:Organizations/FormalOrganization",
+                      "link": "https://www.omg.org/spec/Commons/Organizations/FormalOrganization"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "id": "expression-07dec14505bc131193cf828021e1969ed4fc51895e42a1faca501f9806b571b3",
+          "relation": "subclass"
+        },
+        {
+          "class": {
+            "id": "https://spec.edmcouncil.org/fibo/ontology/BE/GovernmentEntities/GovernmentEntities/Government",
+            "imported": true,
+            "kind": "Class",
+            "label": "government (fibo-be:GovernmentEntities/GovernmentEntities/Government)",
+            "link": "https://spec.edmcouncil.org/fibo/ontology/BE/GovernmentEntities/GovernmentEntities/Government"
+          },
+          "expression": {
+            "restriction": {
+              "property": {
+                "named": {
+                  "id": "https://www.omg.org/spec/Commons/RegulatoryAgencies/governs",
+                  "imported": true,
+                  "kind": "Resource",
+                  "label": "cmns:RegulatoryAgencies/governs",
+                  "link": "https://www.omg.org/spec/Commons/RegulatoryAgencies/governs"
+                }
+              },
+              "quantifier": {
+                "some": {
+                  "named": {
+                    "id": "https://www.omg.org/spec/Commons/Locations/GeopoliticalEntity",
+                    "imported": true,
+                    "kind": "Resource",
+                    "label": "cmns:Locations/GeopoliticalEntity",
+                    "link": "https://www.omg.org/spec/Commons/Locations/GeopoliticalEntity"
+                  }
+                }
+              }
+            }
+          },
+          "id": "expression-30a83ece63b79a688faf4365f0129d6513e7d90087a90968b7ec46c74d641f3e",
+          "relation": "subclass"
+        },
+        {
+          "class": {
+            "id": "https://spec.edmcouncil.org/fibo/ontology/BE/GovernmentEntities/GovernmentEntities/Government",
+            "imported": true,
+            "kind": "Class",
+            "label": "government (fibo-be:GovernmentEntities/GovernmentEntities/Government)",
+            "link": "https://spec.edmcouncil.org/fibo/ontology/BE/GovernmentEntities/GovernmentEntities/Government"
+          },
+          "expression": {
+            "restriction": {
+              "property": {
+                "named": {
+                  "id": "https://www.omg.org/spec/Commons/Collections/hasMember",
+                  "imported": true,
+                  "kind": "Resource",
+                  "label": "cmns:Collections/hasMember",
+                  "link": "https://www.omg.org/spec/Commons/Collections/hasMember"
+                }
+              },
+              "quantifier": {
+                "count": {
+                  "bound": "minimum",
+                  "count": 0,
+                  "filler": {
+                    "union": [
+                      {
+                        "named": {
+                          "id": "https://spec.edmcouncil.org/fibo/ontology/BE/GovernmentEntities/GovernmentEntities/BranchOfGovernment",
+                          "imported": true,
+                          "kind": "Class",
+                          "label": "branch of government (fibo-be:GovernmentEntities/GovernmentEntities/BranchOfGovernment)",
+                          "link": "https://spec.edmcouncil.org/fibo/ontology/BE/GovernmentEntities/GovernmentEntities/BranchOfGovernment"
+                        }
+                      },
+                      {
+                        "named": {
+                          "id": "https://spec.edmcouncil.org/fibo/ontology/BE/GovernmentEntities/GovernmentEntities/GovernmentAgency",
+                          "imported": true,
+                          "kind": "Class",
+                          "label": "government agency (fibo-be:GovernmentEntities/GovernmentEntities/GovernmentAgency)",
+                          "link": "https://spec.edmcouncil.org/fibo/ontology/BE/GovernmentEntities/GovernmentEntities/GovernmentAgency"
+                        }
+                      },
+                      {
+                        "named": {
+                          "id": "https://spec.edmcouncil.org/fibo/ontology/BE/GovernmentEntities/GovernmentEntities/GovernmentDepartment",
+                          "imported": true,
+                          "kind": "Class",
+                          "label": "government department (fibo-be:GovernmentEntities/GovernmentEntities/GovernmentDepartment)",
+                          "link": "https://spec.edmcouncil.org/fibo/ontology/BE/GovernmentEntities/GovernmentEntities/GovernmentDepartment"
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "id": "expression-b3c60b6ee24ff062728466e6850ee5d3350b37db524e5be0a99c53b6c4c677f6",
+          "relation": "subclass"
+        }
+      ],
+      "properties": [
+        {
+          "class": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalBusinessEntity",
+          "property": "https://www.omg.org/spec/Commons/RolesAndCompositions/isPlayedBy"
+        },
+        {
+          "class": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalEntity",
+          "property": "https://www.omg.org/spec/Commons/RolesAndCompositions/isPlayedBy"
+        },
+        {
+          "class": "https://spec.edmcouncil.org/fibo/ontology/BE/GovernmentEntities/GovernmentEntities/Government",
+          "property": "https://www.omg.org/spec/Commons/Collections/hasMember"
+        },
+        {
+          "class": "https://spec.edmcouncil.org/fibo/ontology/BE/GovernmentEntities/GovernmentEntities/Government",
+          "property": "https://www.omg.org/spec/Commons/RegulatoryAgencies/governs"
+        }
+      ]
+    },
+    "edges": [
+      {
+        "from": {
+          "id": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalBusinessEntity",
+          "kind": "Class",
+          "label": "functional business entity",
+          "link": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalBusinessEntity"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+        "relation": "rdfs:subClassOf",
+        "to": {
+          "id": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalEntity",
+          "kind": "Class",
+          "label": "functional entity",
+          "link": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalEntity"
+        }
+      },
+      {
+        "from": {
+          "id": "https://spec.edmcouncil.org/fibo/ontology/BE/GovernmentEntities/GovernmentEntities/Government",
+          "imported": true,
+          "kind": "Class",
+          "label": "government (fibo-be:GovernmentEntities/GovernmentEntities/Government)",
+          "link": "https://spec.edmcouncil.org/fibo/ontology/BE/GovernmentEntities/GovernmentEntities/Government"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+        "relation": "rdfs:subClassOf",
+        "to": {
+          "id": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalEntity",
+          "kind": "Class",
+          "label": "functional entity",
+          "link": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalEntity"
+        }
+      },
+      {
+        "from": {
+          "id": "https://www.omg.org/spec/Commons/Organizations/ServiceProvider",
+          "imported": true,
+          "kind": "Class",
+          "label": "cmns:Organizations/ServiceProvider",
+          "link": "https://www.omg.org/spec/Commons/Organizations/ServiceProvider"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+        "relation": "rdfs:subClassOf",
+        "to": {
+          "id": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalEntity",
+          "kind": "Class",
+          "label": "functional entity",
+          "link": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalEntity"
+        }
+      },
+      {
+        "from": {
+          "id": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalEntity",
+          "kind": "Class",
+          "label": "functional entity",
+          "link": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalEntity"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+        "relation": "rdfs:subClassOf",
+        "to": {
+          "id": "https://www.omg.org/spec/Commons/RolesAndCompositions/FunctionalRole",
+          "imported": true,
+          "kind": "Resource",
+          "label": "cmns:RolesAndCompositions/FunctionalRole",
+          "link": "https://www.omg.org/spec/Commons/RolesAndCompositions/FunctionalRole"
+        }
+      }
+    ],
+    "focus": {
+      "id": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalEntity",
+      "kind": "Class",
+      "label": "functional entity",
+      "link": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalEntity"
+    },
+    "limited": false
+  },
+  "focus": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalEntity",
+  "source": "@startuml\n!pragma layout smetana\nallowmixing\ntop to bottom direction\nhide empty members\nhide circle\nskinparam shadowing false\nskinparam backgroundColor transparent\nskinparam defaultFontName Arial\nskinparam defaultFontSize 14\nskinparam ArrowColor #68758A\nskinparam nodesep 30\nskinparam ranksep 45\nclass \"functional business\\nentity\" as n0 [[./owl-uml-node/n0]] #FFFFFF {\n}\nclass \"functional entity\" as n1 [[./owl-uml-node/n1]] #E9EDFF {\n}\nclass \"government\\n&#40;fibo-be:Government\\nEntities&#47;Government\\nEntities&#47;Government&#41;\" as n3 [[./owl-uml-node/n3]] #FFFFFF {\n  {field} cmns:RegulatoryAgencies&#47;governs : cmns:Locations&#47;GeopoliticalEntity [1..*] {qualified} [[[./owl-uml-node/n11]]]\n}\nclass \"cmns:\\nOrganizations&#47;\\nServiceProvider\" as n9 [[./owl-uml-node/n9]] #FFFFFF {\n}\nclass \"cmns:\\nRolesAndCompositions&#47;\\nFunctional\\nRole\" as n12 <<external>> [[./owl-uml-node/n12]] #FFFFFF {\n}\nn0 -up-|> n1\nn3 -up-|> n1\nn9 -up-|> n1\nn1 -up-|> n12\n@enduml\n"
+}

@@ -1,39 +1,86 @@
-//! The bounded, versioned class neighbourhood document.
+//! The versioned class neighbourhood document and how it is built.
 use {
-    crate::{Edge, Error, Node},
+    crate::{
+        Diagram,
+        Error,
+        Node,
+        Options,
+        PlantUml,
+        Views,
+        input::Triples,
+        plantuml_source::PlantUmlSource,
+        read,
+        schema::{Context, SCHEMA_VERSION},
+        store::{Dataset, GraphRole, RevisionView},
+    },
+    oxrdf::NamedNode,
     serde::{Deserialize, Serialize},
-    std::collections::BTreeMap,
 };
 
-/// The JSON schema version this crate writes and reads.
-pub const SCHEMA_VERSION: u32 = 1;
-/// At most this many relationship facts are drawn.
-pub const FACT_LIMIT: usize = 18;
-const MAX_BYTES: usize = 256 * 1024;
+const MAX_BYTES: usize = 512 * 1024;
 
-/// The typed neighbourhood of one focus class.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+/// The typed UML neighbourhood of one focus class.
+#[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct ClassNeighborhood {
-    /// The schema version, always [`SCHEMA_VERSION`].
-    pub schema:  u32,
-    /// The focus class.
-    pub focus:   Node,
-    /// The drawn relationships.
-    pub edges:   Vec<Edge>,
-    /// Whether facts beyond the limit were omitted.
-    #[serde(default)]
-    pub limited: bool,
+    schema:  u32,
+    diagram: Diagram,
 }
 impl ClassNeighborhood {
-    /// An empty neighbourhood of `focus`.
+    /// The neighbourhood of an isolated `focus` class.
     pub fn new(focus: Node) -> Self {
         Self {
-            schema: SCHEMA_VERSION,
-            focus,
-            edges: Vec::new(),
-            limited: false,
+            schema:  SCHEMA_VERSION,
+            diagram: Diagram {
+                focus,
+                edges: Vec::new(),
+                shapes: Vec::new(),
+                axioms: Vec::new(),
+                limited: false,
+                context: Context::default(),
+            },
         }
+    }
+
+    /// Read the neighbourhood of `focus` from `triples`.
+    pub fn from_triples(
+        triples: Triples,
+        focus: &NamedNode,
+        options: &Options,
+    ) -> Result<Self, Error> {
+        let dataset = Dataset::new()?;
+        triples.load(&dataset)?;
+        let assertions =
+            RevisionView::new(dataset.clone(), &GraphRole::ASSERTIONS);
+        let metadata = RevisionView::new(dataset.clone(), &GraphRole::METADATA);
+        let documented = options.documented();
+        let diagram = futures::executor::block_on(read::diagram(
+            &dataset,
+            Views {
+                assertions: &assertions,
+                metadata:   &metadata,
+                language:   options.language(),
+            },
+            focus,
+            options.prefixes(),
+            &documented,
+        ))?;
+        Ok(Self { schema: SCHEMA_VERSION, diagram })
+    }
+
+    /// The typed neighbourhood.
+    pub fn diagram(&self) -> &Diagram { &self.diagram }
+
+    /// Check the schema version and the diagram's budgets and identities.
+    pub fn validate(&self) -> Result<(), Error> {
+        if self.schema != SCHEMA_VERSION {
+            return Err(Error::SchemaVersion {
+                found:    self.schema,
+                expected: SCHEMA_VERSION,
+            });
+        }
+        Diagram::parse(&serde_json::to_string(&self.diagram)?)?;
+        Ok(())
     }
 
     /// Parse and validate a serialized neighbourhood.
@@ -46,39 +93,11 @@ impl ClassNeighborhood {
         Ok(parsed)
     }
 
-    /// Check the schema version, budgets and node identities.
-    pub fn validate(&self) -> Result<(), Error> {
-        if self.schema != SCHEMA_VERSION {
-            return Err(Error::SchemaVersion {
-                found:    self.schema,
-                expected: SCHEMA_VERSION,
-            });
-        }
-        if self.edges.len() > FACT_LIMIT {
-            return Err(Error::Budget { what: "relationship" });
-        }
-        let mut seen = BTreeMap::new(); // bounded: 1 + 2 * FACT_LIMIT nodes.
-        for node in self.nodes() {
-            if node.label.len() > 512 || node.id.len() > 2048 {
-                return Err(Error::Budget { what: "node text" });
-            }
-            if let Some(previous) = seen.insert(&node.id, node) &&
-                previous != node
-            {
-                return Err(Error::ConflictingNode(node.id.clone()));
-            }
-        }
-        for predicate in self.edges.iter().filter_map(|e| e.predicate.as_ref())
-        {
-            oxrdf::NamedNode::new(predicate.clone())?;
-        }
-        Ok(())
-    }
-
-    /// Every node, focus first, in edge order.
-    pub fn nodes(&self) -> impl Iterator<Item = &Node> {
-        std::iter::once(&self.focus)
-            .chain(self.edges.iter().flat_map(|e| [&e.from, &e.to]))
+    /// The PlantUML source of this neighbourhood and a plain-language
+    /// description of what it draws. Node hyperlinks are written as
+    /// `./owl-uml-node/n<index>` placeholders for a renderer to resolve.
+    pub fn to_plantuml(&self) -> PlantUml {
+        PlantUmlSource::new(&self.diagram).render()
     }
 
     /// Serialize as schema JSON.

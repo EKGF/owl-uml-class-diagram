@@ -1,0 +1,80 @@
+{
+  "description": "UML class diagram of family office. family office is a class. functional business entity is a class. family office is a kind of functional business entity.",
+  "diagram": {
+    "context": {
+      "axioms": [
+        {
+          "class": {
+            "id": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalBusinessEntity",
+            "kind": "Class",
+            "label": "functional business entity",
+            "link": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalBusinessEntity"
+          },
+          "expression": {
+            "restriction": {
+              "property": {
+                "named": {
+                  "id": "https://www.omg.org/spec/Commons/RolesAndCompositions/isPlayedBy",
+                  "imported": true,
+                  "kind": "Resource",
+                  "label": "cmns:RolesAndCompositions/isPlayedBy",
+                  "link": "https://www.omg.org/spec/Commons/RolesAndCompositions/isPlayedBy"
+                }
+              },
+              "quantifier": {
+                "count": {
+                  "bound": "minimum",
+                  "count": 0,
+                  "filler": {
+                    "named": {
+                      "id": "https://www.omg.org/spec/Commons/Organizations/FormalOrganization",
+                      "imported": true,
+                      "kind": "Resource",
+                      "label": "cmns:Organizations/FormalOrganization",
+                      "link": "https://www.omg.org/spec/Commons/Organizations/FormalOrganization"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "id": "expression-07dec14505bc131193cf828021e1969ed4fc51895e42a1faca501f9806b571b3",
+          "relation": "subclass"
+        }
+      ],
+      "properties": [
+        {
+          "class": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalBusinessEntity",
+          "property": "https://www.omg.org/spec/Commons/RolesAndCompositions/isPlayedBy"
+        }
+      ]
+    },
+    "edges": [
+      {
+        "from": {
+          "id": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FamilyOffice",
+          "kind": "Class",
+          "label": "family office",
+          "link": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FamilyOffice"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+        "relation": "rdfs:subClassOf",
+        "to": {
+          "id": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalBusinessEntity",
+          "kind": "Class",
+          "label": "functional business entity",
+          "link": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalBusinessEntity"
+        }
+      }
+    ],
+    "focus": {
+      "id": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FamilyOffice",
+      "kind": "Class",
+      "label": "family office",
+      "link": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FamilyOffice"
+    },
+    "limited": false
+  },
+  "focus": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FamilyOffice",
+  "source": "@startuml\n!pragma layout smetana\nallowmixing\ntop to bottom direction\nhide empty members\nhide circle\nskinparam shadowing false\nskinparam backgroundColor transparent\nskinparam defaultFontName Arial\nskinparam defaultFontSize 14\nskinparam ArrowColor #68758A\nskinparam nodesep 30\nskinparam ranksep 45\nclass \"family office\" as n0 [[./owl-uml-node/n0]] #E9EDFF {\n}\nclass \"functional business\\nentity\" as n1 [[./owl-uml-node/n1]] #FFFFFF {\n}\nn0 -up-|> n1\n@enduml\n"
+}

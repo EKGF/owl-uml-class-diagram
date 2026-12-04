@@ -1,0 +1,186 @@
+{
+  "description": "UML class diagram of Family. Family is a class. Family has attribute Family acronym of type string. Family has attribute File path prefix of type string. Family has attribute Git branch of type string. Family has attribute Git path of type string. Family has attribute Git repository URL of type anyURI.",
+  "diagram": {
+    "edges": [
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-governance#familyAcronym",
+          "kind": "Datatype property",
+          "label": "Family acronym",
+          "link": "https://ekgf.org/ontology/artifact-governance#familyAcronym"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "relation": "rdfs:domain",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-governance#Family",
+          "kind": "Class",
+          "label": "Family",
+          "link": "https://ekgf.org/ontology/artifact-governance#Family"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-governance#familyAcronym",
+          "kind": "Datatype property",
+          "label": "Family acronym",
+          "link": "https://ekgf.org/ontology/artifact-governance#familyAcronym"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+        "relation": "rdfs:range",
+        "to": {
+          "datatype": true,
+          "id": "http://www.w3.org/2001/XMLSchema#string",
+          "imported": true,
+          "kind": "Resource",
+          "label": "string",
+          "link": "http://www.w3.org/2001/XMLSchema#string"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-governance#filePathPrefix",
+          "kind": "Datatype property",
+          "label": "File path prefix",
+          "link": "https://ekgf.org/ontology/artifact-governance#filePathPrefix"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "relation": "rdfs:domain",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-governance#Family",
+          "kind": "Class",
+          "label": "Family",
+          "link": "https://ekgf.org/ontology/artifact-governance#Family"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-governance#filePathPrefix",
+          "kind": "Datatype property",
+          "label": "File path prefix",
+          "link": "https://ekgf.org/ontology/artifact-governance#filePathPrefix"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+        "relation": "rdfs:range",
+        "to": {
+          "datatype": true,
+          "id": "http://www.w3.org/2001/XMLSchema#string",
+          "imported": true,
+          "kind": "Resource",
+          "label": "string",
+          "link": "http://www.w3.org/2001/XMLSchema#string"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-governance#gitBranch",
+          "kind": "Datatype property",
+          "label": "Git branch",
+          "link": "https://ekgf.org/ontology/artifact-governance#gitBranch"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "relation": "rdfs:domain",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-governance#Family",
+          "kind": "Class",
+          "label": "Family",
+          "link": "https://ekgf.org/ontology/artifact-governance#Family"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-governance#gitBranch",
+          "kind": "Datatype property",
+          "label": "Git branch",
+          "link": "https://ekgf.org/ontology/artifact-governance#gitBranch"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+        "relation": "rdfs:range",
+        "to": {
+          "datatype": true,
+          "id": "http://www.w3.org/2001/XMLSchema#string",
+          "imported": true,
+          "kind": "Resource",
+          "label": "string",
+          "link": "http://www.w3.org/2001/XMLSchema#string"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-governance#gitPath",
+          "kind": "Datatype property",
+          "label": "Git path",
+          "link": "https://ekgf.org/ontology/artifact-governance#gitPath"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "relation": "rdfs:domain",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-governance#Family",
+          "kind": "Class",
+          "label": "Family",
+          "link": "https://ekgf.org/ontology/artifact-governance#Family"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-governance#gitPath",
+          "kind": "Datatype property",
+          "label": "Git path",
+          "link": "https://ekgf.org/ontology/artifact-governance#gitPath"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+        "relation": "rdfs:range",
+        "to": {
+          "datatype": true,
+          "id": "http://www.w3.org/2001/XMLSchema#string",
+          "imported": true,
+          "kind": "Resource",
+          "label": "string",
+          "link": "http://www.w3.org/2001/XMLSchema#string"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-governance#gitRepositoryUrl",
+          "kind": "Datatype property",
+          "label": "Git repository URL",
+          "link": "https://ekgf.org/ontology/artifact-governance#gitRepositoryUrl"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "relation": "rdfs:domain",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-governance#Family",
+          "kind": "Class",
+          "label": "Family",
+          "link": "https://ekgf.org/ontology/artifact-governance#Family"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-governance#gitRepositoryUrl",
+          "kind": "Datatype property",
+          "label": "Git repository URL",
+          "link": "https://ekgf.org/ontology/artifact-governance#gitRepositoryUrl"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+        "relation": "rdfs:range",
+        "to": {
+          "datatype": true,
+          "id": "http://www.w3.org/2001/XMLSchema#anyURI",
+          "imported": true,
+          "kind": "Resource",
+          "label": "anyURI",
+          "link": "http://www.w3.org/2001/XMLSchema#anyURI"
+        }
+      }
+    ],
+    "focus": {
+      "id": "https://ekgf.org/ontology/artifact-governance#Family",
+      "kind": "Class",
+      "label": "Family",
+      "link": "https://ekgf.org/ontology/artifact-governance#Family"
+    },
+    "limited": true
+  },
+  "focus": "https://ekgf.org/ontology/artifact-governance#Family",
+  "source": "@startuml\n!pragma layout smetana\nallowmixing\nleft to right direction\nhide empty members\nhide circle\nskinparam shadowing false\nskinparam backgroundColor transparent\nskinparam defaultFontName Arial\nskinparam defaultFontSize 14\nskinparam ArrowColor #68758A\nskinparam nodesep 30\nskinparam ranksep 45\nclass \"Family\" as n2 [[./owl-uml-node/n2]] #E9EDFF {\n  {field} Family acronym : string [[[./owl-uml-node/n3]]]\n  {field} File path prefix : string [[[./owl-uml-node/n4]]]\n  {field} Git branch : string [[[./owl-uml-node/n5]]]\n  {field} Git path : string [[[./owl-uml-node/n6]]]\n  {field} Git repository URL : anyURI [[[./owl-uml-node/n7]]]\n}\n@enduml\n"
+}

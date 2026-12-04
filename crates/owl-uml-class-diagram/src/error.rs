@@ -1,6 +1,6 @@
-//! Typed failures of neighbourhood validation.
+//! Typed failures of reading and validating neighbourhoods.
 
-/// Why a serialized neighbourhood was rejected.
+/// Why a neighbourhood could not be built or read.
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
     /// The JSON text is larger than the schema permits.
@@ -20,16 +20,10 @@ pub enum Error {
         /// The version supported.
         expected: u32,
     },
-    /// A bounded collection exceeds its budget.
-    #[error("class neighbourhood exceeds its {what} budget")]
-    Budget {
-        /// The budget that was exceeded.
-        what: &'static str,
-    },
-    /// Two nodes share an identity but differ.
-    #[error("conflicting node identity {0}")]
-    ConflictingNode(String),
-    /// An edge predicate is not an IRI.
-    #[error("invalid predicate IRI: {0}")]
-    Predicate(#[from] oxrdf::IriParseError),
+    /// The input RDF text could not be parsed.
+    #[error("invalid RDF input: {0}")]
+    Syntax(#[from] oxttl::TurtleSyntaxError),
+    /// The triples violate a neighbourhood invariant or budget.
+    #[error(transparent)]
+    Neighborhood(#[from] anyhow::Error),
 }

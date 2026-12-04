@@ -1,0 +1,145 @@
+{
+  "description": "UML class diagram of Dependency. Dependency is a class. Dependency has attribute dependency target. Dependency evidence is a class. Dependency kind is a class. Explicit dependency is a class. Implicit dependency is a class. Dependency is associated with Dependency evidence by dependency evidence. Dependency is associated with Dependency kind by dependency kind. Explicit dependency is a kind of Dependency. Implicit dependency is a kind of Dependency.",
+  "diagram": {
+    "edges": [
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#ExplicitDependency",
+          "kind": "Class",
+          "label": "Explicit dependency",
+          "link": "https://ekgf.org/ontology/artifact-dependency#ExplicitDependency"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+        "relation": "rdfs:subClassOf",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#Dependency",
+          "kind": "Class",
+          "label": "Dependency",
+          "link": "https://ekgf.org/ontology/artifact-dependency#Dependency"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#ImplicitDependency",
+          "kind": "Class",
+          "label": "Implicit dependency",
+          "link": "https://ekgf.org/ontology/artifact-dependency#ImplicitDependency"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+        "relation": "rdfs:subClassOf",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#Dependency",
+          "kind": "Class",
+          "label": "Dependency",
+          "link": "https://ekgf.org/ontology/artifact-dependency#Dependency"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#dependencyEvidence",
+          "kind": "Object property",
+          "label": "dependency evidence",
+          "link": "https://ekgf.org/ontology/artifact-dependency#dependencyEvidence"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "relation": "rdfs:domain",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#Dependency",
+          "kind": "Class",
+          "label": "Dependency",
+          "link": "https://ekgf.org/ontology/artifact-dependency#Dependency"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#dependencyEvidence",
+          "kind": "Object property",
+          "label": "dependency evidence",
+          "link": "https://ekgf.org/ontology/artifact-dependency#dependencyEvidence"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+        "relation": "rdfs:range",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#DependencyEvidence",
+          "kind": "Class",
+          "label": "Dependency evidence",
+          "link": "https://ekgf.org/ontology/artifact-dependency#DependencyEvidence"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#dependencyKind",
+          "kind": "Object property",
+          "label": "dependency kind",
+          "link": "https://ekgf.org/ontology/artifact-dependency#dependencyKind"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "relation": "rdfs:domain",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#Dependency",
+          "kind": "Class",
+          "label": "Dependency",
+          "link": "https://ekgf.org/ontology/artifact-dependency#Dependency"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#dependencyKind",
+          "kind": "Object property",
+          "label": "dependency kind",
+          "link": "https://ekgf.org/ontology/artifact-dependency#dependencyKind"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+        "relation": "rdfs:range",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#DependencyKind",
+          "kind": "Class",
+          "label": "Dependency kind",
+          "link": "https://ekgf.org/ontology/artifact-dependency#DependencyKind"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#dependencyTarget",
+          "kind": "Object property",
+          "label": "dependency target",
+          "link": "https://ekgf.org/ontology/artifact-dependency#dependencyTarget"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "relation": "rdfs:domain",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#Dependency",
+          "kind": "Class",
+          "label": "Dependency",
+          "link": "https://ekgf.org/ontology/artifact-dependency#Dependency"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#dependencyTarget",
+          "kind": "Object property",
+          "label": "dependency target",
+          "link": "https://ekgf.org/ontology/artifact-dependency#dependencyTarget"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+        "relation": "rdfs:range",
+        "to": {
+          "id": "http://www.w3.org/2000/01/rdf-schema#Resource",
+          "imported": true,
+          "kind": "Resource",
+          "label": "rdfs:Resource",
+          "link": "http://www.w3.org/2000/01/rdf-schema#Resource"
+        }
+      }
+    ],
+    "focus": {
+      "id": "https://ekgf.org/ontology/artifact-dependency#Dependency",
+      "kind": "Class",
+      "label": "Dependency",
+      "link": "https://ekgf.org/ontology/artifact-dependency#Dependency"
+    },
+    "limited": true
+  },
+  "focus": "https://ekgf.org/ontology/artifact-dependency#Dependency",
+  "source": "@startuml\n!pragma layout smetana\nallowmixing\ntop to bottom direction\nhide empty members\nhide circle\nskinparam shadowing false\nskinparam backgroundColor transparent\nskinparam defaultFontName Arial\nskinparam defaultFontSize 14\nskinparam ArrowColor #68758A\nskinparam nodesep 30\nskinparam ranksep 45\nclass \"Dependency\" as n1 [[./owl-uml-node/n1]] #E9EDFF {\n  {field} dependency target [[[./owl-uml-node/n8]]]\n}\nclass \"Dependency evidence\" as n2 [[./owl-uml-node/n2]] #FFFFFF {\n}\nclass \"Dependency kind\" as n3 [[./owl-uml-node/n3]] #FFFFFF {\n}\nclass \"Explicit dependency\" as n4 [[./owl-uml-node/n4]] #FFFFFF {\n}\nclass \"Implicit dependency\" as n5 [[./owl-uml-node/n5]] #FFFFFF {\n}\nn1 -right-> n2 [[./owl-uml-node/n6]] : dependency evidence\nn1 -right-> n3 [[./owl-uml-node/n7]] : dependency kind\nn4 -up-|> n1\nn5 -up-|> n1\n@enduml\n"
+}
