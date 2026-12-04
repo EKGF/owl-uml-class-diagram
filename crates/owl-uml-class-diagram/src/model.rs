@@ -1,6 +1,12 @@
 //! The bounded semantic input of one class diagram.
 use {
-    super::{NodeKind, constraints, context::Context, expression::ClassAxiom},
+    super::{
+        NodeKind,
+        constraints,
+        context::Context,
+        expression::ClassAxiom,
+        options::FactLimit,
+    },
     anyhow::{Result, ensure},
     serde::{Deserialize, Serialize},
 };
@@ -141,8 +147,8 @@ impl Diagram {
         );
         let diagram: Self = serde_json::from_str(source)?;
         ensure!(
-            diagram.edges.len() <= 18,
-            "class diagram exceeds eighteen relationship budget"
+            diagram.edges.len() <= FactLimit::MAX,
+            "class diagram exceeds its relationship budget"
         );
         ensure!(
             diagram.shapes.len() <= 32 &&

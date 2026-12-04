@@ -1,0 +1,46 @@
+{
+  "schema": 3,
+  "nodes": [
+    {
+      "id": "https://ekgf.org/ontology/artifact-dependency#Dependency",
+      "label": "Dependency",
+      "kind": "Class",
+      "link": "https://ekgf.org/ontology/artifact-dependency#Dependency"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-dependency#ExplicitDependency",
+      "label": "Explicit dependency",
+      "kind": "Class",
+      "link": "https://ekgf.org/ontology/artifact-dependency#ExplicitDependency"
+    }
+  ],
+  "focus": 1,
+  "hierarchy": true,
+  "boxes": [
+    {
+      "class": {
+        "node": 0
+      }
+    },
+    {
+      "class": {
+        "node": 1
+      }
+    }
+  ],
+  "relations": [
+    {
+      "generalization": {
+        "child": 1,
+        "parent": 0,
+        "placement": "up"
+      }
+    }
+  ],
+  "notes": [],
+  "description": [
+    "Dependency is a class.",
+    "Explicit dependency is a class.",
+    "Explicit dependency is a kind of Dependency."
+  ]
+}

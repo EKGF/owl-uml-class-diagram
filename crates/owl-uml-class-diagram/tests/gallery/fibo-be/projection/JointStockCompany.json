@@ -1,0 +1,48 @@
+{
+  "schema": 3,
+  "nodes": [
+    {
+      "id": "https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/JointStockCompany",
+      "label": "fibo-be:Corporations/Corporations/JointStockCompany",
+      "kind": "Class",
+      "link": "https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/JointStockCompany"
+    },
+    {
+      "id": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/JointStockCompany",
+      "label": "joint stock company (fibo-be:LegalEntities/CorporateBodies/JointStockCompany)",
+      "kind": "Class",
+      "link": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/JointStockCompany",
+      "imported": true
+    }
+  ],
+  "focus": 0,
+  "hierarchy": false,
+  "boxes": [
+    {
+      "class": {
+        "node": 0
+      }
+    },
+    {
+      "class": {
+        "node": 1
+      }
+    }
+  ],
+  "relations": [
+    {
+      "constraint": {
+        "first": 0,
+        "second": 1,
+        "kind": "equivalent",
+        "placement": "free"
+      }
+    }
+  ],
+  "notes": [],
+  "description": [
+    "fibo-be:Corporations/Corporations/JointStockCompany is a class.",
+    "joint stock company (fibo-be:LegalEntities/CorporateBodies/JointStockCompany) is a class.",
+    "fibo-be:Corporations/Corporations/JointStockCompany and joint stock company (fibo-be:LegalEntities/CorporateBodies/JointStockCompany) are equivalent."
+  ]
+}

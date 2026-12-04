@@ -1,0 +1,62 @@
+{
+  "schema": 3,
+  "nodes": [
+    {
+      "id": "http://www.w3.org/ns/dcat#Dataset",
+      "label": "dcat:Dataset",
+      "kind": "Resource",
+      "link": "http://www.w3.org/ns/dcat#Dataset",
+      "imported": true
+    },
+    {
+      "id": "https://www.omg.org/spec/DPROD/dprod/InformationSensitivityClassification",
+      "label": "information sensitivity classification",
+      "kind": "Class",
+      "link": "https://www.omg.org/spec/DPROD/dprod/InformationSensitivityClassification"
+    },
+    {
+      "id": "https://www.omg.org/spec/DPROD/dprod/informationSensitivityClassification",
+      "label": "information sensitivity classification",
+      "kind": "Object property",
+      "link": "https://www.omg.org/spec/DPROD/dprod/informationSensitivityClassification"
+    },
+    {
+      "id": "https://www.omg.org/spec/DPROD/shapes/InformationSensitivityClassificationShape",
+      "label": "information sensitivity classification shape (InformationSensitivityClassificationShape)",
+      "kind": "Resource",
+      "link": "https://www.omg.org/spec/DPROD/shapes/InformationSensitivityClassificationShape",
+      "imported": true
+    }
+  ],
+  "focus": 1,
+  "hierarchy": false,
+  "boxes": [
+    {
+      "class": {
+        "node": 0,
+        "stereotype": "external"
+      }
+    },
+    {
+      "class": {
+        "node": 1
+      }
+    }
+  ],
+  "relations": [
+    {
+      "association": {
+        "from": 0,
+        "to": 1,
+        "property": 2,
+        "placement": "free"
+      }
+    }
+  ],
+  "notes": [],
+  "description": [
+    "dcat:Dataset is a class, external.",
+    "information sensitivity classification is a class.",
+    "dcat:Dataset is associated with information sensitivity classification by information sensitivity classification."
+  ]
+}

@@ -1,0 +1,297 @@
+{
+  "schema": 3,
+  "nodes": [
+    {
+      "id": "http://purl.org/dc/terms/description",
+      "label": "dct:description",
+      "kind": "Annotation property",
+      "link": "http://purl.org/dc/terms/description",
+      "imported": true
+    },
+    {
+      "id": "http://www.w3.org/2000/01/rdf-schema#label",
+      "label": "rdfs:label",
+      "kind": "Resource",
+      "link": "http://www.w3.org/2000/01/rdf-schema#label",
+      "imported": true
+    },
+    {
+      "id": "http://www.w3.org/2001/XMLSchema#string",
+      "label": "xsd:string",
+      "kind": "Resource",
+      "link": "http://www.w3.org/2001/XMLSchema#string",
+      "imported": true,
+      "datatype": true
+    },
+    {
+      "id": "http://www.w3.org/2004/02/skos/core#Concept",
+      "label": "skos:Concept",
+      "kind": "Resource",
+      "link": "http://www.w3.org/2004/02/skos/core#Concept",
+      "imported": true
+    },
+    {
+      "id": "http://www.w3.org/ns/dcat#DataService",
+      "label": "dcat:DataService",
+      "kind": "Resource",
+      "link": "http://www.w3.org/ns/dcat#DataService",
+      "imported": true
+    },
+    {
+      "id": "http://www.w3.org/ns/dcat#Dataset",
+      "label": "dcat:Dataset",
+      "kind": "Resource",
+      "link": "http://www.w3.org/ns/dcat#Dataset",
+      "imported": true
+    },
+    {
+      "id": "http://www.w3.org/ns/dcat#Resource",
+      "label": "dcat:Resource",
+      "kind": "Resource",
+      "link": "http://www.w3.org/ns/dcat#Resource",
+      "imported": true
+    },
+    {
+      "id": "http://www.w3.org/ns/odrl/2/Policy",
+      "label": "Policy",
+      "kind": "Resource",
+      "link": "http://www.w3.org/ns/odrl/2/Policy",
+      "imported": true
+    },
+    {
+      "id": "http://www.w3.org/ns/odrl/2/hasPolicy",
+      "label": "hasPolicy",
+      "kind": "Resource",
+      "link": "http://www.w3.org/ns/odrl/2/hasPolicy",
+      "imported": true
+    },
+    {
+      "id": "http://www.w3.org/ns/prov#Agent",
+      "label": "prov:Agent",
+      "kind": "Resource",
+      "link": "http://www.w3.org/ns/prov#Agent",
+      "imported": true
+    },
+    {
+      "id": "https://www.omg.org/spec/DPROD/dprod/DataProduct",
+      "label": "data product",
+      "kind": "Class",
+      "link": "https://www.omg.org/spec/DPROD/dprod/DataProduct"
+    },
+    {
+      "id": "https://www.omg.org/spec/DPROD/dprod/dataProductLifecycleStatus",
+      "label": "data product lifecycle status",
+      "kind": "Object property",
+      "link": "https://www.omg.org/spec/DPROD/dprod/dataProductLifecycleStatus"
+    },
+    {
+      "id": "https://www.omg.org/spec/DPROD/dprod/dataProductOwner",
+      "label": "data product owner",
+      "kind": "Object property",
+      "link": "https://www.omg.org/spec/DPROD/dprod/dataProductOwner"
+    },
+    {
+      "id": "https://www.omg.org/spec/DPROD/dprod/domain",
+      "label": "domain",
+      "kind": "Object property",
+      "link": "https://www.omg.org/spec/DPROD/dprod/domain"
+    },
+    {
+      "id": "https://www.omg.org/spec/DPROD/dprod/inputDataset",
+      "label": "input dataset",
+      "kind": "Object property",
+      "link": "https://www.omg.org/spec/DPROD/dprod/inputDataset"
+    },
+    {
+      "id": "https://www.omg.org/spec/DPROD/dprod/inputPort",
+      "label": "input port",
+      "kind": "Object property",
+      "link": "https://www.omg.org/spec/DPROD/dprod/inputPort"
+    },
+    {
+      "id": "https://www.omg.org/spec/DPROD/dprod/outputDataset",
+      "label": "output dataset",
+      "kind": "Object property",
+      "link": "https://www.omg.org/spec/DPROD/dprod/outputDataset"
+    },
+    {
+      "id": "https://www.omg.org/spec/DPROD/dprod/outputPort",
+      "label": "output port",
+      "kind": "Object property",
+      "link": "https://www.omg.org/spec/DPROD/dprod/outputPort"
+    },
+    {
+      "id": "https://www.omg.org/spec/DPROD/dprod/purpose",
+      "label": "purpose",
+      "kind": "Datatype property",
+      "link": "https://www.omg.org/spec/DPROD/dprod/purpose"
+    },
+    {
+      "id": "https://www.omg.org/spec/DPROD/shapes/DataProductShape",
+      "label": "data product shape (DataProductShape)",
+      "kind": "Resource",
+      "link": "https://www.omg.org/spec/DPROD/shapes/DataProductShape",
+      "imported": true
+    }
+  ],
+  "focus": 10,
+  "hierarchy": true,
+  "boxes": [
+    {
+      "class": {
+        "node": 3,
+        "stereotype": "external"
+      }
+    },
+    {
+      "class": {
+        "node": 4,
+        "stereotype": "external"
+      }
+    },
+    {
+      "class": {
+        "node": 5,
+        "stereotype": "external"
+      }
+    },
+    {
+      "class": {
+        "node": 6,
+        "stereotype": "external"
+      }
+    },
+    {
+      "class": {
+        "node": 7,
+        "stereotype": "external"
+      }
+    },
+    {
+      "class": {
+        "node": 9,
+        "stereotype": "external"
+      }
+    },
+    {
+      "class": {
+        "node": 10,
+        "members": [
+          {
+            "name": "dct:description",
+            "types": [
+              "xsd:string"
+            ],
+            "link": 0
+          },
+          {
+            "name": "rdfs:label",
+            "types": [
+              "xsd:string"
+            ],
+            "link": 1
+          },
+          {
+            "name": "domain",
+            "link": 13
+          },
+          {
+            "name": "purpose",
+            "types": [
+              "xsd:string"
+            ],
+            "link": 18
+          }
+        ]
+      }
+    }
+  ],
+  "relations": [
+    {
+      "association": {
+        "from": 10,
+        "to": 3,
+        "property": 11,
+        "target_multiplicity": "0..1",
+        "placement": "side"
+      }
+    },
+    {
+      "association": {
+        "from": 10,
+        "to": 9,
+        "property": 12,
+        "placement": "side"
+      }
+    },
+    {
+      "association": {
+        "from": 10,
+        "to": 5,
+        "property": 14,
+        "placement": "side"
+      }
+    },
+    {
+      "association": {
+        "from": 10,
+        "to": 7,
+        "property": 8,
+        "placement": "side"
+      }
+    },
+    {
+      "association": {
+        "from": 10,
+        "to": 4,
+        "property": 15,
+        "placement": "side"
+      }
+    },
+    {
+      "association": {
+        "from": 10,
+        "to": 5,
+        "property": 16,
+        "placement": "side"
+      }
+    },
+    {
+      "association": {
+        "from": 10,
+        "to": 4,
+        "property": 17,
+        "placement": "side"
+      }
+    },
+    {
+      "generalization": {
+        "child": 10,
+        "parent": 6,
+        "placement": "up"
+      }
+    }
+  ],
+  "notes": [],
+  "description": [
+    "skos:Concept is a class, external.",
+    "dcat:DataService is a class, external.",
+    "dcat:Dataset is a class, external.",
+    "dcat:Resource is a class, external.",
+    "Policy is a class, external.",
+    "prov:Agent is a class, external.",
+    "data product is a class.",
+    "data product has attribute dct:description of type xsd:string.",
+    "data product has attribute rdfs:label of type xsd:string.",
+    "data product has attribute domain.",
+    "data product has attribute purpose of type xsd:string.",
+    "data product is associated with skos:Concept by data product lifecycle status, multiplicity 0..1.",
+    "data product is associated with prov:Agent by data product owner.",
+    "data product is associated with dcat:Dataset by input dataset.",
+    "data product is associated with Policy by hasPolicy.",
+    "data product is associated with dcat:DataService by input port.",
+    "data product is associated with dcat:Dataset by output dataset.",
+    "data product is associated with dcat:DataService by output port.",
+    "data product is a kind of dcat:Resource."
+  ]
+}

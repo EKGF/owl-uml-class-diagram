@@ -1,0 +1,48 @@
+{
+  "schema": 3,
+  "nodes": [
+    {
+      "id": "https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/PubliclyHeldCompany",
+      "label": "fibo-be:Corporations/Corporations/PubliclyHeldCompany",
+      "kind": "Class",
+      "link": "https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/PubliclyHeldCompany"
+    },
+    {
+      "id": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/PubliclyHeldCompany",
+      "label": "publicly held company (fibo-be:LegalEntities/CorporateBodies/PubliclyHeldCompany)",
+      "kind": "Class",
+      "link": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/PubliclyHeldCompany",
+      "imported": true
+    }
+  ],
+  "focus": 0,
+  "hierarchy": false,
+  "boxes": [
+    {
+      "class": {
+        "node": 0
+      }
+    },
+    {
+      "class": {
+        "node": 1
+      }
+    }
+  ],
+  "relations": [
+    {
+      "constraint": {
+        "first": 0,
+        "second": 1,
+        "kind": "equivalent",
+        "placement": "free"
+      }
+    }
+  ],
+  "notes": [],
+  "description": [
+    "fibo-be:Corporations/Corporations/PubliclyHeldCompany is a class.",
+    "publicly held company (fibo-be:LegalEntities/CorporateBodies/PubliclyHeldCompany) is a class.",
+    "fibo-be:Corporations/Corporations/PubliclyHeldCompany and publicly held company (fibo-be:LegalEntities/CorporateBodies/PubliclyHeldCompany) are equivalent."
+  ]
+}

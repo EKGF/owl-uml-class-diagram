@@ -1,0 +1,74 @@
+{
+  "schema": 3,
+  "nodes": [
+    {
+      "id": "https://ekgf.org/ontology/artifact-governance#Authority",
+      "label": "Authority",
+      "kind": "Class",
+      "link": "https://ekgf.org/ontology/artifact-governance#Authority"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-governance#AuthorityPublishingRole",
+      "label": "Authority publishing role",
+      "kind": "Class",
+      "link": "https://ekgf.org/ontology/artifact-governance#AuthorityPublishingRole"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-governance#OrganizationCategory",
+      "label": "Organization category",
+      "kind": "Class",
+      "link": "https://ekgf.org/ontology/artifact-governance#OrganizationCategory"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-governance#publishingRole",
+      "label": "Publishing role",
+      "kind": "Object property",
+      "link": "https://ekgf.org/ontology/artifact-governance#publishingRole"
+    }
+  ],
+  "focus": 1,
+  "hierarchy": false,
+  "boxes": [
+    {
+      "class": {
+        "node": 0
+      }
+    },
+    {
+      "class": {
+        "node": 1
+      }
+    },
+    {
+      "class": {
+        "node": 2
+      }
+    }
+  ],
+  "relations": [
+    {
+      "association": {
+        "from": 0,
+        "to": 1,
+        "property": 3,
+        "placement": "free"
+      }
+    },
+    {
+      "constraint": {
+        "first": 2,
+        "second": 1,
+        "kind": "disjoint",
+        "placement": "free"
+      }
+    }
+  ],
+  "notes": [],
+  "description": [
+    "Authority is a class.",
+    "Authority publishing role is a class.",
+    "Organization category is a class.",
+    "Authority is associated with Authority publishing role by Publishing role.",
+    "Organization category and Authority publishing role are disjoint."
+  ]
+}

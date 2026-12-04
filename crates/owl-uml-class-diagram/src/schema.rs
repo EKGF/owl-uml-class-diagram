@@ -18,7 +18,23 @@ pub use crate::{
     },
     kind::NodeKind,
     model::{Diagram, Edge, Node},
+    projection::{
+        Association,
+        Bidirectional,
+        ClassBox,
+        ClassConstraint,
+        ConstraintKind,
+        Generalization,
+        Member,
+        NodeIndex,
+        Note,
+        Placement,
+        Relation,
+        Stereotype,
+        UmlBox,
+        UmlProjection,
+    },
 };
 
 /// The JSON schema version this crate writes and reads.
-pub const SCHEMA_VERSION: u32 = 2;
+pub const SCHEMA_VERSION: u32 = 3;

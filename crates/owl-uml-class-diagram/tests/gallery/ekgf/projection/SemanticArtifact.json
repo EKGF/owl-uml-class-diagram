@@ -1,0 +1,115 @@
+{
+  "schema": 3,
+  "nodes": [
+    {
+      "id": "http://www.w3.org/2000/01/rdf-schema#Resource",
+      "label": "rdfs:Resource",
+      "kind": "Resource",
+      "link": "http://www.w3.org/2000/01/rdf-schema#Resource",
+      "imported": true
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-dependency#Dependency",
+      "label": "Dependency",
+      "kind": "Class",
+      "link": "https://ekgf.org/ontology/artifact-dependency#Dependency"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-dependency#DependencyResolution",
+      "label": "Dependency resolution",
+      "kind": "Class",
+      "link": "https://ekgf.org/ontology/artifact-dependency#DependencyResolution"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-dependency#SemanticArtifact",
+      "label": "Semantic artifact",
+      "kind": "Class",
+      "link": "https://ekgf.org/ontology/artifact-dependency#SemanticArtifact"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-dependency#dependentArtifact",
+      "label": "dependent artifact",
+      "kind": "Object property",
+      "link": "https://ekgf.org/ontology/artifact-dependency#dependentArtifact"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-dependency#dependsOn",
+      "label": "depends on",
+      "kind": "Object property",
+      "link": "https://ekgf.org/ontology/artifact-dependency#dependsOn"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-dependency#hasDependency",
+      "label": "has dependency",
+      "kind": "Object property",
+      "link": "https://ekgf.org/ontology/artifact-dependency#hasDependency"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-dependency#resolvedArtifact",
+      "label": "resolved artifact",
+      "kind": "Object property",
+      "link": "https://ekgf.org/ontology/artifact-dependency#resolvedArtifact"
+    }
+  ],
+  "focus": 3,
+  "hierarchy": false,
+  "boxes": [
+    {
+      "class": {
+        "node": 1
+      }
+    },
+    {
+      "class": {
+        "node": 2
+      }
+    },
+    {
+      "class": {
+        "node": 3,
+        "members": [
+          {
+            "name": "depends on",
+            "link": 5
+          }
+        ]
+      }
+    }
+  ],
+  "relations": [
+    {
+      "association": {
+        "from": 1,
+        "to": 3,
+        "property": 4,
+        "placement": "free"
+      }
+    },
+    {
+      "association": {
+        "from": 3,
+        "to": 1,
+        "property": 6,
+        "placement": "free"
+      }
+    },
+    {
+      "association": {
+        "from": 2,
+        "to": 3,
+        "property": 7,
+        "placement": "free"
+      }
+    }
+  ],
+  "notes": [],
+  "description": [
+    "Dependency is a class.",
+    "Dependency resolution is a class.",
+    "Semantic artifact is a class.",
+    "Semantic artifact has attribute depends on.",
+    "Dependency is associated with Semantic artifact by dependent artifact.",
+    "Semantic artifact is associated with Dependency by has dependency.",
+    "Dependency resolution is associated with Semantic artifact by resolved artifact."
+  ]
+}

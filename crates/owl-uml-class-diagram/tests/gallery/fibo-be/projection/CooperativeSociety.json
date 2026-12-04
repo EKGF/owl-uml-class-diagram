@@ -1,0 +1,60 @@
+{
+  "schema": 3,
+  "nodes": [
+    {
+      "id": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/CooperativeSociety",
+      "label": "cooperative society",
+      "kind": "Class",
+      "link": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/CooperativeSociety"
+    },
+    {
+      "id": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalBusinessEntity",
+      "label": "functional business entity",
+      "kind": "Class",
+      "link": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalBusinessEntity"
+    },
+    {
+      "id": "https://www.omg.org/spec/Commons/Organizations/FormalOrganization",
+      "label": "cmns:Organizations/FormalOrganization",
+      "kind": "Resource",
+      "link": "https://www.omg.org/spec/Commons/Organizations/FormalOrganization",
+      "imported": true
+    },
+    {
+      "id": "https://www.omg.org/spec/Commons/RolesAndCompositions/isPlayedBy",
+      "label": "cmns:RolesAndCompositions/isPlayedBy",
+      "kind": "Resource",
+      "link": "https://www.omg.org/spec/Commons/RolesAndCompositions/isPlayedBy",
+      "imported": true
+    }
+  ],
+  "focus": 0,
+  "hierarchy": true,
+  "boxes": [
+    {
+      "class": {
+        "node": 0
+      }
+    },
+    {
+      "class": {
+        "node": 1
+      }
+    }
+  ],
+  "relations": [
+    {
+      "generalization": {
+        "child": 0,
+        "parent": 1,
+        "placement": "up"
+      }
+    }
+  ],
+  "notes": [],
+  "description": [
+    "cooperative society is a class.",
+    "functional business entity is a class.",
+    "cooperative society is a kind of functional business entity."
+  ]
+}

@@ -144,13 +144,6 @@ impl Verbalization {
         self.say(format!("{} {relation} {}.", from.label, to.label));
     }
 
-    /// The complete description of a diagram documenting `focus`.
-    pub fn describe(&self, focus: &Node) -> String {
-        let mut text = format!("UML class diagram of {}.", focus.label);
-        for sentence in &self.sentences {
-            text.push(' ');
-            text.push_str(sentence);
-        }
-        text
-    }
+    /// The sentences, in drawing order.
+    pub fn into_sentences(self) -> Vec<String> { self.sentences }
 }

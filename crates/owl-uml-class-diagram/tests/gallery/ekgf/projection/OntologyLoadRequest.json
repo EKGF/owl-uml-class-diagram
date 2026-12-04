@@ -1,0 +1,95 @@
+{
+  "schema": 3,
+  "nodes": [
+    {
+      "id": "http://www.w3.org/2000/01/rdf-schema#Resource",
+      "label": "rdfs:Resource",
+      "kind": "Resource",
+      "link": "http://www.w3.org/2000/01/rdf-schema#Resource",
+      "imported": true
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-dependency#Dependency",
+      "label": "Dependency",
+      "kind": "Class",
+      "link": "https://ekgf.org/ontology/artifact-dependency#Dependency"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-dependency#OntologyLoadRequest",
+      "label": "Ontology load request",
+      "kind": "Class",
+      "link": "https://ekgf.org/ontology/artifact-dependency#OntologyLoadRequest"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-dependency#loadRequestAuthority",
+      "label": "load request authority",
+      "kind": "Object property",
+      "link": "https://ekgf.org/ontology/artifact-dependency#loadRequestAuthority"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-dependency#loadRequestDependency",
+      "label": "load request dependency",
+      "kind": "Object property",
+      "link": "https://ekgf.org/ontology/artifact-dependency#loadRequestDependency"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-dependency#loadRequestFamily",
+      "label": "load request family",
+      "kind": "Object property",
+      "link": "https://ekgf.org/ontology/artifact-dependency#loadRequestFamily"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-dependency#loadRequestTarget",
+      "label": "load request target",
+      "kind": "Object property",
+      "link": "https://ekgf.org/ontology/artifact-dependency#loadRequestTarget"
+    }
+  ],
+  "focus": 2,
+  "hierarchy": false,
+  "boxes": [
+    {
+      "class": {
+        "node": 1
+      }
+    },
+    {
+      "class": {
+        "node": 2,
+        "members": [
+          {
+            "name": "load request authority",
+            "link": 3
+          },
+          {
+            "name": "load request family",
+            "link": 5
+          },
+          {
+            "name": "load request target",
+            "link": 6
+          }
+        ]
+      }
+    }
+  ],
+  "relations": [
+    {
+      "association": {
+        "from": 2,
+        "to": 1,
+        "property": 4,
+        "placement": "free"
+      }
+    }
+  ],
+  "notes": [],
+  "description": [
+    "Dependency is a class.",
+    "Ontology load request is a class.",
+    "Ontology load request has attribute load request authority.",
+    "Ontology load request has attribute load request family.",
+    "Ontology load request has attribute load request target.",
+    "Ontology load request is associated with Dependency by load request dependency."
+  ]
+}

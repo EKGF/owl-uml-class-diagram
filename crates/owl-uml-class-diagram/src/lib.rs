@@ -24,7 +24,7 @@ mod neighborhood;
 mod ontology;
 mod options;
 mod origin;
-mod plantuml_source;
+mod projection;
 mod property_declaration;
 mod read;
 mod restriction;
@@ -44,7 +44,7 @@ pub use {
     model::{Diagram, Edge, Node},
     multiplicity::{Cardinality, Multiplicity},
     neighborhood::ClassNeighborhood,
-    options::Options,
-    plantuml_source::Rendering as PlantUml,
+    options::{FactLimit, Options},
+    projection::Rendering as PlantUml,
     schema::SCHEMA_VERSION,
 };

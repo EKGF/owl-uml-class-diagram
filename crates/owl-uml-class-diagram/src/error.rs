@@ -20,6 +20,14 @@ pub enum Error {
         /// The version supported.
         expected: u32,
     },
+    /// A fact limit outside the supported range.
+    #[error("fact limit {requested} is not between 1 and {max}")]
+    FactLimit {
+        /// The requested limit.
+        requested: usize,
+        /// The largest supported limit.
+        max:       usize,
+    },
     /// The input RDF text could not be parsed.
     #[error("invalid RDF input: {0}")]
     Syntax(#[from] oxttl::TurtleSyntaxError),
