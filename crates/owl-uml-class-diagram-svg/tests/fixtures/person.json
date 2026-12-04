@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "focus": {
+    "id": "https://example.org/Person",
+    "label": "Person",
+    "kind": "Class",
+    "link": "#Person"
+  },
+  "edges": [
+    {
+      "from": {
+        "id": "https://example.org/Person",
+        "label": "Person",
+        "kind": "Class",
+        "link": "#Person"
+      },
+      "relation": "subClassOf",
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+      "to": {
+        "id": "https://example.org/Agent",
+        "label": "Agent",
+        "kind": "Class",
+        "link": null,
+        "imported": true
+      }
+    }
+  ],
+  "limited": false
+}

@@ -20,4 +20,4 @@ jobs:
       - run: cargo clippy --lib -- -D warnings
       - run: cargo clippy --tests -- -D warnings
       - run: cargo test
-      - run: cargo build --lib --target wasm32-unknown-unknown -p owl-uml-class-diagram
+      - run: cargo build --lib --target wasm32-unknown-unknown -p owl-uml-class-diagram -p owl-uml-class-diagram-svg

@@ -1,0 +1,204 @@
+{
+  "schema": 1,
+  "focus": {
+    "id": "https://example.org/fleet#Order",
+    "label": "Order",
+    "kind": "Class",
+    "link": "#Order"
+  },
+  "edges": [
+    {
+      "from": {
+        "id": "https://example.org/fleet#hasCustomer",
+        "label": "customer",
+        "kind": "Object property",
+        "link": "#hasCustomer"
+      },
+      "relation": "domain",
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+      "to": {
+        "id": "https://example.org/fleet#Order",
+        "label": "Order",
+        "kind": "Class",
+        "link": "#Order"
+      }
+    },
+    {
+      "from": {
+        "id": "https://example.org/fleet#hasCustomer",
+        "label": "customer",
+        "kind": "Object property",
+        "link": "#hasCustomer"
+      },
+      "relation": "range",
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+      "to": {
+        "id": "https://example.org/fleet#Customer",
+        "label": "Customer",
+        "kind": "Class",
+        "link": "#Customer"
+      }
+    },
+    {
+      "from": {
+        "id": "https://example.org/fleet#hasProduct",
+        "label": "line item",
+        "kind": "Object property",
+        "link": "#hasProduct"
+      },
+      "relation": "domain",
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+      "to": {
+        "id": "https://example.org/fleet#Order",
+        "label": "Order",
+        "kind": "Class",
+        "link": "#Order"
+      }
+    },
+    {
+      "from": {
+        "id": "https://example.org/fleet#hasProduct",
+        "label": "line item",
+        "kind": "Object property",
+        "link": "#hasProduct"
+      },
+      "relation": "range",
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+      "to": {
+        "id": "https://example.org/fleet#Product",
+        "label": "Product",
+        "kind": "Class",
+        "link": "#Product"
+      }
+    },
+    {
+      "from": {
+        "id": "https://example.org/fleet#hasInvoice",
+        "label": "invoice",
+        "kind": "Object property",
+        "link": "#hasInvoice"
+      },
+      "relation": "domain",
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+      "to": {
+        "id": "https://example.org/fleet#Order",
+        "label": "Order",
+        "kind": "Class",
+        "link": "#Order"
+      }
+    },
+    {
+      "from": {
+        "id": "https://example.org/fleet#hasInvoice",
+        "label": "invoice",
+        "kind": "Object property",
+        "link": "#hasInvoice"
+      },
+      "relation": "range",
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+      "to": {
+        "id": "https://example.org/fleet#Invoice",
+        "label": "Invoice",
+        "kind": "Class",
+        "link": "#Invoice"
+      }
+    },
+    {
+      "from": {
+        "id": "https://example.org/fleet#hasShipment",
+        "label": "shipment",
+        "kind": "Object property",
+        "link": "#hasShipment"
+      },
+      "relation": "domain",
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+      "to": {
+        "id": "https://example.org/fleet#Order",
+        "label": "Order",
+        "kind": "Class",
+        "link": "#Order"
+      }
+    },
+    {
+      "from": {
+        "id": "https://example.org/fleet#hasShipment",
+        "label": "shipment",
+        "kind": "Object property",
+        "link": "#hasShipment"
+      },
+      "relation": "range",
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+      "to": {
+        "id": "https://example.org/fleet#Shipment",
+        "label": "Shipment",
+        "kind": "Class",
+        "link": "#Shipment"
+      }
+    },
+    {
+      "from": {
+        "id": "https://example.org/fleet#hasWarehouse",
+        "label": "fulfilled from",
+        "kind": "Object property",
+        "link": "#hasWarehouse"
+      },
+      "relation": "domain",
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+      "to": {
+        "id": "https://example.org/fleet#Order",
+        "label": "Order",
+        "kind": "Class",
+        "link": "#Order"
+      }
+    },
+    {
+      "from": {
+        "id": "https://example.org/fleet#hasWarehouse",
+        "label": "fulfilled from",
+        "kind": "Object property",
+        "link": "#hasWarehouse"
+      },
+      "relation": "range",
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+      "to": {
+        "id": "https://example.org/fleet#Warehouse",
+        "label": "Warehouse",
+        "kind": "Class",
+        "link": "#Warehouse"
+      }
+    },
+    {
+      "from": {
+        "id": "https://example.org/fleet#hasCurrency",
+        "label": "priced in",
+        "kind": "Object property",
+        "link": "#hasCurrency"
+      },
+      "relation": "domain",
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+      "to": {
+        "id": "https://example.org/fleet#Order",
+        "label": "Order",
+        "kind": "Class",
+        "link": "#Order"
+      }
+    },
+    {
+      "from": {
+        "id": "https://example.org/fleet#hasCurrency",
+        "label": "priced in",
+        "kind": "Object property",
+        "link": "#hasCurrency"
+      },
+      "relation": "range",
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+      "to": {
+        "id": "https://example.org/fleet#Currency",
+        "label": "Currency",
+        "kind": "Class",
+        "link": "#Currency"
+      }
+    }
+  ],
+  "limited": true
+}
