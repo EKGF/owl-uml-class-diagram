@@ -19,7 +19,7 @@ let focus = Node {
 };
 let rendering = render(&ClassNeighborhood::new(focus), Theme::Adaptive).unwrap();
 assert!(rendering.svg().starts_with("<svg"));
-assert_eq!(rendering.description(), "UML class diagram of Person.");
+assert!(rendering.description().starts_with("UML class diagram of Person."));
 ```
 
 ## Layout
@@ -32,8 +32,12 @@ orthogonal and never pass through a box; a relation that does not fit the
 bands is routed around the outside of the drawing. Equal input gives
 byte-identical output.
 
-A [`Scene`] can also be built directly, with members, class constraints,
-notes and stereotypes, for producers that compute their own UML projection.
+The notation comes from the core crate's UML projection
+(`ClassNeighborhood::projection`): boxes, member rows, multiplicities, tags,
+lines, notes and the description are exactly those GraphArch draws with
+PlantUML; this crate only lays them out and draws them. A [`Scene`] can also
+be built directly, or from any `UmlProjection` with
+[`Scene::from_projection`].
 
 ## Text
 

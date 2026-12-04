@@ -1,8 +1,8 @@
-//! The UML notation drawn for schema-1 facts.
+//! The scene follows the core crate's UML projection.
 mod support;
 
 use {
-    owl_uml_class_diagram_svg::{RelationKind, Stereotype, Tag, Theme},
+    owl_uml_class_diagram_svg::{Link, RelationKind, Stereotype, Theme},
     support::Fixture,
 };
 
@@ -15,7 +15,7 @@ fn vehicle() -> owl_uml_class_diagram_svg::Scene {
 }
 
 #[test]
-fn datatype_properties_become_attributes_and_object_properties_associations() {
+fn members_and_lines_come_from_the_projection() {
     let scene = vehicle();
     let rows: Vec<String> = scene
         .focus()
@@ -24,20 +24,11 @@ fn datatype_properties_become_attributes_and_object_properties_associations() {
         .map(|m| format!("{m:?}"))
         .collect();
     assert_eq!(rows.len(), 2, "{rows:?}");
-    let description =
-        scene.render(Theme::Fixed).unwrap().description().to_owned();
     assert!(
-        description.contains(
-            "Vehicle has vehicle identification number : xsd:string."
-        )
-    );
-    assert!(description.contains(
-        "Vehicle is associated with Person (people:Person) by has owner."
-    ));
-    assert!(
-        description.contains(
-            "Any resource is associated with Country by registered in."
-        )
+        scene
+            .boxes()
+            .iter()
+            .any(|b| b.stereotype() == Some(Stereotype::Any))
     );
     assert!(
         scene
@@ -45,32 +36,34 @@ fn datatype_properties_become_attributes_and_object_properties_associations() {
             .iter()
             .all(|b| b.stereotype() != Some(Stereotype::Datatype))
     );
-}
-
-#[test]
-fn disjoint_siblings_tag_their_generalizations_and_equivalence_is_a_dashed_line()
- {
-    let scene = vehicle();
-    let disjoint = scene
-        .relations()
-        .iter()
-        .filter(|r| r.kind() == RelationKind::Generalization)
-        .filter(|r| format!("{r:?}").contains("Disjoint"))
-        .count();
-    assert_eq!(disjoint, 2);
-    assert!(
+    let kinds = |kind: RelationKind| {
         scene
             .relations()
             .iter()
-            .any(|r| r.kind() == RelationKind::Constraint)
+            .filter(|r| r.kind() == kind)
+            .count()
+    };
+    assert_eq!(kinds(RelationKind::Generalization), 3);
+    assert_eq!(kinds(RelationKind::Constraint), 1);
+    assert_eq!(kinds(RelationKind::Dependency), 1);
+}
+
+#[test]
+fn the_description_is_the_projection_description() {
+    let text = owl_uml_class_diagram::ClassNeighborhood::parse(
+        &std::fs::read_to_string(Fixture::dir().join("fixtures/vehicle.json"))
+            .unwrap(),
+    )
+    .unwrap()
+    .projection()
+    .describe();
+    assert_eq!(
+        vehicle().render(Theme::Fixed).unwrap().description(),
+        text
     );
-    let _ = Tag::Disjoint;
 }
 
 #[test]
 fn unsafe_links_are_refused() {
-    assert!(
-        owl_uml_class_diagram_svg::Link::try_new("javascript:alert(1)")
-            .is_err()
-    );
+    assert!(Link::try_new("javascript:alert(1)").is_err());
 }

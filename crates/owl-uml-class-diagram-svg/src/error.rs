@@ -21,6 +21,9 @@ pub enum Error {
     /// A relation joins a box to itself.
     #[error("relation from {0} to itself")]
     SelfRelation(String),
+    /// A multiplicity is not UML notation such as `1..*`.
+    #[error("invalid multiplicity {0:?}")]
+    Multiplicity(String),
     /// A bounded collection exceeds its budget.
     #[error("diagram exceeds its {what} budget")]
     Budget {
