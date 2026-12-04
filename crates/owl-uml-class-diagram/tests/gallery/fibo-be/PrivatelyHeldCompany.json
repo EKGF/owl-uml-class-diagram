@@ -1,0 +1,33 @@
+{
+  "description": "UML class diagram of fibo-be:Corporations/Corporations/PrivatelyHeldCompany. fibo-be:Corporations/Corporations/PrivatelyHeldCompany is a class. privately held company (fibo-be:LegalEntities/CorporateBodies/PrivatelyHeldCompany) is a class. fibo-be:Corporations/Corporations/PrivatelyHeldCompany and privately held company (fibo-be:LegalEntities/CorporateBodies/PrivatelyHeldCompany) are equivalent.",
+  "diagram": {
+    "edges": [
+      {
+        "from": {
+          "id": "https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/PrivatelyHeldCompany",
+          "kind": "Class",
+          "label": "fibo-be:Corporations/Corporations/PrivatelyHeldCompany",
+          "link": "https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/PrivatelyHeldCompany"
+        },
+        "predicate": "http://www.w3.org/2002/07/owl#equivalentClass",
+        "relation": "owl:equivalentClass",
+        "to": {
+          "id": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/PrivatelyHeldCompany",
+          "imported": true,
+          "kind": "Class",
+          "label": "privately held company (fibo-be:LegalEntities/CorporateBodies/PrivatelyHeldCompany)",
+          "link": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/PrivatelyHeldCompany"
+        }
+      }
+    ],
+    "focus": {
+      "id": "https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/PrivatelyHeldCompany",
+      "kind": "Class",
+      "label": "fibo-be:Corporations/Corporations/PrivatelyHeldCompany",
+      "link": "https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/PrivatelyHeldCompany"
+    },
+    "limited": false
+  },
+  "focus": "https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/PrivatelyHeldCompany",
+  "source": "@startuml\n!pragma layout smetana\nallowmixing\nleft to right direction\nhide empty members\nhide circle\nskinparam shadowing false\nskinparam backgroundColor transparent\nskinparam defaultFontName Arial\nskinparam defaultFontSize 14\nskinparam ArrowColor #68758A\nskinparam nodesep 30\nskinparam ranksep 45\nclass \"fibo-be:\\nCorporations&#47;\\nCorporations&#47;\\nPrivatelyHeld\\nCompany\" as n0 [[./owl-uml-node/n0]] #E9EDFF {\n}\nclass \"privately held company\\n&#40;fibo-be:Legal\\nEntities&#47;Corporate\\nBodies&#47;Privately\\nHeldCompany&#41;\" as n1 [[./owl-uml-node/n1]] #FFFFFF {\n}\nn0 .. n1 : &#171;equivalent&#187;\n@enduml\n"
+}

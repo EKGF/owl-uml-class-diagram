@@ -1,0 +1,147 @@
+{
+  "description": "UML class diagram of Ontology load request. Dependency is a class. Ontology load request is a class. Ontology load request has attribute load request authority. Ontology load request has attribute load request family. Ontology load request has attribute load request target. Ontology load request is associated with Dependency by load request dependency.",
+  "diagram": {
+    "edges": [
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#loadRequestAuthority",
+          "kind": "Object property",
+          "label": "load request authority",
+          "link": "https://ekgf.org/ontology/artifact-dependency#loadRequestAuthority"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "relation": "rdfs:domain",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#OntologyLoadRequest",
+          "kind": "Class",
+          "label": "Ontology load request",
+          "link": "https://ekgf.org/ontology/artifact-dependency#OntologyLoadRequest"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#loadRequestAuthority",
+          "kind": "Object property",
+          "label": "load request authority",
+          "link": "https://ekgf.org/ontology/artifact-dependency#loadRequestAuthority"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+        "relation": "rdfs:range",
+        "to": {
+          "id": "http://www.w3.org/2000/01/rdf-schema#Resource",
+          "imported": true,
+          "kind": "Resource",
+          "label": "rdfs:Resource",
+          "link": "http://www.w3.org/2000/01/rdf-schema#Resource"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#loadRequestDependency",
+          "kind": "Object property",
+          "label": "load request dependency",
+          "link": "https://ekgf.org/ontology/artifact-dependency#loadRequestDependency"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "relation": "rdfs:domain",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#OntologyLoadRequest",
+          "kind": "Class",
+          "label": "Ontology load request",
+          "link": "https://ekgf.org/ontology/artifact-dependency#OntologyLoadRequest"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#loadRequestDependency",
+          "kind": "Object property",
+          "label": "load request dependency",
+          "link": "https://ekgf.org/ontology/artifact-dependency#loadRequestDependency"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+        "relation": "rdfs:range",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#Dependency",
+          "kind": "Class",
+          "label": "Dependency",
+          "link": "https://ekgf.org/ontology/artifact-dependency#Dependency"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#loadRequestFamily",
+          "kind": "Object property",
+          "label": "load request family",
+          "link": "https://ekgf.org/ontology/artifact-dependency#loadRequestFamily"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "relation": "rdfs:domain",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#OntologyLoadRequest",
+          "kind": "Class",
+          "label": "Ontology load request",
+          "link": "https://ekgf.org/ontology/artifact-dependency#OntologyLoadRequest"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#loadRequestFamily",
+          "kind": "Object property",
+          "label": "load request family",
+          "link": "https://ekgf.org/ontology/artifact-dependency#loadRequestFamily"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+        "relation": "rdfs:range",
+        "to": {
+          "id": "http://www.w3.org/2000/01/rdf-schema#Resource",
+          "imported": true,
+          "kind": "Resource",
+          "label": "rdfs:Resource",
+          "link": "http://www.w3.org/2000/01/rdf-schema#Resource"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#loadRequestTarget",
+          "kind": "Object property",
+          "label": "load request target",
+          "link": "https://ekgf.org/ontology/artifact-dependency#loadRequestTarget"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "relation": "rdfs:domain",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#OntologyLoadRequest",
+          "kind": "Class",
+          "label": "Ontology load request",
+          "link": "https://ekgf.org/ontology/artifact-dependency#OntologyLoadRequest"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#loadRequestTarget",
+          "kind": "Object property",
+          "label": "load request target",
+          "link": "https://ekgf.org/ontology/artifact-dependency#loadRequestTarget"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+        "relation": "rdfs:range",
+        "to": {
+          "id": "http://www.w3.org/2000/01/rdf-schema#Resource",
+          "imported": true,
+          "kind": "Resource",
+          "label": "rdfs:Resource",
+          "link": "http://www.w3.org/2000/01/rdf-schema#Resource"
+        }
+      }
+    ],
+    "focus": {
+      "id": "https://ekgf.org/ontology/artifact-dependency#OntologyLoadRequest",
+      "kind": "Class",
+      "label": "Ontology load request",
+      "link": "https://ekgf.org/ontology/artifact-dependency#OntologyLoadRequest"
+    },
+    "limited": false
+  },
+  "focus": "https://ekgf.org/ontology/artifact-dependency#OntologyLoadRequest",
+  "source": "@startuml\n!pragma layout smetana\nallowmixing\ntop to bottom direction\nhide empty members\nhide circle\nskinparam shadowing false\nskinparam backgroundColor transparent\nskinparam defaultFontName Arial\nskinparam defaultFontSize 14\nskinparam ArrowColor #68758A\nskinparam nodesep 30\nskinparam ranksep 45\nclass \"Dependency\" as n1 [[./owl-uml-node/n1]] #FFFFFF {\n}\nclass \"Ontology load request\" as n2 [[./owl-uml-node/n2]] #E9EDFF {\n  {field} load request authority [[[./owl-uml-node/n3]]]\n  {field} load request family [[[./owl-uml-node/n5]]]\n  {field} load request target [[[./owl-uml-node/n6]]]\n}\nn2 --> n1 [[./owl-uml-node/n4]] : load request dependency\n@enduml\n"
+}

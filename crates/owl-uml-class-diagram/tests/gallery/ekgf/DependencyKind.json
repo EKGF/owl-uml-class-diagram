@@ -1,0 +1,48 @@
+{
+  "description": "UML class diagram of Dependency kind. Dependency is a class. Dependency kind is a class. Dependency is associated with Dependency kind by dependency kind.",
+  "diagram": {
+    "edges": [
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#dependencyKind",
+          "kind": "Object property",
+          "label": "dependency kind",
+          "link": "https://ekgf.org/ontology/artifact-dependency#dependencyKind"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "relation": "rdfs:domain",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#Dependency",
+          "kind": "Class",
+          "label": "Dependency",
+          "link": "https://ekgf.org/ontology/artifact-dependency#Dependency"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#dependencyKind",
+          "kind": "Object property",
+          "label": "dependency kind",
+          "link": "https://ekgf.org/ontology/artifact-dependency#dependencyKind"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+        "relation": "rdfs:range",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#DependencyKind",
+          "kind": "Class",
+          "label": "Dependency kind",
+          "link": "https://ekgf.org/ontology/artifact-dependency#DependencyKind"
+        }
+      }
+    ],
+    "focus": {
+      "id": "https://ekgf.org/ontology/artifact-dependency#DependencyKind",
+      "kind": "Class",
+      "label": "Dependency kind",
+      "link": "https://ekgf.org/ontology/artifact-dependency#DependencyKind"
+    },
+    "limited": false
+  },
+  "focus": "https://ekgf.org/ontology/artifact-dependency#DependencyKind",
+  "source": "@startuml\n!pragma layout smetana\nallowmixing\ntop to bottom direction\nhide empty members\nhide circle\nskinparam shadowing false\nskinparam backgroundColor transparent\nskinparam defaultFontName Arial\nskinparam defaultFontSize 14\nskinparam ArrowColor #68758A\nskinparam nodesep 30\nskinparam ranksep 45\nclass \"Dependency\" as n0 [[./owl-uml-node/n0]] #FFFFFF {\n}\nclass \"Dependency kind\" as n1 [[./owl-uml-node/n1]] #E9EDFF {\n}\nn0 --> n1 [[./owl-uml-node/n2]] : dependency kind\n@enduml\n"
+}

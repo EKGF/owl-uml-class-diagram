@@ -1,0 +1,246 @@
+{
+  "description": "UML class diagram of functional business entity. cooperative society is a class. family office is a class. functional business entity is a class. functional entity is a class. merchant is a class. merchant has attribute cmns:Classifiers/isClassifiedBy of type merchant category code, multiplicity 1..*, qualified. merchant has attribute cmns:Identifiers/isIdentifiedBy of type merchant identifier, multiplicity 1..*, qualified. cooperative society is a kind of functional business entity. family office is a kind of functional business entity. functional business entity is a kind of functional entity. merchant is a kind of functional business entity.",
+  "diagram": {
+    "axioms": [
+      {
+        "class": {
+          "id": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalBusinessEntity",
+          "kind": "Class",
+          "label": "functional business entity",
+          "link": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalBusinessEntity"
+        },
+        "expression": {
+          "restriction": {
+            "property": {
+              "named": {
+                "id": "https://www.omg.org/spec/Commons/RolesAndCompositions/isPlayedBy",
+                "imported": true,
+                "kind": "Resource",
+                "label": "cmns:RolesAndCompositions/isPlayedBy",
+                "link": "https://www.omg.org/spec/Commons/RolesAndCompositions/isPlayedBy"
+              }
+            },
+            "quantifier": {
+              "count": {
+                "bound": "minimum",
+                "count": 0,
+                "filler": {
+                  "named": {
+                    "id": "https://www.omg.org/spec/Commons/Organizations/FormalOrganization",
+                    "imported": true,
+                    "kind": "Resource",
+                    "label": "cmns:Organizations/FormalOrganization",
+                    "link": "https://www.omg.org/spec/Commons/Organizations/FormalOrganization"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "id": "expression-07dec14505bc131193cf828021e1969ed4fc51895e42a1faca501f9806b571b3",
+        "relation": "subclass"
+      }
+    ],
+    "context": {
+      "axioms": [
+        {
+          "class": {
+            "id": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalEntity",
+            "kind": "Class",
+            "label": "functional entity",
+            "link": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalEntity"
+          },
+          "expression": {
+            "restriction": {
+              "property": {
+                "named": {
+                  "id": "https://www.omg.org/spec/Commons/RolesAndCompositions/isPlayedBy",
+                  "imported": true,
+                  "kind": "Resource",
+                  "label": "cmns:RolesAndCompositions/isPlayedBy",
+                  "link": "https://www.omg.org/spec/Commons/RolesAndCompositions/isPlayedBy"
+                }
+              },
+              "quantifier": {
+                "count": {
+                  "bound": "minimum",
+                  "count": 0,
+                  "filler": {
+                    "named": {
+                      "id": "https://www.omg.org/spec/Commons/PartiesAndSituations/Party",
+                      "imported": true,
+                      "kind": "Resource",
+                      "label": "cmns:PartiesAndSituations/Party",
+                      "link": "https://www.omg.org/spec/Commons/PartiesAndSituations/Party"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "id": "expression-976467dbce56f36a53a4805af8f53bef0dead28d772f1133433aea7d568111d5",
+          "relation": "subclass"
+        },
+        {
+          "class": {
+            "id": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/Merchant",
+            "kind": "Class",
+            "label": "merchant",
+            "link": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/Merchant"
+          },
+          "expression": {
+            "restriction": {
+              "property": {
+                "named": {
+                  "id": "https://www.omg.org/spec/Commons/Classifiers/isClassifiedBy",
+                  "imported": true,
+                  "kind": "Resource",
+                  "label": "cmns:Classifiers/isClassifiedBy",
+                  "link": "https://www.omg.org/spec/Commons/Classifiers/isClassifiedBy"
+                }
+              },
+              "quantifier": {
+                "some": {
+                  "named": {
+                    "id": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/MerchantCategoryCode",
+                    "kind": "Class",
+                    "label": "merchant category code",
+                    "link": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/MerchantCategoryCode"
+                  }
+                }
+              }
+            }
+          },
+          "id": "expression-3f7f663c2819ba131ca4cac5a7c473b053b794046c4fae6aa5a6f13532c13af6",
+          "relation": "subclass"
+        },
+        {
+          "class": {
+            "id": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/Merchant",
+            "kind": "Class",
+            "label": "merchant",
+            "link": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/Merchant"
+          },
+          "expression": {
+            "restriction": {
+              "property": {
+                "named": {
+                  "id": "https://www.omg.org/spec/Commons/Identifiers/isIdentifiedBy",
+                  "imported": true,
+                  "kind": "Resource",
+                  "label": "cmns:Identifiers/isIdentifiedBy",
+                  "link": "https://www.omg.org/spec/Commons/Identifiers/isIdentifiedBy"
+                }
+              },
+              "quantifier": {
+                "some": {
+                  "named": {
+                    "id": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/MerchantIdentifier",
+                    "kind": "Class",
+                    "label": "merchant identifier",
+                    "link": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/MerchantIdentifier"
+                  }
+                }
+              }
+            }
+          },
+          "id": "expression-cd045aba3700a7c99d21dcaecb98bbfaaeb31ec58949346f3f6b0970c4fbd7ae",
+          "relation": "subclass"
+        }
+      ],
+      "properties": [
+        {
+          "class": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalBusinessEntity",
+          "property": "https://www.omg.org/spec/Commons/RolesAndCompositions/isPlayedBy"
+        },
+        {
+          "class": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalEntity",
+          "property": "https://www.omg.org/spec/Commons/RolesAndCompositions/isPlayedBy"
+        },
+        {
+          "class": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/Merchant",
+          "property": "https://www.omg.org/spec/Commons/Classifiers/isClassifiedBy"
+        },
+        {
+          "class": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/Merchant",
+          "property": "https://www.omg.org/spec/Commons/Identifiers/isIdentifiedBy"
+        }
+      ]
+    },
+    "edges": [
+      {
+        "from": {
+          "id": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/CooperativeSociety",
+          "kind": "Class",
+          "label": "cooperative society",
+          "link": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/CooperativeSociety"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+        "relation": "rdfs:subClassOf",
+        "to": {
+          "id": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalBusinessEntity",
+          "kind": "Class",
+          "label": "functional business entity",
+          "link": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalBusinessEntity"
+        }
+      },
+      {
+        "from": {
+          "id": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FamilyOffice",
+          "kind": "Class",
+          "label": "family office",
+          "link": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FamilyOffice"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+        "relation": "rdfs:subClassOf",
+        "to": {
+          "id": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalBusinessEntity",
+          "kind": "Class",
+          "label": "functional business entity",
+          "link": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalBusinessEntity"
+        }
+      },
+      {
+        "from": {
+          "id": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalBusinessEntity",
+          "kind": "Class",
+          "label": "functional business entity",
+          "link": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalBusinessEntity"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+        "relation": "rdfs:subClassOf",
+        "to": {
+          "id": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalEntity",
+          "kind": "Class",
+          "label": "functional entity",
+          "link": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalEntity"
+        }
+      },
+      {
+        "from": {
+          "id": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/Merchant",
+          "kind": "Class",
+          "label": "merchant",
+          "link": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/Merchant"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+        "relation": "rdfs:subClassOf",
+        "to": {
+          "id": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalBusinessEntity",
+          "kind": "Class",
+          "label": "functional business entity",
+          "link": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalBusinessEntity"
+        }
+      }
+    ],
+    "focus": {
+      "id": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalBusinessEntity",
+      "kind": "Class",
+      "label": "functional business entity",
+      "link": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalBusinessEntity"
+    },
+    "limited": false
+  },
+  "focus": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalBusinessEntity",
+  "source": "@startuml\n!pragma layout smetana\nallowmixing\ntop to bottom direction\nhide empty members\nhide circle\nskinparam shadowing false\nskinparam backgroundColor transparent\nskinparam defaultFontName Arial\nskinparam defaultFontSize 14\nskinparam ArrowColor #68758A\nskinparam nodesep 30\nskinparam ranksep 45\nclass \"cooperative society\" as n0 [[./owl-uml-node/n0]] #FFFFFF {\n}\nclass \"family office\" as n1 [[./owl-uml-node/n1]] #FFFFFF {\n}\nclass \"functional business\\nentity\" as n2 [[./owl-uml-node/n2]] #E9EDFF {\n}\nclass \"functional entity\" as n3 [[./owl-uml-node/n3]] #FFFFFF {\n}\nclass \"merchant\" as n4 [[./owl-uml-node/n4]] #FFFFFF {\n  {field} cmns:Classifiers&#47;isClassifiedBy : merchant category code [1..*] {qualified} [[[./owl-uml-node/n7]]]\n  {field} cmns:Identifiers&#47;isIdentifiedBy : merchant identifier [1..*] {qualified} [[[./owl-uml-node/n8]]]\n}\nn0 -up-|> n2\nn1 -up-|> n2\nn2 -up-|> n3\nn4 -up-|> n2\n@enduml\n"
+}

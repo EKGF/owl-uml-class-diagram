@@ -1,0 +1,180 @@
+{
+  "description": "UML class diagram of Dependency evidence. Property is a class, metaclass. Dependency is a class. Dependency evidence is a class. Dependency evidence has attribute evidence graph. Dependency evidence has attribute evidence object. Dependency evidence has attribute evidence subject. Dependency is associated with Dependency evidence by dependency evidence. Dependency evidence is associated with Property by evidence predicate.",
+  "diagram": {
+    "edges": [
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#dependencyEvidence",
+          "kind": "Object property",
+          "label": "dependency evidence",
+          "link": "https://ekgf.org/ontology/artifact-dependency#dependencyEvidence"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "relation": "rdfs:domain",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#Dependency",
+          "kind": "Class",
+          "label": "Dependency",
+          "link": "https://ekgf.org/ontology/artifact-dependency#Dependency"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#dependencyEvidence",
+          "kind": "Object property",
+          "label": "dependency evidence",
+          "link": "https://ekgf.org/ontology/artifact-dependency#dependencyEvidence"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+        "relation": "rdfs:range",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#DependencyEvidence",
+          "kind": "Class",
+          "label": "Dependency evidence",
+          "link": "https://ekgf.org/ontology/artifact-dependency#DependencyEvidence"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#evidenceGraph",
+          "kind": "Object property",
+          "label": "evidence graph",
+          "link": "https://ekgf.org/ontology/artifact-dependency#evidenceGraph"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "relation": "rdfs:domain",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#DependencyEvidence",
+          "kind": "Class",
+          "label": "Dependency evidence",
+          "link": "https://ekgf.org/ontology/artifact-dependency#DependencyEvidence"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#evidenceGraph",
+          "kind": "Object property",
+          "label": "evidence graph",
+          "link": "https://ekgf.org/ontology/artifact-dependency#evidenceGraph"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+        "relation": "rdfs:range",
+        "to": {
+          "id": "http://www.w3.org/2000/01/rdf-schema#Resource",
+          "imported": true,
+          "kind": "Resource",
+          "label": "rdfs:Resource",
+          "link": "http://www.w3.org/2000/01/rdf-schema#Resource"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#evidenceObject",
+          "kind": "Object property",
+          "label": "evidence object",
+          "link": "https://ekgf.org/ontology/artifact-dependency#evidenceObject"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "relation": "rdfs:domain",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#DependencyEvidence",
+          "kind": "Class",
+          "label": "Dependency evidence",
+          "link": "https://ekgf.org/ontology/artifact-dependency#DependencyEvidence"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#evidenceObject",
+          "kind": "Object property",
+          "label": "evidence object",
+          "link": "https://ekgf.org/ontology/artifact-dependency#evidenceObject"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+        "relation": "rdfs:range",
+        "to": {
+          "id": "http://www.w3.org/2000/01/rdf-schema#Resource",
+          "imported": true,
+          "kind": "Resource",
+          "label": "rdfs:Resource",
+          "link": "http://www.w3.org/2000/01/rdf-schema#Resource"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#evidencePredicate",
+          "kind": "Annotation property",
+          "label": "evidence predicate",
+          "link": "https://ekgf.org/ontology/artifact-dependency#evidencePredicate"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "relation": "rdfs:domain",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#DependencyEvidence",
+          "kind": "Class",
+          "label": "Dependency evidence",
+          "link": "https://ekgf.org/ontology/artifact-dependency#DependencyEvidence"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#evidencePredicate",
+          "kind": "Annotation property",
+          "label": "evidence predicate",
+          "link": "https://ekgf.org/ontology/artifact-dependency#evidencePredicate"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+        "relation": "rdfs:range",
+        "to": {
+          "id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+          "imported": true,
+          "kind": "Resource",
+          "label": "Property",
+          "link": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#evidenceSubject",
+          "kind": "Object property",
+          "label": "evidence subject",
+          "link": "https://ekgf.org/ontology/artifact-dependency#evidenceSubject"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "relation": "rdfs:domain",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#DependencyEvidence",
+          "kind": "Class",
+          "label": "Dependency evidence",
+          "link": "https://ekgf.org/ontology/artifact-dependency#DependencyEvidence"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#evidenceSubject",
+          "kind": "Object property",
+          "label": "evidence subject",
+          "link": "https://ekgf.org/ontology/artifact-dependency#evidenceSubject"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+        "relation": "rdfs:range",
+        "to": {
+          "id": "http://www.w3.org/2000/01/rdf-schema#Resource",
+          "imported": true,
+          "kind": "Resource",
+          "label": "rdfs:Resource",
+          "link": "http://www.w3.org/2000/01/rdf-schema#Resource"
+        }
+      }
+    ],
+    "focus": {
+      "id": "https://ekgf.org/ontology/artifact-dependency#DependencyEvidence",
+      "kind": "Class",
+      "label": "Dependency evidence",
+      "link": "https://ekgf.org/ontology/artifact-dependency#DependencyEvidence"
+    },
+    "limited": true
+  },
+  "focus": "https://ekgf.org/ontology/artifact-dependency#DependencyEvidence",
+  "source": "@startuml\n!pragma layout smetana\nallowmixing\ntop to bottom direction\nhide empty members\nhide circle\nskinparam shadowing false\nskinparam backgroundColor transparent\nskinparam defaultFontName Arial\nskinparam defaultFontSize 14\nskinparam ArrowColor #68758A\nskinparam nodesep 30\nskinparam ranksep 45\nclass \"Property\" as n0 <<metaclass>> [[./owl-uml-node/n0]] #FFFFFF {\n}\nclass \"Dependency\" as n2 [[./owl-uml-node/n2]] #FFFFFF {\n}\nclass \"Dependency evidence\" as n3 [[./owl-uml-node/n3]] #E9EDFF {\n  {field} evidence graph [[[./owl-uml-node/n5]]]\n  {field} evidence object [[[./owl-uml-node/n6]]]\n  {field} evidence subject [[[./owl-uml-node/n8]]]\n}\nn2 --> n3 [[./owl-uml-node/n4]] : dependency evidence\nn3 --> n0 [[./owl-uml-node/n7]] : evidence predicate\n@enduml\n"
+}

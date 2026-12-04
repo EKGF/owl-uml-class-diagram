@@ -1,0 +1,446 @@
+{
+  "description": "UML class diagram of data product. skos:Concept is a class, external. dcat:DataService is a class, external. dcat:Dataset is a class, external. dcat:Resource is a class, external. Policy is a class, external. prov:Agent is a class, external. data product is a class. data product has attribute dct:description of type xsd:string. data product has attribute rdfs:label of type xsd:string. data product has attribute domain. data product has attribute purpose of type xsd:string. data product is associated with skos:Concept by data product lifecycle status, multiplicity 0..1. data product is associated with prov:Agent by data product owner. data product is associated with dcat:Dataset by input dataset. data product is associated with Policy by hasPolicy. data product is associated with dcat:DataService by input port. data product is associated with dcat:Dataset by output dataset. data product is associated with dcat:DataService by output port. data product is a kind of dcat:Resource.",
+  "diagram": {
+    "edges": [
+      {
+        "from": {
+          "id": "https://www.omg.org/spec/DPROD/dprod/DataProduct",
+          "kind": "Class",
+          "label": "data product",
+          "link": "https://www.omg.org/spec/DPROD/dprod/DataProduct"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+        "relation": "rdfs:subClassOf",
+        "to": {
+          "id": "http://www.w3.org/ns/dcat#Resource",
+          "imported": true,
+          "kind": "Resource",
+          "label": "dcat:Resource",
+          "link": "http://www.w3.org/ns/dcat#Resource"
+        }
+      },
+      {
+        "from": {
+          "id": "https://www.omg.org/spec/DPROD/dprod/dataProductLifecycleStatus",
+          "kind": "Object property",
+          "label": "data product lifecycle status",
+          "link": "https://www.omg.org/spec/DPROD/dprod/dataProductLifecycleStatus"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "relation": "rdfs:domain",
+        "to": {
+          "id": "https://www.omg.org/spec/DPROD/dprod/DataProduct",
+          "kind": "Class",
+          "label": "data product",
+          "link": "https://www.omg.org/spec/DPROD/dprod/DataProduct"
+        }
+      },
+      {
+        "from": {
+          "id": "https://www.omg.org/spec/DPROD/dprod/dataProductLifecycleStatus",
+          "kind": "Object property",
+          "label": "data product lifecycle status",
+          "link": "https://www.omg.org/spec/DPROD/dprod/dataProductLifecycleStatus"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+        "relation": "rdfs:range",
+        "to": {
+          "id": "http://www.w3.org/2004/02/skos/core#Concept",
+          "imported": true,
+          "kind": "Resource",
+          "label": "skos:Concept",
+          "link": "http://www.w3.org/2004/02/skos/core#Concept"
+        }
+      },
+      {
+        "from": {
+          "id": "https://www.omg.org/spec/DPROD/dprod/dataProductOwner",
+          "kind": "Object property",
+          "label": "data product owner",
+          "link": "https://www.omg.org/spec/DPROD/dprod/dataProductOwner"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "relation": "rdfs:domain",
+        "to": {
+          "id": "https://www.omg.org/spec/DPROD/dprod/DataProduct",
+          "kind": "Class",
+          "label": "data product",
+          "link": "https://www.omg.org/spec/DPROD/dprod/DataProduct"
+        }
+      },
+      {
+        "from": {
+          "id": "https://www.omg.org/spec/DPROD/dprod/dataProductOwner",
+          "kind": "Object property",
+          "label": "data product owner",
+          "link": "https://www.omg.org/spec/DPROD/dprod/dataProductOwner"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+        "relation": "rdfs:range",
+        "to": {
+          "id": "http://www.w3.org/ns/prov#Agent",
+          "imported": true,
+          "kind": "Resource",
+          "label": "prov:Agent",
+          "link": "http://www.w3.org/ns/prov#Agent"
+        }
+      },
+      {
+        "from": {
+          "id": "https://www.omg.org/spec/DPROD/dprod/domain",
+          "kind": "Object property",
+          "label": "domain",
+          "link": "https://www.omg.org/spec/DPROD/dprod/domain"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "relation": "rdfs:domain",
+        "to": {
+          "id": "https://www.omg.org/spec/DPROD/dprod/DataProduct",
+          "kind": "Class",
+          "label": "data product",
+          "link": "https://www.omg.org/spec/DPROD/dprod/DataProduct"
+        }
+      },
+      {
+        "from": {
+          "id": "https://www.omg.org/spec/DPROD/dprod/inputDataset",
+          "kind": "Object property",
+          "label": "input dataset",
+          "link": "https://www.omg.org/spec/DPROD/dprod/inputDataset"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "relation": "rdfs:domain",
+        "to": {
+          "id": "https://www.omg.org/spec/DPROD/dprod/DataProduct",
+          "kind": "Class",
+          "label": "data product",
+          "link": "https://www.omg.org/spec/DPROD/dprod/DataProduct"
+        }
+      },
+      {
+        "from": {
+          "id": "https://www.omg.org/spec/DPROD/dprod/inputDataset",
+          "kind": "Object property",
+          "label": "input dataset",
+          "link": "https://www.omg.org/spec/DPROD/dprod/inputDataset"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+        "relation": "rdfs:range",
+        "to": {
+          "id": "http://www.w3.org/ns/dcat#Dataset",
+          "imported": true,
+          "kind": "Resource",
+          "label": "dcat:Dataset",
+          "link": "http://www.w3.org/ns/dcat#Dataset"
+        }
+      }
+    ],
+    "focus": {
+      "id": "https://www.omg.org/spec/DPROD/dprod/DataProduct",
+      "kind": "Class",
+      "label": "data product",
+      "link": "https://www.omg.org/spec/DPROD/dprod/DataProduct"
+    },
+    "limited": true,
+    "shapes": [
+      {
+        "class": {
+          "id": "https://www.omg.org/spec/DPROD/dprod/DataProduct",
+          "kind": "Class",
+          "label": "data product",
+          "link": "https://www.omg.org/spec/DPROD/dprod/DataProduct"
+        },
+        "fields": [
+          {
+            "facts": [
+              [
+                "http://www.w3.org/ns/shacl#class",
+                "<http://www.w3.org/2004/02/skos/core#Concept>"
+              ],
+              [
+                "http://www.w3.org/ns/shacl#maxCount",
+                "\"1\"^^<http://www.w3.org/2001/XMLSchema#integer>"
+              ],
+              [
+                "http://www.w3.org/ns/shacl#message",
+                "\"dataProductLifecycleStatus, if present, must be a single skos:Concept value.\""
+              ]
+            ],
+            "maximum": 1,
+            "minimum": null,
+            "object": true,
+            "property": {
+              "id": "https://www.omg.org/spec/DPROD/dprod/dataProductLifecycleStatus",
+              "kind": "Object property",
+              "label": "data product lifecycle status",
+              "link": "https://www.omg.org/spec/DPROD/dprod/dataProductLifecycleStatus"
+            },
+            "property_shape": "https://www.omg.org/spec/DPROD/shapes/DataProduct-dataProductLifecycleStatus",
+            "range": {
+              "id": "http://www.w3.org/2004/02/skos/core#Concept",
+              "imported": true,
+              "kind": "Resource",
+              "label": "skos:Concept",
+              "link": "http://www.w3.org/2004/02/skos/core#Concept"
+            }
+          },
+          {
+            "facts": [
+              [
+                "http://www.w3.org/ns/shacl#class",
+                "<http://www.w3.org/ns/prov#Agent>"
+              ]
+            ],
+            "maximum": null,
+            "minimum": null,
+            "object": true,
+            "property": {
+              "id": "https://www.omg.org/spec/DPROD/dprod/dataProductOwner",
+              "kind": "Object property",
+              "label": "data product owner",
+              "link": "https://www.omg.org/spec/DPROD/dprod/dataProductOwner"
+            },
+            "property_shape": "https://www.omg.org/spec/DPROD/shapes/DataProduct-dataProductOwner",
+            "range": {
+              "id": "http://www.w3.org/ns/prov#Agent",
+              "imported": true,
+              "kind": "Resource",
+              "label": "prov:Agent",
+              "link": "http://www.w3.org/ns/prov#Agent"
+            }
+          },
+          {
+            "facts": [
+              [
+                "http://www.w3.org/ns/shacl#datatype",
+                "<http://www.w3.org/2001/XMLSchema#string>"
+              ]
+            ],
+            "maximum": null,
+            "minimum": null,
+            "object": false,
+            "property": {
+              "id": "http://purl.org/dc/terms/description",
+              "imported": true,
+              "kind": "Annotation property",
+              "label": "dct:description",
+              "link": "http://purl.org/dc/terms/description"
+            },
+            "property_shape": "https://www.omg.org/spec/DPROD/shapes/DataProduct-description",
+            "range": {
+              "datatype": true,
+              "id": "http://www.w3.org/2001/XMLSchema#string",
+              "imported": true,
+              "kind": "Resource",
+              "label": "xsd:string",
+              "link": "http://www.w3.org/2001/XMLSchema#string"
+            }
+          },
+          {
+            "facts": [],
+            "maximum": null,
+            "minimum": null,
+            "object": false,
+            "property": {
+              "id": "https://www.omg.org/spec/DPROD/dprod/domain",
+              "kind": "Object property",
+              "label": "domain",
+              "link": "https://www.omg.org/spec/DPROD/dprod/domain"
+            },
+            "property_shape": "https://www.omg.org/spec/DPROD/shapes/DataProduct-domain",
+            "range": null
+          },
+          {
+            "facts": [
+              [
+                "http://www.w3.org/ns/shacl#class",
+                "<http://www.w3.org/ns/odrl/2/Policy>"
+              ]
+            ],
+            "maximum": null,
+            "minimum": null,
+            "object": true,
+            "property": {
+              "id": "http://www.w3.org/ns/odrl/2/hasPolicy",
+              "imported": true,
+              "kind": "Resource",
+              "label": "hasPolicy",
+              "link": "http://www.w3.org/ns/odrl/2/hasPolicy"
+            },
+            "property_shape": "https://www.omg.org/spec/DPROD/shapes/DataProduct-hasPolicy",
+            "range": {
+              "id": "http://www.w3.org/ns/odrl/2/Policy",
+              "imported": true,
+              "kind": "Resource",
+              "label": "Policy",
+              "link": "http://www.w3.org/ns/odrl/2/Policy"
+            }
+          },
+          {
+            "facts": [
+              [
+                "http://www.w3.org/ns/shacl#class",
+                "<http://www.w3.org/ns/dcat#Dataset>"
+              ]
+            ],
+            "maximum": null,
+            "minimum": null,
+            "object": true,
+            "property": {
+              "id": "https://www.omg.org/spec/DPROD/dprod/inputDataset",
+              "kind": "Object property",
+              "label": "input dataset",
+              "link": "https://www.omg.org/spec/DPROD/dprod/inputDataset"
+            },
+            "property_shape": "https://www.omg.org/spec/DPROD/shapes/DataProduct-inputDataset",
+            "range": {
+              "id": "http://www.w3.org/ns/dcat#Dataset",
+              "imported": true,
+              "kind": "Resource",
+              "label": "dcat:Dataset",
+              "link": "http://www.w3.org/ns/dcat#Dataset"
+            }
+          },
+          {
+            "facts": [
+              [
+                "http://www.w3.org/ns/shacl#class",
+                "<http://www.w3.org/ns/dcat#DataService>"
+              ]
+            ],
+            "maximum": null,
+            "minimum": null,
+            "object": true,
+            "property": {
+              "id": "https://www.omg.org/spec/DPROD/dprod/inputPort",
+              "kind": "Object property",
+              "label": "input port",
+              "link": "https://www.omg.org/spec/DPROD/dprod/inputPort"
+            },
+            "property_shape": "https://www.omg.org/spec/DPROD/shapes/DataProduct-inputPort",
+            "range": {
+              "id": "http://www.w3.org/ns/dcat#DataService",
+              "imported": true,
+              "kind": "Resource",
+              "label": "dcat:DataService",
+              "link": "http://www.w3.org/ns/dcat#DataService"
+            }
+          },
+          {
+            "facts": [
+              [
+                "http://www.w3.org/ns/shacl#datatype",
+                "<http://www.w3.org/2001/XMLSchema#string>"
+              ]
+            ],
+            "maximum": null,
+            "minimum": null,
+            "object": false,
+            "property": {
+              "id": "http://www.w3.org/2000/01/rdf-schema#label",
+              "imported": true,
+              "kind": "Resource",
+              "label": "rdfs:label",
+              "link": "http://www.w3.org/2000/01/rdf-schema#label"
+            },
+            "property_shape": "https://www.omg.org/spec/DPROD/shapes/DataProduct-label",
+            "range": {
+              "datatype": true,
+              "id": "http://www.w3.org/2001/XMLSchema#string",
+              "imported": true,
+              "kind": "Resource",
+              "label": "xsd:string",
+              "link": "http://www.w3.org/2001/XMLSchema#string"
+            }
+          },
+          {
+            "facts": [
+              [
+                "http://www.w3.org/ns/shacl#class",
+                "<http://www.w3.org/ns/dcat#Dataset>"
+              ]
+            ],
+            "maximum": null,
+            "minimum": null,
+            "object": true,
+            "property": {
+              "id": "https://www.omg.org/spec/DPROD/dprod/outputDataset",
+              "kind": "Object property",
+              "label": "output dataset",
+              "link": "https://www.omg.org/spec/DPROD/dprod/outputDataset"
+            },
+            "property_shape": "https://www.omg.org/spec/DPROD/shapes/DataProduct-outputDataset",
+            "range": {
+              "id": "http://www.w3.org/ns/dcat#Dataset",
+              "imported": true,
+              "kind": "Resource",
+              "label": "dcat:Dataset",
+              "link": "http://www.w3.org/ns/dcat#Dataset"
+            }
+          },
+          {
+            "facts": [
+              [
+                "http://www.w3.org/ns/shacl#class",
+                "<http://www.w3.org/ns/dcat#DataService>"
+              ]
+            ],
+            "maximum": null,
+            "minimum": null,
+            "object": true,
+            "property": {
+              "id": "https://www.omg.org/spec/DPROD/dprod/outputPort",
+              "kind": "Object property",
+              "label": "output port",
+              "link": "https://www.omg.org/spec/DPROD/dprod/outputPort"
+            },
+            "property_shape": "https://www.omg.org/spec/DPROD/shapes/DataProduct-outputPort",
+            "range": {
+              "id": "http://www.w3.org/ns/dcat#DataService",
+              "imported": true,
+              "kind": "Resource",
+              "label": "dcat:DataService",
+              "link": "http://www.w3.org/ns/dcat#DataService"
+            }
+          },
+          {
+            "facts": [
+              [
+                "http://www.w3.org/ns/shacl#datatype",
+                "<http://www.w3.org/2001/XMLSchema#string>"
+              ]
+            ],
+            "maximum": null,
+            "minimum": null,
+            "object": false,
+            "property": {
+              "id": "https://www.omg.org/spec/DPROD/dprod/purpose",
+              "kind": "Datatype property",
+              "label": "purpose",
+              "link": "https://www.omg.org/spec/DPROD/dprod/purpose"
+            },
+            "property_shape": "https://www.omg.org/spec/DPROD/shapes/DataProduct-purpose",
+            "range": {
+              "datatype": true,
+              "id": "http://www.w3.org/2001/XMLSchema#string",
+              "imported": true,
+              "kind": "Resource",
+              "label": "xsd:string",
+              "link": "http://www.w3.org/2001/XMLSchema#string"
+            }
+          }
+        ],
+        "omitted": 0,
+        "source": {
+          "id": "https://www.omg.org/spec/DPROD/shapes/DataProductShape",
+          "imported": true,
+          "kind": "Resource",
+          "label": "data product shape (DataProductShape)",
+          "link": "https://www.omg.org/spec/DPROD/shapes/DataProductShape"
+        }
+      }
+    ]
+  },
+  "focus": "https://www.omg.org/spec/DPROD/dprod/DataProduct",
+  "source": "@startuml\n!pragma layout smetana\nallowmixing\ntop to bottom direction\nhide empty members\nhide circle\nskinparam shadowing false\nskinparam backgroundColor transparent\nskinparam defaultFontName Arial\nskinparam defaultFontSize 14\nskinparam ArrowColor #68758A\nskinparam nodesep 30\nskinparam ranksep 45\nclass \"skos:\\nConcept\" as n3 <<external>> [[./owl-uml-node/n3]] #FFFFFF {\n}\nclass \"dcat:\\nDataService\" as n4 <<external>> [[./owl-uml-node/n4]] #FFFFFF {\n}\nclass \"dcat:\\nDataset\" as n5 <<external>> [[./owl-uml-node/n5]] #FFFFFF {\n}\nclass \"dcat:\\nResource\" as n6 <<external>> [[./owl-uml-node/n6]] #FFFFFF {\n}\nclass \"Policy\" as n7 <<external>> [[./owl-uml-node/n7]] #FFFFFF {\n}\nclass \"prov:\\nAgent\" as n9 <<external>> [[./owl-uml-node/n9]] #FFFFFF {\n}\nclass \"data product\" as n10 [[./owl-uml-node/n10]] #E9EDFF {\n  {field} dct:description : xsd:string [[[./owl-uml-node/n0]]]\n  {field} rdfs:label : xsd:string [[[./owl-uml-node/n1]]]\n  {field} domain [[[./owl-uml-node/n13]]]\n  {field} purpose : xsd:string [[[./owl-uml-node/n18]]]\n}\nn10 -right-> \"0..1\" n3 [[./owl-uml-node/n11]] : data product lifecycle\\nstatus\nn10 -right-> n9 [[./owl-uml-node/n12]] : data product owner\nn10 -right-> n5 [[./owl-uml-node/n14]] : input dataset\nn10 -right-> n7 [[./owl-uml-node/n8]] : hasPolicy\nn10 -right-> n4 [[./owl-uml-node/n15]] : input port\nn10 -right-> n5 [[./owl-uml-node/n16]] : output dataset\nn10 -right-> n4 [[./owl-uml-node/n17]] : output port\nn10 -up-|> n6\n@enduml\n"
+}

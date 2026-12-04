@@ -1,0 +1,145 @@
+{
+  "description": "UML class diagram of Semantic artifact. Dependency is a class. Dependency resolution is a class. Semantic artifact is a class. Semantic artifact has attribute depends on. Dependency is associated with Semantic artifact by dependent artifact. Semantic artifact is associated with Dependency by has dependency. Dependency resolution is associated with Semantic artifact by resolved artifact.",
+  "diagram": {
+    "edges": [
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#dependentArtifact",
+          "kind": "Object property",
+          "label": "dependent artifact",
+          "link": "https://ekgf.org/ontology/artifact-dependency#dependentArtifact"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "relation": "rdfs:domain",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#Dependency",
+          "kind": "Class",
+          "label": "Dependency",
+          "link": "https://ekgf.org/ontology/artifact-dependency#Dependency"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#dependentArtifact",
+          "kind": "Object property",
+          "label": "dependent artifact",
+          "link": "https://ekgf.org/ontology/artifact-dependency#dependentArtifact"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+        "relation": "rdfs:range",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#SemanticArtifact",
+          "kind": "Class",
+          "label": "Semantic artifact",
+          "link": "https://ekgf.org/ontology/artifact-dependency#SemanticArtifact"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#dependsOn",
+          "kind": "Object property",
+          "label": "depends on",
+          "link": "https://ekgf.org/ontology/artifact-dependency#dependsOn"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "relation": "rdfs:domain",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#SemanticArtifact",
+          "kind": "Class",
+          "label": "Semantic artifact",
+          "link": "https://ekgf.org/ontology/artifact-dependency#SemanticArtifact"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#dependsOn",
+          "kind": "Object property",
+          "label": "depends on",
+          "link": "https://ekgf.org/ontology/artifact-dependency#dependsOn"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+        "relation": "rdfs:range",
+        "to": {
+          "id": "http://www.w3.org/2000/01/rdf-schema#Resource",
+          "imported": true,
+          "kind": "Resource",
+          "label": "rdfs:Resource",
+          "link": "http://www.w3.org/2000/01/rdf-schema#Resource"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#hasDependency",
+          "kind": "Object property",
+          "label": "has dependency",
+          "link": "https://ekgf.org/ontology/artifact-dependency#hasDependency"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "relation": "rdfs:domain",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#SemanticArtifact",
+          "kind": "Class",
+          "label": "Semantic artifact",
+          "link": "https://ekgf.org/ontology/artifact-dependency#SemanticArtifact"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#hasDependency",
+          "kind": "Object property",
+          "label": "has dependency",
+          "link": "https://ekgf.org/ontology/artifact-dependency#hasDependency"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+        "relation": "rdfs:range",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#Dependency",
+          "kind": "Class",
+          "label": "Dependency",
+          "link": "https://ekgf.org/ontology/artifact-dependency#Dependency"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#resolvedArtifact",
+          "kind": "Object property",
+          "label": "resolved artifact",
+          "link": "https://ekgf.org/ontology/artifact-dependency#resolvedArtifact"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#domain",
+        "relation": "rdfs:domain",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#DependencyResolution",
+          "kind": "Class",
+          "label": "Dependency resolution",
+          "link": "https://ekgf.org/ontology/artifact-dependency#DependencyResolution"
+        }
+      },
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#resolvedArtifact",
+          "kind": "Object property",
+          "label": "resolved artifact",
+          "link": "https://ekgf.org/ontology/artifact-dependency#resolvedArtifact"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#range",
+        "relation": "rdfs:range",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#SemanticArtifact",
+          "kind": "Class",
+          "label": "Semantic artifact",
+          "link": "https://ekgf.org/ontology/artifact-dependency#SemanticArtifact"
+        }
+      }
+    ],
+    "focus": {
+      "id": "https://ekgf.org/ontology/artifact-dependency#SemanticArtifact",
+      "kind": "Class",
+      "label": "Semantic artifact",
+      "link": "https://ekgf.org/ontology/artifact-dependency#SemanticArtifact"
+    },
+    "limited": false
+  },
+  "focus": "https://ekgf.org/ontology/artifact-dependency#SemanticArtifact",
+  "source": "@startuml\n!pragma layout smetana\nallowmixing\ntop to bottom direction\nhide empty members\nhide circle\nskinparam shadowing false\nskinparam backgroundColor transparent\nskinparam defaultFontName Arial\nskinparam defaultFontSize 14\nskinparam ArrowColor #68758A\nskinparam nodesep 30\nskinparam ranksep 45\nclass \"Dependency\" as n1 [[./owl-uml-node/n1]] #FFFFFF {\n}\nclass \"Dependency resolution\" as n2 [[./owl-uml-node/n2]] #FFFFFF {\n}\nclass \"Semantic artifact\" as n3 [[./owl-uml-node/n3]] #E9EDFF {\n  {field} depends on [[[./owl-uml-node/n5]]]\n}\nn1 --> n3 [[./owl-uml-node/n4]] : dependent artifact\nn3 --> n1 [[./owl-uml-node/n6]] : has dependency\nn2 --> n3 [[./owl-uml-node/n7]] : resolved artifact\n@enduml\n"
+}

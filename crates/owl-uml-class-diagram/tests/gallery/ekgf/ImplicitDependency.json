@@ -1,0 +1,32 @@
+{
+  "description": "UML class diagram of Implicit dependency. Dependency is a class. Implicit dependency is a class. Implicit dependency is a kind of Dependency.",
+  "diagram": {
+    "edges": [
+      {
+        "from": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#ImplicitDependency",
+          "kind": "Class",
+          "label": "Implicit dependency",
+          "link": "https://ekgf.org/ontology/artifact-dependency#ImplicitDependency"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+        "relation": "rdfs:subClassOf",
+        "to": {
+          "id": "https://ekgf.org/ontology/artifact-dependency#Dependency",
+          "kind": "Class",
+          "label": "Dependency",
+          "link": "https://ekgf.org/ontology/artifact-dependency#Dependency"
+        }
+      }
+    ],
+    "focus": {
+      "id": "https://ekgf.org/ontology/artifact-dependency#ImplicitDependency",
+      "kind": "Class",
+      "label": "Implicit dependency",
+      "link": "https://ekgf.org/ontology/artifact-dependency#ImplicitDependency"
+    },
+    "limited": false
+  },
+  "focus": "https://ekgf.org/ontology/artifact-dependency#ImplicitDependency",
+  "source": "@startuml\n!pragma layout smetana\nallowmixing\ntop to bottom direction\nhide empty members\nhide circle\nskinparam shadowing false\nskinparam backgroundColor transparent\nskinparam defaultFontName Arial\nskinparam defaultFontSize 14\nskinparam ArrowColor #68758A\nskinparam nodesep 30\nskinparam ranksep 45\nclass \"Dependency\" as n0 [[./owl-uml-node/n0]] #FFFFFF {\n}\nclass \"Implicit dependency\" as n1 [[./owl-uml-node/n1]] #E9EDFF {\n}\nn1 -up-|> n0\n@enduml\n"
+}

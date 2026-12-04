@@ -1,0 +1,399 @@
+<http://purl.org/dc/terms/description> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+<http://purl.org/dc/terms/contributor> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+<http://purl.org/dc/terms/license> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+<http://purl.org/dc/terms/modified> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+<http://purl.org/dc/terms/issued> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+<https://www.omg.org/spec/DPROD/dprod/> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
+<https://www.omg.org/spec/DPROD/dprod/> <http://purl.org/dc/terms/title> "The Data Product (DPROD) Ontology"@en .
+<https://www.omg.org/spec/DPROD/dprod/> <http://www.w3.org/2000/01/rdf-schema#label> "DPROD ontology"@en .
+<https://www.omg.org/spec/DPROD/dprod/> <http://purl.org/dc/terms/description> "DPROD extends DCAT to enable publishers to describe Data Products and data services in a decentralized way."@en .
+<https://www.omg.org/spec/DPROD/dprod/> <http://www.w3.org/2000/01/rdf-schema#comment> "The ontology utilizes the notion of Datasets as defined from DCAT vocabulary."@en .
+<https://www.omg.org/spec/DPROD/dprod/> <http://www.w3.org/2000/01/rdf-schema#comment> "DPROD is an OWL ontology designed to facilitate interoperability between data product descriptors."@en .
+<https://www.omg.org/spec/DPROD/dprod/> <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by/4.0/> .
+<https://www.omg.org/spec/DPROD/dprod/> <http://purl.org/dc/terms/issued> "2026-06-01"^^<http://www.w3.org/2001/XMLSchema#date> .
+<https://www.omg.org/spec/DPROD/dprod/> <http://purl.org/dc/terms/modified> "2026-08-04"^^<http://www.w3.org/2001/XMLSchema#date> .
+<https://www.omg.org/spec/DPROD/dprod/> <http://purl.org/dc/terms/publisher> <https://www.omg.org/> .
+<https://www.omg.org/spec/DPROD/dprod/> <http://purl.org/dc/terms/contributor> <https://www.linkedin.com/in/matthiasautrata> .
+<https://www.omg.org/spec/DPROD/dprod/> <http://purl.org/dc/terms/contributor> <https://www.linkedin.com/in/natasavaritimou> .
+<https://www.omg.org/spec/DPROD/dprod/> <http://purl.org/dc/terms/contributor> <https://www.linkedin.com/in/peterivett> .
+<https://www.omg.org/spec/DPROD/dprod/> <http://purl.org/dc/terms/contributor> <https://www.linkedin.com/in/jgeluk> .
+<https://www.omg.org/spec/DPROD/dprod/> <http://purl.org/dc/terms/contributor> <https://www.linkedin.com/in/marcel-fr%C3%B6hlich-648a043> .
+<https://www.omg.org/spec/DPROD/dprod/> <http://purl.org/dc/terms/contributor> <https://www.linkedin.com/in/matthias-jurisch> .
+<https://www.omg.org/spec/DPROD/dprod/> <http://purl.org/dc/terms/contributor> <https://www.linkedin.com/in/tonyseale> .
+<https://www.omg.org/spec/DPROD/dprod/> <http://purl.org/dc/terms/contributor> <https://www.linkedin.com/in/joshuacornejo> .
+<https://www.omg.org/spec/DPROD/dprod/> <http://www.w3.org/2002/07/owl#imports> <http://www.w3.org/ns/dcat#> .
+<https://www.omg.org/spec/DPROD/dprod/> <http://www.w3.org/2002/07/owl#versionIRI> <https://www.omg.org/spec/DPROD/20260601/dprod/> .
+<https://www.omg.org/spec/DPROD/dprod/DataProduct> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://www.omg.org/spec/DPROD/dprod/DataProduct> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
+<https://www.omg.org/spec/DPROD/dprod/DataProduct> <http://purl.org/dc/terms/description> "A rational, managed, and governed collection of data, with purpose, value and ownership, meeting consumer needs over a planned life-cycle."@en .
+<https://www.omg.org/spec/DPROD/dprod/DataProduct> <http://www.w3.org/2000/01/rdf-schema#comment> "A data product may have input and output ports, code and metadata"@en .
+<https://www.omg.org/spec/DPROD/dprod/DataProduct> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/dprod/> .
+<https://www.omg.org/spec/DPROD/dprod/DataProduct> <http://www.w3.org/2000/01/rdf-schema#label> "data product" .
+<https://www.omg.org/spec/DPROD/dprod/DataProduct> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/dcat#Resource> .
+<https://www.omg.org/spec/DPROD/dprod/DataProductLifecycleStatus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#ConceptScheme> .
+<https://www.omg.org/spec/DPROD/dprod/DataProductLifecycleStatus> <http://purl.org/dc/terms/title> "DPROD Data Product Lifecycle Status"@en .
+<https://www.omg.org/spec/DPROD/dprod/DataProductLifecycleStatus> <http://purl.org/dc/terms/description> "An optional reference taxonomy for data product lifecycle statuses. Enterprises may use, extend, or replace this scheme with their own skos:ConceptScheme."@en .
+<https://www.omg.org/spec/DPROD/dprod/DataProductLifecycleStatus> <http://www.w3.org/2000/01/rdf-schema#comment> "DPROD does not prescribe a closed set of data product lifecycle statuses."@en .
+<https://www.omg.org/spec/DPROD/dprod/DataProductLifecycleStatus> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/dprod/> .
+<https://www.omg.org/spec/DPROD/dprod/DataProductLifecycleStatus> <http://www.w3.org/2000/01/rdf-schema#label> "data product lifecycle status" .
+<https://www.omg.org/spec/DPROD/dprod/DataProductLifecycleStatus> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://edmcouncil.org/wp-content/uploads/2024/03/EDMWebinar_DPSIG_04-30-Presentation.pdf#page=7> .
+<https://www.omg.org/spec/DPROD/dprod/InformationSensitivityClassification> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://www.omg.org/spec/DPROD/dprod/InformationSensitivityClassification> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
+<https://www.omg.org/spec/DPROD/dprod/InformationSensitivityClassification> <http://www.w3.org/2000/01/rdf-schema#label> "information sensitivity classification" .
+<https://www.omg.org/spec/DPROD/dprod/InformationSensitivityClassification> <http://purl.org/dc/terms/description> "A classification of the information within a dataset to indicate the level of control and protection that must be applied."@en .
+<https://www.omg.org/spec/DPROD/dprod/InformationSensitivityClassification> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/dprod/> .
+<https://www.omg.org/spec/DPROD/dprod/InformationSensitivityClassification> <http://www.w3.org/2000/01/rdf-schema#seeAlso> <https://spec.edmcouncil.org/cdmc/ontology/Classification/InformationSensitivity> .
+<https://www.omg.org/spec/DPROD/dprod/Enumeration> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://www.omg.org/spec/DPROD/dprod/Enumeration> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
+<https://www.omg.org/spec/DPROD/dprod/Enumeration> <http://purl.org/dc/terms/description> "The superclass of enumeration lists referenced from data product related artifacts."@en .
+<https://www.omg.org/spec/DPROD/dprod/Enumeration> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/dprod/> .
+<https://www.omg.org/spec/DPROD/dprod/Enumeration> <http://www.w3.org/2000/01/rdf-schema#label> "enumeration" .
+<https://www.omg.org/spec/DPROD/dprod/SecuritySchemaType> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://www.omg.org/spec/DPROD/dprod/SecuritySchemaType> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Class> .
+<https://www.omg.org/spec/DPROD/dprod/SecuritySchemaType> <http://purl.org/dc/terms/description> "A classification encompassing a set of rules used for authentication and communication."@en .
+<https://www.omg.org/spec/DPROD/dprod/SecuritySchemaType> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/dprod/> .
+<https://www.omg.org/spec/DPROD/dprod/SecuritySchemaType> <http://www.w3.org/2000/01/rdf-schema#label> "security schema type" .
+<https://www.omg.org/spec/DPROD/dprod/dataProductOwner> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://www.omg.org/spec/DPROD/dprod/dataProductOwner> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://www.omg.org/spec/DPROD/dprod/dataProductOwner> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/dprod/> .
+<https://www.omg.org/spec/DPROD/dprod/dataProductOwner> <http://www.w3.org/2000/01/rdf-schema#domain> <https://www.omg.org/spec/DPROD/dprod/DataProduct> .
+<https://www.omg.org/spec/DPROD/dprod/dataProductOwner> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/ns/prov#Agent> .
+<https://www.omg.org/spec/DPROD/dprod/dataProductOwner> <http://purl.org/dc/terms/description> "The agent that is accountable overall for the data product, including managing it through its lifecycle."@en .
+<https://www.omg.org/spec/DPROD/dprod/dataProductOwner> <http://www.w3.org/2000/01/rdf-schema#label> "data product owner" .
+<https://www.omg.org/spec/DPROD/dprod/lifecycleStatus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://www.omg.org/spec/DPROD/dprod/lifecycleStatus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://www.omg.org/spec/DPROD/dprod/lifecycleStatus> <http://purl.org/dc/terms/description> "The authored position of a DPROD resource in its lifecycle."@en .
+<https://www.omg.org/spec/DPROD/dprod/lifecycleStatus> <http://www.w3.org/2000/01/rdf-schema#comment> "Abstract super-property for authored lifecycle statuses. Concrete sub-properties define their resource-specific domains; values come from an open SKOS taxonomy."@en .
+<https://www.omg.org/spec/DPROD/dprod/lifecycleStatus> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/dprod/> .
+<https://www.omg.org/spec/DPROD/dprod/lifecycleStatus> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2004/02/skos/core#Concept> .
+<https://www.omg.org/spec/DPROD/dprod/lifecycleStatus> <http://www.w3.org/2000/01/rdf-schema#label> "lifecycle status" .
+<https://www.omg.org/spec/DPROD/dprod/dataProductLifecycleStatus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://www.omg.org/spec/DPROD/dprod/dataProductLifecycleStatus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://www.omg.org/spec/DPROD/dprod/dataProductLifecycleStatus> <http://purl.org/dc/terms/description> "The authored development lifecycle status of a data product."@en .
+<https://www.omg.org/spec/DPROD/dprod/dataProductLifecycleStatus> <http://www.w3.org/2000/01/rdf-schema#comment> "Values are SKOS concepts. DPROD supplies dprod:DataProductLifecycleStatus as an optional reference concept scheme; enterprises may use another scheme."@en .
+<https://www.omg.org/spec/DPROD/dprod/dataProductLifecycleStatus> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/dprod/> .
+<https://www.omg.org/spec/DPROD/dprod/dataProductLifecycleStatus> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <https://www.omg.org/spec/DPROD/dprod/lifecycleStatus> .
+<https://www.omg.org/spec/DPROD/dprod/dataProductLifecycleStatus> <http://www.w3.org/2000/01/rdf-schema#domain> <https://www.omg.org/spec/DPROD/dprod/DataProduct> .
+<https://www.omg.org/spec/DPROD/dprod/dataProductLifecycleStatus> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2004/02/skos/core#Concept> .
+<https://www.omg.org/spec/DPROD/dprod/dataProductLifecycleStatus> <http://www.w3.org/2000/01/rdf-schema#label> "data product lifecycle status" .
+<https://www.omg.org/spec/DPROD/dprod/informationSensitivityClassification> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://www.omg.org/spec/DPROD/dprod/informationSensitivityClassification> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://www.omg.org/spec/DPROD/dprod/informationSensitivityClassification> <http://purl.org/dc/terms/description> "More granular classification that indicates the level of control and protection that must be applied to the asset due to the nature of the data and its sensitivity or importance to the organization."@en .
+<https://www.omg.org/spec/DPROD/dprod/informationSensitivityClassification> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/dprod/> .
+<https://www.omg.org/spec/DPROD/dprod/informationSensitivityClassification> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.w3.org/ns/dcat#Dataset> .
+<https://www.omg.org/spec/DPROD/dprod/informationSensitivityClassification> <http://www.w3.org/2000/01/rdf-schema#range> <https://www.omg.org/spec/DPROD/dprod/InformationSensitivityClassification> .
+<https://www.omg.org/spec/DPROD/dprod/informationSensitivityClassification> <http://www.w3.org/2000/01/rdf-schema#label> "information sensitivity classification" .
+<https://www.omg.org/spec/DPROD/dprod/purpose> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://www.omg.org/spec/DPROD/dprod/purpose> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://www.omg.org/spec/DPROD/dprod/purpose> <http://purl.org/dc/terms/description> "A description of the objectives and intended usage of the data product."@en .
+<https://www.omg.org/spec/DPROD/dprod/purpose> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/dprod/> .
+<https://www.omg.org/spec/DPROD/dprod/purpose> <http://www.w3.org/2000/01/rdf-schema#domain> <https://www.omg.org/spec/DPROD/dprod/DataProduct> .
+<https://www.omg.org/spec/DPROD/dprod/purpose> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://www.omg.org/spec/DPROD/dprod/purpose> <http://www.w3.org/2000/01/rdf-schema#label> "purpose" .
+<https://www.omg.org/spec/DPROD/dprod/domain> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://www.omg.org/spec/DPROD/dprod/domain> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://www.omg.org/spec/DPROD/dprod/domain> <http://purl.org/dc/terms/description> "The business or information area supported by the data product."@en .
+<https://www.omg.org/spec/DPROD/dprod/domain> <http://www.w3.org/2000/01/rdf-schema#comment> "The domain is intended to be a resource in its own right. This specification does not constrain the class to be used."@en .
+<https://www.omg.org/spec/DPROD/dprod/domain> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/dprod/> .
+<https://www.omg.org/spec/DPROD/dprod/domain> <http://www.w3.org/2000/01/rdf-schema#domain> <https://www.omg.org/spec/DPROD/dprod/DataProduct> .
+<https://www.omg.org/spec/DPROD/dprod/domain> <http://www.w3.org/2000/01/rdf-schema#label> "domain" .
+<https://www.omg.org/spec/DPROD/dprod/inputPort> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://www.omg.org/spec/DPROD/dprod/inputPort> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://www.omg.org/spec/DPROD/dprod/inputPort> <http://www.w3.org/2000/01/rdf-schema#domain> <https://www.omg.org/spec/DPROD/dprod/DataProduct> .
+<https://www.omg.org/spec/DPROD/dprod/inputPort> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/ns/dcat#DataService> .
+<https://www.omg.org/spec/DPROD/dprod/inputPort> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/dprod/> .
+<https://www.omg.org/spec/DPROD/dprod/inputPort> <http://purl.org/dc/terms/description> "A set of services exposed by a data product to collect its source data and makes it available for further internal transformation. An input port can receive data from one or more upstream sources in a push (i.e. asynchronous subscription) or pop mode (i.e. synchronous query). Each data product may have one or more input ports."@en .
+<https://www.omg.org/spec/DPROD/dprod/inputPort> <http://www.w3.org/2000/01/rdf-schema#label> "input port" .
+<https://www.omg.org/spec/DPROD/dprod/outputPort> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://www.omg.org/spec/DPROD/dprod/outputPort> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://www.omg.org/spec/DPROD/dprod/outputPort> <http://www.w3.org/2000/01/rdf-schema#domain> <https://www.omg.org/spec/DPROD/dprod/DataProduct> .
+<https://www.omg.org/spec/DPROD/dprod/outputPort> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/ns/dcat#DataService> .
+<https://www.omg.org/spec/DPROD/dprod/outputPort> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/dprod/> .
+<https://www.omg.org/spec/DPROD/dprod/outputPort> <http://purl.org/dc/terms/description> "A set of services exposed by a data product to share the generated data in a way that can be understood and trusted."@en .
+<https://www.omg.org/spec/DPROD/dprod/outputPort> <http://www.w3.org/2000/01/rdf-schema#label> "output port" .
+<https://www.omg.org/spec/DPROD/dprod/inputDataset> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://www.omg.org/spec/DPROD/dprod/inputDataset> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://www.omg.org/spec/DPROD/dprod/inputDataset> <http://www.w3.org/2000/01/rdf-schema#domain> <https://www.omg.org/spec/DPROD/dprod/DataProduct> .
+<https://www.omg.org/spec/DPROD/dprod/inputDataset> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/ns/dcat#Dataset> .
+<https://www.omg.org/spec/DPROD/dprod/inputDataset> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/dprod/> .
+<https://www.omg.org/spec/DPROD/dprod/inputDataset> <http://purl.org/dc/terms/description> "The source data made available to the data product through input data services. Depending on the lifecycle of the data product, this may be a stated or inferred relationship aligned with the input ports."@en .
+<https://www.omg.org/spec/DPROD/dprod/inputDataset> <http://www.w3.org/2000/01/rdf-schema#label> "input dataset" .
+<https://www.omg.org/spec/DPROD/dprod/outputDataset> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://www.omg.org/spec/DPROD/dprod/outputDataset> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://www.omg.org/spec/DPROD/dprod/outputDataset> <http://www.w3.org/2000/01/rdf-schema#domain> <https://www.omg.org/spec/DPROD/dprod/DataProduct> .
+<https://www.omg.org/spec/DPROD/dprod/outputDataset> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/ns/dcat#Dataset> .
+<https://www.omg.org/spec/DPROD/dprod/outputDataset> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/dprod/> .
+<https://www.omg.org/spec/DPROD/dprod/outputDataset> <http://purl.org/dc/terms/description> "The data that is exposed by the data product through output data services in a way that can be understood and trusted. Depending on the lifecycle of the data product, this may be a stated or inferred relationship aligned with the output ports."@en .
+<https://www.omg.org/spec/DPROD/dprod/outputDataset> <http://www.w3.org/2000/01/rdf-schema#label> "output dataset" .
+<https://www.omg.org/spec/DPROD/dprod/isDistributionOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://www.omg.org/spec/DPROD/dprod/isDistributionOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://www.omg.org/spec/DPROD/dprod/isDistributionOf> <http://www.w3.org/2002/07/owl#inverseOf> <http://www.w3.org/ns/dcat#distribution> .
+<https://www.omg.org/spec/DPROD/dprod/isDistributionOf> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/dprod/> .
+<https://www.omg.org/spec/DPROD/dprod/isDistributionOf> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.w3.org/ns/dcat#Distribution> .
+<https://www.omg.org/spec/DPROD/dprod/isDistributionOf> <http://purl.org/dc/terms/description> "The dataset that this distribution makes available."@en .
+<https://www.omg.org/spec/DPROD/dprod/isDistributionOf> <http://www.w3.org/2000/01/rdf-schema#label> "is distribution of" .
+<https://www.omg.org/spec/DPROD/dprod/isAccessServiceOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://www.omg.org/spec/DPROD/dprod/isAccessServiceOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://www.omg.org/spec/DPROD/dprod/isAccessServiceOf> <http://purl.org/dc/terms/description> "The dataset distribution that is being offered through this data service."@en .
+<https://www.omg.org/spec/DPROD/dprod/isAccessServiceOf> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/dprod/> .
+<https://www.omg.org/spec/DPROD/dprod/isAccessServiceOf> <http://www.w3.org/2002/07/owl#inverseOf> <http://www.w3.org/ns/dcat#accessService> .
+<https://www.omg.org/spec/DPROD/dprod/isAccessServiceOf> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.w3.org/ns/dcat#DataService> .
+<https://www.omg.org/spec/DPROD/dprod/isAccessServiceOf> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/ns/dcat#Distribution> .
+<https://www.omg.org/spec/DPROD/dprod/isAccessServiceOf> <http://www.w3.org/2000/01/rdf-schema#label> "is access service of" .
+<https://www.omg.org/spec/DPROD/dprod/protocol> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://www.omg.org/spec/DPROD/dprod/protocol> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://www.omg.org/spec/DPROD/dprod/protocol> <http://purl.org/dc/terms/description> "A protocol (possibly one of many options) used to communicate with this data service."@en .
+<https://www.omg.org/spec/DPROD/dprod/protocol> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/dprod/> .
+<https://www.omg.org/spec/DPROD/dprod/protocol> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.w3.org/ns/dcat#DataService> .
+<https://www.omg.org/spec/DPROD/dprod/protocol> <http://www.w3.org/2000/01/rdf-schema#label> "protocol" .
+<https://www.omg.org/spec/DPROD/dprod/securitySchemaType> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> .
+<https://www.omg.org/spec/DPROD/dprod/securitySchemaType> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://www.omg.org/spec/DPROD/dprod/securitySchemaType> <http://purl.org/dc/terms/description> "The security schema type used for authentication and communication with this Data Service."@en .
+<https://www.omg.org/spec/DPROD/dprod/securitySchemaType> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/dprod/> .
+<https://www.omg.org/spec/DPROD/dprod/securitySchemaType> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.w3.org/ns/dcat#DataService> .
+<https://www.omg.org/spec/DPROD/dprod/securitySchemaType> <http://www.w3.org/2000/01/rdf-schema#label> "security schema type" .
+<https://www.omg.org/spec/DPROD/shapes/> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
+<https://www.omg.org/spec/DPROD/shapes/> <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by/4.0/> .
+<https://www.omg.org/spec/DPROD/shapes/> <http://purl.org/dc/terms/title> "Shapes for the Data Product (DPROD) Ontology"@en .
+<https://www.omg.org/spec/DPROD/shapes/> <http://www.w3.org/2000/01/rdf-schema#label> "DPROD ontology shapes"@en .
+<https://www.omg.org/spec/DPROD/shapes/> <http://purl.org/dc/terms/description> "SHACL shapes for DPROD, including the DCAT classes and properties to be used."@en .
+<https://www.omg.org/spec/DPROD/shapes/> <http://www.w3.org/2000/01/rdf-schema#comment> "This is intended to be used with SHACL, not as an ontology: the ontology element is to provide the metadata for the set of shapes."@en .
+<https://www.omg.org/spec/DPROD/shapes/> <http://purl.org/dc/terms/modified> "2026-08-04"^^<http://www.w3.org/2001/XMLSchema#date> .
+<https://www.omg.org/spec/DPROD/shapes/> <http://purl.org/dc/terms/contributor> <https://www.linkedin.com/in/natasavaritimou> .
+<https://www.omg.org/spec/DPROD/shapes/> <http://purl.org/dc/terms/contributor> <https://www.linkedin.com/in/peterivett> .
+<https://www.omg.org/spec/DPROD/shapes/> <http://purl.org/dc/terms/contributor> <https://www.linkedin.com/in/jgeluk> .
+<https://www.omg.org/spec/DPROD/shapes/> <http://purl.org/dc/terms/contributor> <https://www.linkedin.com/in/marcel-fr%C3%B6hlich-648a043> .
+<https://www.omg.org/spec/DPROD/shapes/> <http://purl.org/dc/terms/contributor> <https://www.linkedin.com/in/matthias-jurisch> .
+<https://www.omg.org/spec/DPROD/shapes/> <http://purl.org/dc/terms/contributor> <https://www.linkedin.com/in/tonyseale> .
+<https://www.omg.org/spec/DPROD/shapes/> <http://www.w3.org/2002/07/owl#imports> <http://www.w3.org/ns/dcat#> .
+<https://www.omg.org/spec/DPROD/shapes/> <http://www.w3.org/2002/07/owl#imports> <http://www.w3.org/ns/shacl#> .
+<https://www.omg.org/spec/DPROD/shapes/> <http://www.w3.org/2002/07/owl#imports> <https://www.omg.org/spec/DPROD/dprod/> .
+<https://www.omg.org/spec/DPROD/shapes/> <http://www.w3.org/2002/07/owl#versionIRI> <https://www.omg.org/spec/DPROD/20260601/shapes/> .
+_:fe3c45fa717e88adfedebf428b1722af <http://www.w3.org/ns/shacl#prefix> "dprod" .
+_:fe3c45fa717e88adfedebf428b1722af <http://www.w3.org/ns/shacl#namespace> "https://www.omg.org/spec/DPROD/dprod/" .
+<https://www.omg.org/spec/DPROD/shapes/> <http://www.w3.org/ns/shacl#declare> _:fe3c45fa717e88adfedebf428b1722af .
+_:b22b354888996f3a63a9bfb5cd6777e3 <http://www.w3.org/ns/shacl#prefix> "dprod-shapes" .
+_:b22b354888996f3a63a9bfb5cd6777e3 <http://www.w3.org/ns/shacl#namespace> "https://www.omg.org/spec/DPROD/shapes/" .
+<https://www.omg.org/spec/DPROD/shapes/> <http://www.w3.org/ns/shacl#declare> _:b22b354888996f3a63a9bfb5cd6777e3 .
+_:a918a532dc2745eaa74abd12c1472f50 <http://www.w3.org/ns/shacl#prefix> "dcat" .
+_:a918a532dc2745eaa74abd12c1472f50 <http://www.w3.org/ns/shacl#namespace> "http://www.w3.org/ns/dcat#" .
+<https://www.omg.org/spec/DPROD/shapes/> <http://www.w3.org/ns/shacl#declare> _:a918a532dc2745eaa74abd12c1472f50 .
+<https://www.omg.org/spec/DPROD/shapes/DataProductShape> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> .
+<https://www.omg.org/spec/DPROD/shapes/DataProductShape> <http://purl.org/dc/terms/description> "A rational, managed, and governed collection of data, with purpose, value and ownership, meeting consumer needs over a planned life-cycle."@en .
+<https://www.omg.org/spec/DPROD/shapes/DataProductShape> <http://www.w3.org/2000/01/rdf-schema#comment> "A data product may have input and output ports, code and metadata"@en .
+<https://www.omg.org/spec/DPROD/shapes/DataProductShape> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/shapes/> .
+<https://www.omg.org/spec/DPROD/shapes/DataProductShape> <http://www.w3.org/2000/01/rdf-schema#label> "data product shape" .
+<https://www.omg.org/spec/DPROD/shapes/DataProductShape> <http://www.w3.org/ns/shacl#targetClass> <https://www.omg.org/spec/DPROD/dprod/DataProduct> .
+<https://www.omg.org/spec/DPROD/shapes/DataProductShape> <http://www.w3.org/ns/shacl#property> <https://www.omg.org/spec/DPROD/shapes/DataProduct-label> .
+<https://www.omg.org/spec/DPROD/shapes/DataProductShape> <http://www.w3.org/ns/shacl#property> <https://www.omg.org/spec/DPROD/shapes/DataProduct-description> .
+<https://www.omg.org/spec/DPROD/shapes/DataProductShape> <http://www.w3.org/ns/shacl#property> <https://www.omg.org/spec/DPROD/shapes/DataProduct-dataProductOwner> .
+<https://www.omg.org/spec/DPROD/shapes/DataProductShape> <http://www.w3.org/ns/shacl#property> <https://www.omg.org/spec/DPROD/shapes/DataProduct-domain> .
+<https://www.omg.org/spec/DPROD/shapes/DataProductShape> <http://www.w3.org/ns/shacl#property> <https://www.omg.org/spec/DPROD/shapes/DataProduct-inputPort> .
+<https://www.omg.org/spec/DPROD/shapes/DataProductShape> <http://www.w3.org/ns/shacl#property> <https://www.omg.org/spec/DPROD/shapes/DataProduct-outputPort> .
+<https://www.omg.org/spec/DPROD/shapes/DataProductShape> <http://www.w3.org/ns/shacl#property> <https://www.omg.org/spec/DPROD/shapes/DataProduct-inputDataset> .
+<https://www.omg.org/spec/DPROD/shapes/DataProductShape> <http://www.w3.org/ns/shacl#property> <https://www.omg.org/spec/DPROD/shapes/DataProduct-outputDataset> .
+<https://www.omg.org/spec/DPROD/shapes/DataProductShape> <http://www.w3.org/ns/shacl#property> <https://www.omg.org/spec/DPROD/shapes/DataProduct-purpose> .
+<https://www.omg.org/spec/DPROD/shapes/DataProductShape> <http://www.w3.org/ns/shacl#property> <https://www.omg.org/spec/DPROD/shapes/DataProduct-hasPolicy> .
+<https://www.omg.org/spec/DPROD/shapes/DataProductShape> <http://www.w3.org/ns/shacl#property> <https://www.omg.org/spec/DPROD/shapes/DataProduct-dataProductLifecycleStatus> .
+<https://www.omg.org/spec/DPROD/shapes/DataServiceShape> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> .
+<https://www.omg.org/spec/DPROD/shapes/DataServiceShape> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/shapes/> .
+<https://www.omg.org/spec/DPROD/shapes/DataServiceShape> <http://www.w3.org/ns/shacl#targetClass> <http://www.w3.org/ns/dcat#DataService> .
+<https://www.omg.org/spec/DPROD/shapes/DataServiceShape> <http://www.w3.org/2000/01/rdf-schema#label> "data service shape" .
+<https://www.omg.org/spec/DPROD/shapes/DataServiceShape> <http://purl.org/dc/terms/description> "A collection of operations that provides access to one or more datasets or data processing functions."@en .
+<https://www.omg.org/spec/DPROD/shapes/DataServiceShape> <http://www.w3.org/ns/shacl#property> <https://www.omg.org/spec/DPROD/shapes/DataService-isAccessServiceOf> .
+<https://www.omg.org/spec/DPROD/shapes/DataServiceShape> <http://www.w3.org/ns/shacl#property> <https://www.omg.org/spec/DPROD/shapes/DataService-protocol> .
+<https://www.omg.org/spec/DPROD/shapes/DataServiceShape> <http://www.w3.org/ns/shacl#property> <https://www.omg.org/spec/DPROD/shapes/DataService-securitySchemaType> .
+<https://www.omg.org/spec/DPROD/shapes/DataServiceShape> <http://www.w3.org/ns/shacl#property> <https://www.omg.org/spec/DPROD/shapes/DataService-endpointURL> .
+<https://www.omg.org/spec/DPROD/shapes/DataServiceShape> <http://www.w3.org/ns/shacl#property> <https://www.omg.org/spec/DPROD/shapes/DataService-endpointDescription> .
+<https://www.omg.org/spec/DPROD/shapes/DistributionShape> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> .
+<https://www.omg.org/spec/DPROD/shapes/DistributionShape> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/shapes/> .
+<https://www.omg.org/spec/DPROD/shapes/DistributionShape> <http://www.w3.org/2000/01/rdf-schema#label> "distribution shape" .
+<https://www.omg.org/spec/DPROD/shapes/DistributionShape> <http://purl.org/dc/terms/description> "A specific representation of a dataset. A dataset might be available in multiple serializations that may differ in various ways, including natural language, media-type or format, schematic organization, temporal and spatial resolution, level of detail or profiles (which might specify any or all of the above)."@en .
+<https://www.omg.org/spec/DPROD/shapes/DistributionShape> <http://www.w3.org/ns/shacl#targetClass> <http://www.w3.org/ns/dcat#Distribution> .
+<https://www.omg.org/spec/DPROD/shapes/DistributionShape> <http://www.w3.org/ns/shacl#property> <https://www.omg.org/spec/DPROD/shapes/Distribution-accessService> .
+<https://www.omg.org/spec/DPROD/shapes/DistributionShape> <http://www.w3.org/ns/shacl#property> <https://www.omg.org/spec/DPROD/shapes/Distribution-conformsTo> .
+<https://www.omg.org/spec/DPROD/shapes/DistributionShape> <http://www.w3.org/ns/shacl#property> <https://www.omg.org/spec/DPROD/shapes/Distribution-isDistributionOf> .
+<https://www.omg.org/spec/DPROD/shapes/DistributionShape> <http://www.w3.org/ns/shacl#property> <https://www.omg.org/spec/DPROD/shapes/Distribution-format> .
+<https://www.omg.org/spec/DPROD/shapes/DatasetShape> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> .
+<https://www.omg.org/spec/DPROD/shapes/DatasetShape> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/shapes/> .
+<https://www.omg.org/spec/DPROD/shapes/DatasetShape> <http://www.w3.org/2000/01/rdf-schema#label> "dataset shape" .
+<https://www.omg.org/spec/DPROD/shapes/DatasetShape> <http://purl.org/dc/terms/description> "A collection of data, published or curated by a single source, and available for access or download in one or more representations."@en .
+<https://www.omg.org/spec/DPROD/shapes/DatasetShape> <http://www.w3.org/ns/shacl#targetClass> <http://www.w3.org/ns/dcat#Dataset> .
+<https://www.omg.org/spec/DPROD/shapes/DatasetShape> <http://www.w3.org/ns/shacl#property> <https://www.omg.org/spec/DPROD/shapes/Dataset-label> .
+<https://www.omg.org/spec/DPROD/shapes/DatasetShape> <http://www.w3.org/ns/shacl#property> <https://www.omg.org/spec/DPROD/shapes/Dataset-description> .
+<https://www.omg.org/spec/DPROD/shapes/DatasetShape> <http://www.w3.org/ns/shacl#property> <https://www.omg.org/spec/DPROD/shapes/Dataset-type> .
+<https://www.omg.org/spec/DPROD/shapes/DatasetShape> <http://www.w3.org/ns/shacl#property> <https://www.omg.org/spec/DPROD/shapes/Dataset-distribution> .
+<https://www.omg.org/spec/DPROD/shapes/DatasetShape> <http://www.w3.org/ns/shacl#property> <https://www.omg.org/spec/DPROD/shapes/Dataset-conformsTo> .
+<https://www.omg.org/spec/DPROD/shapes/DatasetShape> <http://www.w3.org/ns/shacl#property> <https://www.omg.org/spec/DPROD/shapes/Dataset-hasPolicy> .
+<https://www.omg.org/spec/DPROD/shapes/DatasetShape> <http://www.w3.org/ns/shacl#property> <http://www.w3.org/ns/dcat#Dataset-informationSensitivityClassification> .
+<https://www.omg.org/spec/DPROD/shapes/InformationSensitivityClassificationShape> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> .
+<https://www.omg.org/spec/DPROD/shapes/InformationSensitivityClassificationShape> <http://www.w3.org/2000/01/rdf-schema#label> "information sensitivity classification shape" .
+<https://www.omg.org/spec/DPROD/shapes/InformationSensitivityClassificationShape> <http://purl.org/dc/terms/description> "A classification of the information within a dataset to indicate the level of control and protection that must be applied."@en .
+<https://www.omg.org/spec/DPROD/shapes/InformationSensitivityClassificationShape> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/shapes/> .
+<https://www.omg.org/spec/DPROD/shapes/InformationSensitivityClassificationShape> <http://www.w3.org/ns/shacl#targetClass> <https://www.omg.org/spec/DPROD/dprod/InformationSensitivityClassification> .
+<https://www.omg.org/spec/DPROD/shapes/SecuritySchemaTypeShape> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> .
+<https://www.omg.org/spec/DPROD/shapes/SecuritySchemaTypeShape> <http://www.w3.org/2000/01/rdf-schema#label> "security schema type shape" .
+<https://www.omg.org/spec/DPROD/shapes/SecuritySchemaTypeShape> <http://purl.org/dc/terms/description> "A classification encompassing a set of rules used for authentication and communication."@en .
+<https://www.omg.org/spec/DPROD/shapes/SecuritySchemaTypeShape> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/shapes/> .
+<https://www.omg.org/spec/DPROD/shapes/SecuritySchemaTypeShape> <http://www.w3.org/ns/shacl#targetClass> <https://www.omg.org/spec/DPROD/dprod/SecuritySchemaType> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-label> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#PropertyShape> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-label> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/shapes/> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-label> <http://www.w3.org/ns/shacl#path> <http://www.w3.org/2000/01/rdf-schema#label> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-label> <http://www.w3.org/ns/shacl#datatype> <http://www.w3.org/2001/XMLSchema#string> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-label> <http://purl.org/dc/terms/description> "The name given to the data product."@en .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-label> <http://www.w3.org/2000/01/rdf-schema#label> "data product label shape" .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-description> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#PropertyShape> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-description> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/shapes/> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-description> <http://www.w3.org/ns/shacl#path> <http://purl.org/dc/terms/description> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-description> <http://www.w3.org/ns/shacl#datatype> <http://www.w3.org/2001/XMLSchema#string> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-description> <http://purl.org/dc/terms/description> "A free text description of the data product."@en .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-description> <http://www.w3.org/2000/01/rdf-schema#label> "data product description shape" .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#PropertyShape> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-type> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/shapes/> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-type> <http://www.w3.org/ns/shacl#path> <http://purl.org/dc/terms/type> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-type> <http://purl.org/dc/terms/description> "The nature or genre of the data product."@en .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-type> <http://www.w3.org/2000/01/rdf-schema#label> "data product description shape" .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-dataProductOwner> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#PropertyShape> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-dataProductOwner> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/shapes/> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-dataProductOwner> <http://www.w3.org/ns/shacl#path> <https://www.omg.org/spec/DPROD/dprod/dataProductOwner> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-dataProductOwner> <http://www.w3.org/ns/shacl#class> <http://www.w3.org/ns/prov#Agent> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-dataProductOwner> <http://purl.org/dc/terms/description> "The agent that is accountable overall for the data product, including managing it through its lifecycle."@en .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-dataProductOwner> <http://www.w3.org/2000/01/rdf-schema#label> "data product owner shape" .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-dataProductLifecycleStatus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#PropertyShape> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-dataProductLifecycleStatus> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/shapes/> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-dataProductLifecycleStatus> <http://www.w3.org/ns/shacl#path> <https://www.omg.org/spec/DPROD/dprod/dataProductLifecycleStatus> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-dataProductLifecycleStatus> <http://www.w3.org/ns/shacl#class> <http://www.w3.org/2004/02/skos/core#Concept> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-dataProductLifecycleStatus> <http://www.w3.org/ns/shacl#maxCount> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-dataProductLifecycleStatus> <http://www.w3.org/ns/shacl#message> "dataProductLifecycleStatus, if present, must be a single skos:Concept value." .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-dataProductLifecycleStatus> <http://purl.org/dc/terms/description> "The authored development lifecycle status of the data product."@en .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-dataProductLifecycleStatus> <http://www.w3.org/2000/01/rdf-schema#label> "data product lifecycle status shape" .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-domain> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#PropertyShape> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-domain> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/shapes/> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-domain> <http://www.w3.org/ns/shacl#path> <https://www.omg.org/spec/DPROD/dprod/domain> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-domain> <http://purl.org/dc/terms/description> "The business or information area supported by the data product."@en .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-domain> <http://www.w3.org/2000/01/rdf-schema#comment> "The target class is left open"@en .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-domain> <http://www.w3.org/2000/01/rdf-schema#label> "data product domain shape" .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-purpose> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#PropertyShape> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-purpose> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/shapes/> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-purpose> <http://www.w3.org/ns/shacl#path> <https://www.omg.org/spec/DPROD/dprod/purpose> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-purpose> <http://www.w3.org/ns/shacl#datatype> <http://www.w3.org/2001/XMLSchema#string> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-purpose> <http://purl.org/dc/terms/description> "A description of the objectives and intended usage of the data product."@en .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-purpose> <http://www.w3.org/2000/01/rdf-schema#label> "data product purpose shape" .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-hasPolicy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#PropertyShape> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-hasPolicy> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/shapes/> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-hasPolicy> <http://www.w3.org/ns/shacl#path> <http://www.w3.org/ns/odrl/2/hasPolicy> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-hasPolicy> <http://www.w3.org/ns/shacl#class> <http://www.w3.org/ns/odrl/2/Policy> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-hasPolicy> <http://purl.org/dc/terms/description> "An ODRL conformant policy expressing the rights associated with the data product. This is an inferred relationship based on the rights expressed on the individual datasets of the data product."@en .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-hasPolicy> <http://www.w3.org/2000/01/rdf-schema#label> "data product has policy shape" .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-inputPort> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#PropertyShape> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-inputPort> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/shapes/> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-inputPort> <http://www.w3.org/ns/shacl#path> <https://www.omg.org/spec/DPROD/dprod/inputPort> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-inputPort> <http://www.w3.org/ns/shacl#class> <http://www.w3.org/ns/dcat#DataService> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-inputPort> <http://purl.org/dc/terms/description> "A set of services exposed by a data product to collect its source data and makes it available for further internal transformation. An input port can receive data from one or more upstream sources in a push (i.e. asynchronous subscription) or pop mode (i.e. synchronous query). Each data product may have one or more input ports."@en .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-inputPort> <http://www.w3.org/2000/01/rdf-schema#label> "data product input port shape" .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-outputPort> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#PropertyShape> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-outputPort> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/shapes/> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-outputPort> <http://www.w3.org/ns/shacl#path> <https://www.omg.org/spec/DPROD/dprod/outputPort> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-outputPort> <http://www.w3.org/ns/shacl#class> <http://www.w3.org/ns/dcat#DataService> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-outputPort> <http://purl.org/dc/terms/description> "A set of services exposed by a data product to share the generated data in a way that can be understood and trusted."@en .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-outputPort> <http://www.w3.org/2000/01/rdf-schema#label> "data product output port shape" .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-inputDataset> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#PropertyShape> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-inputDataset> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/shapes/> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-inputDataset> <http://www.w3.org/ns/shacl#path> <https://www.omg.org/spec/DPROD/dprod/inputDataset> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-inputDataset> <http://www.w3.org/ns/shacl#class> <http://www.w3.org/ns/dcat#Dataset> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-inputDataset> <http://purl.org/dc/terms/description> "The source data made available to the data product through input data services. Depending on the lifecycle of the data product, this may be a stated or inferred relationship aligned with the input ports."@en .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-inputDataset> <http://www.w3.org/2000/01/rdf-schema#label> "data product input dataset shape" .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-outputDataset> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#PropertyShape> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-outputDataset> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/shapes/> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-outputDataset> <http://www.w3.org/ns/shacl#path> <https://www.omg.org/spec/DPROD/dprod/outputDataset> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-outputDataset> <http://www.w3.org/ns/shacl#class> <http://www.w3.org/ns/dcat#Dataset> .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-outputDataset> <http://purl.org/dc/terms/description> "The data that is exposed by the data product through output data services in a way that can be understood and trusted. Depending on the lifecycle of the data product, this may be a stated or inferred relationship aligned with the output ports."@en .
+<https://www.omg.org/spec/DPROD/shapes/DataProduct-outputDataset> <http://www.w3.org/2000/01/rdf-schema#label> "data product output dataset shape" .
+<https://www.omg.org/spec/DPROD/shapes/Dataset-label> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#PropertyShape> .
+<https://www.omg.org/spec/DPROD/shapes/Dataset-label> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/shapes/> .
+<https://www.omg.org/spec/DPROD/shapes/Dataset-label> <http://www.w3.org/ns/shacl#path> <http://www.w3.org/2000/01/rdf-schema#label> .
+<https://www.omg.org/spec/DPROD/shapes/Dataset-label> <http://www.w3.org/ns/shacl#datatype> <http://www.w3.org/2001/XMLSchema#string> .
+<https://www.omg.org/spec/DPROD/shapes/Dataset-label> <http://purl.org/dc/terms/description> "The name given to the dataset"@en .
+<https://www.omg.org/spec/DPROD/shapes/Dataset-label> <http://www.w3.org/2000/01/rdf-schema#label> "dataset label shape" .
+<https://www.omg.org/spec/DPROD/shapes/Dataset-description> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#PropertyShape> .
+<https://www.omg.org/spec/DPROD/shapes/Dataset-description> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/shapes/> .
+<https://www.omg.org/spec/DPROD/shapes/Dataset-description> <http://www.w3.org/ns/shacl#path> <http://purl.org/dc/terms/description> .
+<https://www.omg.org/spec/DPROD/shapes/Dataset-description> <http://www.w3.org/ns/shacl#datatype> <http://www.w3.org/2001/XMLSchema#string> .
+<https://www.omg.org/spec/DPROD/shapes/Dataset-description> <http://purl.org/dc/terms/description> "Free text description of the dataset."@en .
+<https://www.omg.org/spec/DPROD/shapes/Dataset-description> <http://www.w3.org/2000/01/rdf-schema#label> "dataset distribution shape" .
+<https://www.omg.org/spec/DPROD/shapes/Dataset-type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#PropertyShape> .
+<https://www.omg.org/spec/DPROD/shapes/Dataset-type> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/shapes/> .
+<https://www.omg.org/spec/DPROD/shapes/Dataset-type> <http://www.w3.org/ns/shacl#path> <http://purl.org/dc/terms/type> .
+<https://www.omg.org/spec/DPROD/shapes/Dataset-type> <http://purl.org/dc/terms/description> "The type or genre of the dataset."@en .
+<https://www.omg.org/spec/DPROD/shapes/Dataset-type> <http://www.w3.org/2000/01/rdf-schema#label> "dataset type shape" .
+<https://www.omg.org/spec/DPROD/shapes/Dataset-distribution> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#PropertyShape> .
+<https://www.omg.org/spec/DPROD/shapes/Dataset-distribution> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/shapes/> .
+<https://www.omg.org/spec/DPROD/shapes/Dataset-distribution> <http://www.w3.org/ns/shacl#path> <http://www.w3.org/ns/dcat#distribution> .
+<https://www.omg.org/spec/DPROD/shapes/Dataset-distribution> <http://www.w3.org/ns/shacl#class> <http://www.w3.org/ns/dcat#Distribution> .
+<https://www.omg.org/spec/DPROD/shapes/Dataset-distribution> <http://purl.org/dc/terms/description> "An available distribution of the dataset."@en .
+<https://www.omg.org/spec/DPROD/shapes/Dataset-distribution> <http://www.w3.org/2000/01/rdf-schema#label> "dataset distribution shape" .
+<https://www.omg.org/spec/DPROD/shapes/Dataset-conformsTo> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#PropertyShape> .
+<https://www.omg.org/spec/DPROD/shapes/Dataset-conformsTo> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/shapes/> .
+<https://www.omg.org/spec/DPROD/shapes/Dataset-conformsTo> <http://www.w3.org/ns/shacl#path> <http://purl.org/dc/terms/conformsTo> .
+<https://www.omg.org/spec/DPROD/shapes/Dataset-conformsTo> <http://purl.org/dc/terms/description> "A model, schema, ontology, view or profile that the dataset conforms to."@en .
+<https://www.omg.org/spec/DPROD/shapes/Dataset-conformsTo> <http://www.w3.org/2000/01/rdf-schema#label> "dataset conforms to shape" .
+<https://www.omg.org/spec/DPROD/shapes/Dataset-hasPolicy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#PropertyShape> .
+<https://www.omg.org/spec/DPROD/shapes/Dataset-hasPolicy> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/shapes/> .
+<https://www.omg.org/spec/DPROD/shapes/Dataset-hasPolicy> <http://www.w3.org/ns/shacl#path> <http://www.w3.org/ns/odrl/2/hasPolicy> .
+<https://www.omg.org/spec/DPROD/shapes/Dataset-hasPolicy> <http://purl.org/dc/terms/description> "An ODRL conformant policy expressing the rights associated with the resource."@en .
+<https://www.omg.org/spec/DPROD/shapes/Dataset-hasPolicy> <http://www.w3.org/2000/01/rdf-schema#label> "dataset has policy shape" .
+<http://www.w3.org/ns/dcat#Dataset-informationSensitivityClassification> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#PropertyShape> .
+<http://www.w3.org/ns/dcat#Dataset-informationSensitivityClassification> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/shapes/> .
+<http://www.w3.org/ns/dcat#Dataset-informationSensitivityClassification> <http://www.w3.org/ns/shacl#path> <https://www.omg.org/spec/DPROD/dprod/informationSensitivityClassification> .
+<http://www.w3.org/ns/dcat#Dataset-informationSensitivityClassification> <http://www.w3.org/ns/shacl#class> <https://www.omg.org/spec/DPROD/dprod/InformationSensitivityClassification> .
+<http://www.w3.org/ns/dcat#Dataset-informationSensitivityClassification> <http://purl.org/dc/terms/description> "More granular classification that indicates the level of control and protection that must be applied to the asset due to the nature of the data and its sensitivity or importance to the organization."@en .
+<http://www.w3.org/ns/dcat#Dataset-informationSensitivityClassification> <http://www.w3.org/2000/01/rdf-schema#label> "dataset information sensitivity classification shape" .
+<https://www.omg.org/spec/DPROD/shapes/Distribution-accessService> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#PropertyShape> .
+<https://www.omg.org/spec/DPROD/shapes/Distribution-accessService> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/shapes/> .
+<https://www.omg.org/spec/DPROD/shapes/Distribution-accessService> <http://www.w3.org/ns/shacl#path> <http://www.w3.org/ns/dcat#accessService> .
+<https://www.omg.org/spec/DPROD/shapes/Distribution-accessService> <http://www.w3.org/ns/shacl#class> <http://www.w3.org/ns/dcat#DataService> .
+<https://www.omg.org/spec/DPROD/shapes/Distribution-accessService> <http://purl.org/dc/terms/description> "A data service that gives access to the distribution of the dataset."@en .
+<https://www.omg.org/spec/DPROD/shapes/Distribution-accessService> <http://www.w3.org/2000/01/rdf-schema#label> "distribution access service shape" .
+<https://www.omg.org/spec/DPROD/shapes/Distribution-isDistributionOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#PropertyShape> .
+<https://www.omg.org/spec/DPROD/shapes/Distribution-isDistributionOf> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/shapes/> .
+<https://www.omg.org/spec/DPROD/shapes/Distribution-isDistributionOf> <http://www.w3.org/ns/shacl#path> <https://www.omg.org/spec/DPROD/dprod/isDistributionOf> .
+<https://www.omg.org/spec/DPROD/shapes/Distribution-isDistributionOf> <http://www.w3.org/ns/shacl#class> <http://www.w3.org/ns/dcat#Dataset> .
+<https://www.omg.org/spec/DPROD/shapes/Distribution-isDistributionOf> <http://purl.org/dc/terms/description> "The dataset that this distribution makes available."@en .
+<https://www.omg.org/spec/DPROD/shapes/Distribution-isDistributionOf> <http://www.w3.org/2000/01/rdf-schema#label> "distribution is distribution of shape" .
+<https://www.omg.org/spec/DPROD/shapes/Distribution-conformsTo> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#PropertyShape> .
+<https://www.omg.org/spec/DPROD/shapes/Distribution-conformsTo> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/shapes/> .
+<https://www.omg.org/spec/DPROD/shapes/Distribution-conformsTo> <http://www.w3.org/ns/shacl#path> <http://purl.org/dc/terms/conformsTo> .
+<https://www.omg.org/spec/DPROD/shapes/Distribution-conformsTo> <http://purl.org/dc/terms/description> "The schema that the distribution conforms to that is format and technology dependent."@en .
+<https://www.omg.org/spec/DPROD/shapes/Distribution-conformsTo> <http://www.w3.org/2000/01/rdf-schema#label> "distribution conforms to shape" .
+<https://www.omg.org/spec/DPROD/shapes/Distribution-format> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#PropertyShape> .
+<https://www.omg.org/spec/DPROD/shapes/Distribution-format> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/shapes/> .
+<https://www.omg.org/spec/DPROD/shapes/Distribution-format> <http://www.w3.org/ns/shacl#path> <http://purl.org/dc/terms/format> .
+<https://www.omg.org/spec/DPROD/shapes/Distribution-format> <http://purl.org/dc/terms/description> "The file format of the distribution."@en .
+<https://www.omg.org/spec/DPROD/shapes/Distribution-format> <http://www.w3.org/2000/01/rdf-schema#label> "distribution format shape" .
+<https://www.omg.org/spec/DPROD/shapes/DataService-isAccessServiceOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#PropertyShape> .
+<https://www.omg.org/spec/DPROD/shapes/DataService-isAccessServiceOf> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/shapes/> .
+<https://www.omg.org/spec/DPROD/shapes/DataService-isAccessServiceOf> <http://www.w3.org/ns/shacl#path> <https://www.omg.org/spec/DPROD/dprod/isAccessServiceOf> .
+<https://www.omg.org/spec/DPROD/shapes/DataService-isAccessServiceOf> <http://www.w3.org/ns/shacl#class> <http://www.w3.org/ns/dcat#Distribution> .
+<https://www.omg.org/spec/DPROD/shapes/DataService-isAccessServiceOf> <http://purl.org/dc/terms/description> "The dataset distribution that is being offered through this data service."@en .
+<https://www.omg.org/spec/DPROD/shapes/DataService-isAccessServiceOf> <http://www.w3.org/2000/01/rdf-schema#label> "data service is access service of shape" .
+<https://www.omg.org/spec/DPROD/shapes/DataService-protocol> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#PropertyShape> .
+<https://www.omg.org/spec/DPROD/shapes/DataService-protocol> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/shapes/> .
+<https://www.omg.org/spec/DPROD/shapes/DataService-protocol> <http://www.w3.org/ns/shacl#path> <https://www.omg.org/spec/DPROD/dprod/protocol> .
+<https://www.omg.org/spec/DPROD/shapes/DataService-protocol> <http://purl.org/dc/terms/description> "A protocol (possibly one of many options) used to communicate with this data service."@en .
+<https://www.omg.org/spec/DPROD/shapes/DataService-protocol> <http://www.w3.org/2000/01/rdf-schema#label> "data service protocol shape" .
+<https://www.omg.org/spec/DPROD/shapes/DataService-securitySchemaType> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#PropertyShape> .
+<https://www.omg.org/spec/DPROD/shapes/DataService-securitySchemaType> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/shapes/> .
+<https://www.omg.org/spec/DPROD/shapes/DataService-securitySchemaType> <http://www.w3.org/ns/shacl#path> <https://www.omg.org/spec/DPROD/dprod/securitySchemaType> .
+<https://www.omg.org/spec/DPROD/shapes/DataService-securitySchemaType> <http://www.w3.org/ns/shacl#class> <https://www.omg.org/spec/DPROD/dprod/SecuritySchemaType> .
+<https://www.omg.org/spec/DPROD/shapes/DataService-securitySchemaType> <http://purl.org/dc/terms/description> "The security schema type used for authentication and communication with this Data Service."@en .
+<https://www.omg.org/spec/DPROD/shapes/DataService-securitySchemaType> <http://www.w3.org/2000/01/rdf-schema#label> "data service security schema type shape" .
+<https://www.omg.org/spec/DPROD/shapes/DataService-endpointURL> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#PropertyShape> .
+<https://www.omg.org/spec/DPROD/shapes/DataService-endpointURL> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/shapes/> .
+<https://www.omg.org/spec/DPROD/shapes/DataService-endpointURL> <http://www.w3.org/ns/shacl#path> <http://www.w3.org/ns/dcat#endpointURL> .
+<https://www.omg.org/spec/DPROD/shapes/DataService-endpointURL> <http://purl.org/dc/terms/description> "The root location or primary endpoint of the service."@en .
+<https://www.omg.org/spec/DPROD/shapes/DataService-endpointURL> <http://www.w3.org/2000/01/rdf-schema#label> "data service endpoint URL shape" .
+<https://www.omg.org/spec/DPROD/shapes/DataService-endpointDescription> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#PropertyShape> .
+<https://www.omg.org/spec/DPROD/shapes/DataService-endpointDescription> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://www.omg.org/spec/DPROD/shapes/> .
+<https://www.omg.org/spec/DPROD/shapes/DataService-endpointDescription> <http://www.w3.org/ns/shacl#path> <http://www.w3.org/ns/dcat#endpointDescription> .
+<https://www.omg.org/spec/DPROD/shapes/DataService-endpointDescription> <http://purl.org/dc/terms/description> "A description of the services available via the end-points, including their operations, parameters etc."@en .
+<https://www.omg.org/spec/DPROD/shapes/DataService-endpointDescription> <http://www.w3.org/2000/01/rdf-schema#label> "data service endpoint description shape" .

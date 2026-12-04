@@ -1,0 +1,125 @@
+{
+  "description": "UML class diagram of association. association is a class. not for profit organization (fibo-be:LegalEntities/FormalBusinessOrganizations/NotForProfitOrganization) is a class. association is a kind of not for profit organization (fibo-be:LegalEntities/FormalBusinessOrganizations/NotForProfitOrganization).",
+  "diagram": {
+    "axioms": [
+      {
+        "class": {
+          "id": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/Association",
+          "kind": "Class",
+          "label": "association",
+          "link": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/Association"
+        },
+        "expression": {
+          "restriction": {
+            "property": {
+              "named": {
+                "id": "https://www.omg.org/spec/Commons/RolesAndCompositions/playsRole",
+                "imported": true,
+                "kind": "Resource",
+                "label": "cmns:RolesAndCompositions/playsRole",
+                "link": "https://www.omg.org/spec/Commons/RolesAndCompositions/playsRole"
+              }
+            },
+            "quantifier": {
+              "count": {
+                "bound": "minimum",
+                "count": 0,
+                "filler": {
+                  "named": {
+                    "id": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/CooperativeSociety",
+                    "kind": "Class",
+                    "label": "cooperative society",
+                    "link": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/CooperativeSociety"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "id": "expression-05f1524ad23e7bc802a63be16765ba1ae77e44f2f25f9c0d52af05c2a8f4c39b",
+        "relation": "subclass"
+      }
+    ],
+    "context": {
+      "axioms": [
+        {
+          "class": {
+            "id": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/FormalBusinessOrganizations/NotForProfitOrganization",
+            "imported": true,
+            "kind": "Class",
+            "label": "not for profit organization (fibo-be:LegalEntities/FormalBusinessOrganizations/NotForProfitOrganization)",
+            "link": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/FormalBusinessOrganizations/NotForProfitOrganization"
+          },
+          "expression": {
+            "restriction": {
+              "property": {
+                "named": {
+                  "id": "https://spec.edmcouncil.org/fibo/ontology/FND/GoalsAndObjectives/Objectives/hasObjective",
+                  "imported": true,
+                  "kind": "Resource",
+                  "label": "fibo-fnd:GoalsAndObjectives/Objectives/hasObjective",
+                  "link": "https://spec.edmcouncil.org/fibo/ontology/FND/GoalsAndObjectives/Objectives/hasObjective"
+                }
+              },
+              "quantifier": {
+                "count": {
+                  "bound": "minimum",
+                  "count": 0,
+                  "filler": {
+                    "named": {
+                      "id": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/NotForProfitObjective",
+                      "imported": true,
+                      "kind": "Class",
+                      "label": "not for profit objective (fibo-be:LegalEntities/LegalPersons/NotForProfitObjective)",
+                      "link": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/NotForProfitObjective"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "id": "expression-0ced2dfd7abae84b2f819defc504169ddc1fc99f3ab0d05aa60a3af6a2bcd363",
+          "relation": "subclass"
+        }
+      ],
+      "properties": [
+        {
+          "class": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/Association",
+          "property": "https://www.omg.org/spec/Commons/RolesAndCompositions/playsRole"
+        },
+        {
+          "class": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/FormalBusinessOrganizations/NotForProfitOrganization",
+          "property": "https://spec.edmcouncil.org/fibo/ontology/FND/GoalsAndObjectives/Objectives/hasObjective"
+        }
+      ]
+    },
+    "edges": [
+      {
+        "from": {
+          "id": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/Association",
+          "kind": "Class",
+          "label": "association",
+          "link": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/Association"
+        },
+        "predicate": "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+        "relation": "rdfs:subClassOf",
+        "to": {
+          "id": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/FormalBusinessOrganizations/NotForProfitOrganization",
+          "imported": true,
+          "kind": "Class",
+          "label": "not for profit organization (fibo-be:LegalEntities/FormalBusinessOrganizations/NotForProfitOrganization)",
+          "link": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/FormalBusinessOrganizations/NotForProfitOrganization"
+        }
+      }
+    ],
+    "focus": {
+      "id": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/Association",
+      "kind": "Class",
+      "label": "association",
+      "link": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/Association"
+    },
+    "limited": false
+  },
+  "focus": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/Association",
+  "source": "@startuml\n!pragma layout smetana\nallowmixing\ntop to bottom direction\nhide empty members\nhide circle\nskinparam shadowing false\nskinparam backgroundColor transparent\nskinparam defaultFontName Arial\nskinparam defaultFontSize 14\nskinparam ArrowColor #68758A\nskinparam nodesep 30\nskinparam ranksep 45\nclass \"association\" as n0 [[./owl-uml-node/n0]] #E9EDFF {\n}\nclass \"not for profit\\norganization\\n&#40;fibo-be:Legal\\nEntities&#47;Formal\\nBusinessOrganizations&#47;\\nNotForProfit\\nOrganization&#41;\" as n2 [[./owl-uml-node/n2]] #FFFFFF {\n}\nn0 -up-|> n2\n@enduml\n"
+}

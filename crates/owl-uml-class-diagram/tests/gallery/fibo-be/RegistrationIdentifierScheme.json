@@ -1,0 +1,78 @@
+{
+  "description": "UML class diagram of fibo-be:Corporations/Corporations/RegistrationIdentifierScheme. fibo-be:Corporations/Corporations/RegistrationIdentifierScheme is a class. registration identifier scheme (fibo-be:LegalEntities/CorporateBodies/RegistrationIdentifierScheme) is a class. registration identifier scheme (fibo-be:LegalEntities/CorporateBodies/RegistrationIdentifierScheme) has attribute cmns:Designators/defines of type registration identifier (fibo-be:LegalEntities/CorporateBodies/RegistrationIdentifier), multiplicity 1..*, qualified. fibo-be:Corporations/Corporations/RegistrationIdentifierScheme and registration identifier scheme (fibo-be:LegalEntities/CorporateBodies/RegistrationIdentifierScheme) are equivalent.",
+  "diagram": {
+    "context": {
+      "axioms": [
+        {
+          "class": {
+            "id": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/RegistrationIdentifierScheme",
+            "imported": true,
+            "kind": "Class",
+            "label": "registration identifier scheme (fibo-be:LegalEntities/CorporateBodies/RegistrationIdentifierScheme)",
+            "link": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/RegistrationIdentifierScheme"
+          },
+          "expression": {
+            "restriction": {
+              "property": {
+                "named": {
+                  "id": "https://www.omg.org/spec/Commons/Designators/defines",
+                  "imported": true,
+                  "kind": "Resource",
+                  "label": "cmns:Designators/defines",
+                  "link": "https://www.omg.org/spec/Commons/Designators/defines"
+                }
+              },
+              "quantifier": {
+                "some": {
+                  "named": {
+                    "id": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/RegistrationIdentifier",
+                    "imported": true,
+                    "kind": "Class",
+                    "label": "registration identifier (fibo-be:LegalEntities/CorporateBodies/RegistrationIdentifier)",
+                    "link": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/RegistrationIdentifier"
+                  }
+                }
+              }
+            }
+          },
+          "id": "expression-8f64c5ecec32e72440c4e6b0ae210f054bfef78e7204a20a9627b3155bffe2e8",
+          "relation": "subclass"
+        }
+      ],
+      "properties": [
+        {
+          "class": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/RegistrationIdentifierScheme",
+          "property": "https://www.omg.org/spec/Commons/Designators/defines"
+        }
+      ]
+    },
+    "edges": [
+      {
+        "from": {
+          "id": "https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/RegistrationIdentifierScheme",
+          "kind": "Class",
+          "label": "fibo-be:Corporations/Corporations/RegistrationIdentifierScheme",
+          "link": "https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/RegistrationIdentifierScheme"
+        },
+        "predicate": "http://www.w3.org/2002/07/owl#equivalentClass",
+        "relation": "owl:equivalentClass",
+        "to": {
+          "id": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/RegistrationIdentifierScheme",
+          "imported": true,
+          "kind": "Class",
+          "label": "registration identifier scheme (fibo-be:LegalEntities/CorporateBodies/RegistrationIdentifierScheme)",
+          "link": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/RegistrationIdentifierScheme"
+        }
+      }
+    ],
+    "focus": {
+      "id": "https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/RegistrationIdentifierScheme",
+      "kind": "Class",
+      "label": "fibo-be:Corporations/Corporations/RegistrationIdentifierScheme",
+      "link": "https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/RegistrationIdentifierScheme"
+    },
+    "limited": false
+  },
+  "focus": "https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/RegistrationIdentifierScheme",
+  "source": "@startuml\n!pragma layout smetana\nallowmixing\ntop to bottom direction\nhide empty members\nhide circle\nskinparam shadowing false\nskinparam backgroundColor transparent\nskinparam defaultFontName Arial\nskinparam defaultFontSize 14\nskinparam ArrowColor #68758A\nskinparam nodesep 30\nskinparam ranksep 45\nclass \"fibo-be:\\nCorporations&#47;\\nCorporations&#47;\\nRegistration\\nIdentifier\\nScheme\" as n0 [[./owl-uml-node/n0]] #E9EDFF {\n}\nclass \"registration identifier\\nscheme\\n&#40;fibo-be:Legal\\nEntities&#47;Corporate\\nBodies&#47;Registration\\nIdentifier\\nScheme&#41;\" as n2 [[./owl-uml-node/n2]] #FFFFFF {\n  {field} cmns:Designators&#47;defines : registration identifier &#40;fibo-be:LegalEntities&#47;CorporateBodies&#47;RegistrationIdentifier&#41; [1..*] {qualified} [[[./owl-uml-node/n3]]]\n}\nn0 .. n2 : &#171;equivalent&#187;\n@enduml\n"
+}

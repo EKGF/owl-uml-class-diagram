@@ -1,0 +1,34 @@
+{
+  "description": "UML class diagram of security schema type. security schema type is a class.",
+  "diagram": {
+    "edges": [],
+    "focus": {
+      "id": "https://www.omg.org/spec/DPROD/dprod/SecuritySchemaType",
+      "kind": "Class",
+      "label": "security schema type",
+      "link": "https://www.omg.org/spec/DPROD/dprod/SecuritySchemaType"
+    },
+    "limited": false,
+    "shapes": [
+      {
+        "class": {
+          "id": "https://www.omg.org/spec/DPROD/dprod/SecuritySchemaType",
+          "kind": "Class",
+          "label": "security schema type",
+          "link": "https://www.omg.org/spec/DPROD/dprod/SecuritySchemaType"
+        },
+        "fields": [],
+        "omitted": 0,
+        "source": {
+          "id": "https://www.omg.org/spec/DPROD/shapes/SecuritySchemaTypeShape",
+          "imported": true,
+          "kind": "Resource",
+          "label": "security schema type shape (SecuritySchemaTypeShape)",
+          "link": "https://www.omg.org/spec/DPROD/shapes/SecuritySchemaTypeShape"
+        }
+      }
+    ]
+  },
+  "focus": "https://www.omg.org/spec/DPROD/dprod/SecuritySchemaType",
+  "source": "@startuml\n!pragma layout smetana\nallowmixing\nleft to right direction\nhide empty members\nhide circle\nskinparam shadowing false\nskinparam backgroundColor transparent\nskinparam defaultFontName Arial\nskinparam defaultFontSize 14\nskinparam ArrowColor #68758A\nskinparam nodesep 30\nskinparam ranksep 45\nclass \"security schema type\" as n0 [[./owl-uml-node/n0]] #E9EDFF {\n}\n@enduml\n"
+}
