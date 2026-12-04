@@ -1,7 +1,7 @@
 name: Release
 # Manual only: a maintainer starts it after CI on main is green. It bumps the
-# patch version, publishes the crates to crates.io and the wheels to PyPI
-# through trusted publishing, and tags the release.
+# patch version, tags the release, and publishes to PyPI and optionally
+# crates.io through trusted publishing.
 on:
   workflow_dispatch:
     inputs:
@@ -9,6 +9,10 @@ on:
         description: Type "publish" to release the next patch version
         required: true
         type: string
+      publish_crates:
+        description: Also publish the Rust crates to crates.io
+        default: true
+        type: boolean
 permissions:
   contents: read
 concurrency:
@@ -48,6 +52,7 @@ jobs:
             exit 1
           fi
   crates:
+    if: inputs.publish_crates
     needs: version
     runs-on: ubuntu-latest
     environment: release
@@ -85,7 +90,7 @@ jobs:
             manylinux: auto
           - os: macos-latest
             target: aarch64
-          - os: macos-13
+          - os: macos-15-intel
             target: x86_64
           - os: windows-latest
             target: x64
@@ -124,6 +129,9 @@ jobs:
           path: dist
   pypi:
     needs: [crates, wheels, sdist]
+    if: >-
+      ${{ !cancelled() && needs.wheels.result == 'success' && needs.sdist.result == 'success' &&
+      (needs.crates.result == 'success' || (!inputs.publish_crates && needs.crates.result == 'skipped')) }}
     runs-on: ubuntu-latest
     environment: release
     permissions:
