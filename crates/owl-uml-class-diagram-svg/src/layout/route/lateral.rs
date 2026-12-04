@@ -56,7 +56,8 @@ impl Router<'_> {
             .collect(); // bounded: relation budget.
         for crossing in &mut crossings {
             let alone = |b: usize| {
-                edges.iter().filter(|e| e.1 == b || e.2 == b).count() == 1
+                edges.iter().filter(|e| e.1 == b || e.2 == b).count() == 1 &&
+                    self.loops(b) == 0
             };
             let (l, r) = (rects[crossing.left], rects[crossing.right]);
             let low = l.y.max(r.y);
@@ -89,6 +90,8 @@ impl Router<'_> {
                     self.reach(c.relation, c.right)
             })
             .fold(0.0, f64::max);
+        // Lanes run beyond any self-loops and their labels.
+        let left_room = left_room.max(Channel::loop_room(self.scene, left));
         let zone_start = start + left_room + LANE_MARGIN;
         let zone_end = (end - right_room - LANE_MARGIN).max(zone_start);
         let mut up: Vec<&Crossing> =
@@ -118,7 +121,7 @@ impl Router<'_> {
 
     /// The port height on `side_box` for one of several crossing relations.
     fn port(
-        &self,
+        &mut self,
         relation: usize,
         side_box: usize,
         edges: &[(usize, usize, usize)],
@@ -143,9 +146,16 @@ impl Router<'_> {
                 .total_cmp(&rects[b.1].center().y)
                 .then(a.0.cmp(&b.0))
         });
-        let slot = here.iter().position(|h| h.0 == relation).unwrap_or(0);
+        // Self-loops take the top slots of a right side.
+        let loops = if left { self.loops(side_box) } else { 0 };
+        if left {
+            self.right_ports[side_box] = here.len();
+        }
+        let slot =
+            loops + here.iter().position(|h| h.0 == relation).unwrap_or(0);
         let rect = rects[side_box];
-        (rect.y + rect.height * (slot as f64 + 1.0) / (here.len() as f64 + 1.0))
+        let slots = loops + here.len();
+        (rect.y + rect.height * (slot as f64 + 1.0) / (slots as f64 + 1.0))
             .round()
     }
 

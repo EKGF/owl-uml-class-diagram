@@ -60,15 +60,13 @@ impl Scene {
         Ok(())
     }
 
-    /// Adds a relation between two known, distinct boxes.
+    /// Adds a relation between two known boxes; a relation from a box to
+    /// itself is drawn as a self-loop.
     pub fn add_relation(&mut self, relation: Relation) -> Result<(), Error> {
         for end in [&relation.source, &relation.target] {
             if self.find(end).is_none() {
                 return Err(Error::UnknownBox(end.to_string()));
             }
-        }
-        if relation.source == relation.target {
-            return Err(Error::SelfRelation(relation.source.to_string()));
         }
         if self.relations.len() >= RELATION_LIMIT {
             return Err(Error::Budget { what: "relation" });

@@ -1,7 +1,8 @@
 //! Neighbourhood fixtures and the scenes drawn from them.
 use {
-    owl_uml_class_diagram::ClassNeighborhood,
+    owl_uml_class_diagram::{ClassNeighborhood, Options, Triples},
     owl_uml_class_diagram_svg::Scene,
+    oxrdf::NamedNode,
     std::path::PathBuf,
 };
 
@@ -18,6 +19,7 @@ impl Fixture {
             .map(|name| Fixture { name, scene: Self::neighborhood(name) })
             .collect();
         fixtures.push(Fixture { name: "rich", scene: super::rich_scene() });
+        fixtures.push(Fixture { name: "knows", scene: Self::turtle("knows") });
         fixtures
     }
 
@@ -26,6 +28,19 @@ impl Fixture {
         let text = std::fs::read_to_string(&path).expect("fixture is readable");
         let neighborhood =
             ClassNeighborhood::parse(&text).expect("fixture is valid");
+        Scene::from_neighborhood(&neighborhood).expect("fixture is drawable")
+    }
+
+    /// The scene of `ex:Person` read from `fixtures/<name>.ttl`.
+    fn turtle(name: &str) -> Scene {
+        let path = Self::dir().join("fixtures").join(format!("{name}.ttl"));
+        let text = std::fs::read_to_string(&path).expect("fixture is readable");
+        let neighborhood = ClassNeighborhood::from_triples(
+            Triples::from_turtle(&text).expect("fixture is Turtle"),
+            &NamedNode::new("https://example.org/Person").expect("an IRI"),
+            &Options::default().with_prefix("ex", "https://example.org/"),
+        )
+        .expect("fixture has a neighbourhood");
         Scene::from_neighborhood(&neighborhood).expect("fixture is drawable")
     }
 

@@ -1,6 +1,10 @@
 //! The vertical channel between two horizontally adjacent boxes or columns.
 use {
-    super::{Rect, end_text::EndText},
+    super::{
+        Rect,
+        end_text::EndText,
+        route::{LOOP_ROOM, LOOP_STEP},
+    },
     crate::scene::Scene,
 };
 
@@ -24,8 +28,12 @@ impl Channel {
         right: &[usize],
     ) -> Self {
         let edges = Self::edges(scene, left, right);
+        let loops = Self::loop_room(scene, left);
         if edges.is_empty() {
-            return Self { width: EMPTY, growth: Vec::new() };
+            return Self {
+                width:  EMPTY.max(loops + MARGIN),
+                growth: Vec::new(),
+            };
         }
         let mut left_width: f64 = 0.0;
         let mut right_width: f64 = 0.0;
@@ -54,10 +62,20 @@ impl Channel {
                 }
             }
         }
+        // Self-loops share the right side of a left box.
+        for index in left {
+            let loops = Self::loops(scene, *index);
+            if let Some(need) = needs.iter_mut().find(|n| n.0 == *index) &&
+                loops > 0
+            {
+                need.1 += loops;
+                need.2 = need.2.max(Self::loop_spacing(scene, *index));
+            }
+        }
         let lanes = edges.len() as f64;
         Self {
             width:  (MARGIN * 2.0 +
-                left_width +
+                left_width.max(loops) +
                 right_width +
                 2.0 * LANE +
                 lanes * LANE)
@@ -71,6 +89,57 @@ impl Channel {
                 })
                 .collect(),
         }
+    }
+
+    /// The port spacing the labels of a box's self-loops need.
+    fn loop_spacing(scene: &Scene, index: usize) -> f64 {
+        scene
+            .relations
+            .iter()
+            .filter(|r| {
+                scene.index(&r.source) == Some(index) &&
+                    scene.index(&r.target) == Some(index)
+            })
+            .map(|r| EndText::of(r)[1].lines().count() as f64 * LINE + 14.0)
+            .fold(PORT_MIN, f64::max)
+    }
+
+    fn loops(scene: &Scene, index: usize) -> usize {
+        scene
+            .relations
+            .iter()
+            .filter(|r| {
+                scene.index(&r.source) == Some(index) &&
+                    scene.index(&r.target) == Some(index)
+            })
+            .count()
+    }
+
+    /// The room self-loops of the left boxes take, with their labels.
+    pub(crate) fn loop_room(scene: &Scene, left: &[usize]) -> f64 {
+        let mut room: f64 = 0.0;
+        for index in left {
+            let loops: Vec<&crate::scene::Relation> = scene
+                .relations
+                .iter()
+                .filter(|r| {
+                    scene.index(&r.source) == Some(*index) &&
+                        scene.index(&r.target) == Some(*index)
+                })
+                .collect(); // bounded: relation budget.
+            if loops.is_empty() {
+                continue;
+            }
+            let labels = loops
+                .iter()
+                .map(|r| EndText::of(r).map(|e| e.lines().width()))
+                .map(|[source, target]| source.max(target))
+                .fold(0.0, f64::max);
+            room = room.max(
+                LOOP_ROOM + LOOP_STEP * (loops.len() as f64 - 1.0) + labels,
+            );
+        }
+        room
     }
 
     /// Relations between a left and a right box, as `(relation, left, right)`.

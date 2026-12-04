@@ -1,0 +1,16 @@
+@prefix ex: <https://example.org/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+ex:Person a owl:Class ; rdfs:label "Person" ;
+  rdfs:subClassOf ex:Agent ,
+    [ a owl:Restriction ; owl:onProperty ex:knows ; owl:someValuesFrom ex:Person ] ,
+    [ a owl:Restriction ; owl:onProperty ex:mentors ;
+      owl:maxQualifiedCardinality "3"^^xsd:nonNegativeInteger ; owl:onClass ex:Person ] .
+ex:Agent a owl:Class ; rdfs:label "Agent" .
+ex:Employee a owl:Class ; rdfs:label "Employee" ; rdfs:subClassOf ex:Person .
+ex:Organization a owl:Class ; rdfs:label "Organization" .
+ex:knows a owl:ObjectProperty ; rdfs:label "knows" .
+ex:mentors a owl:ObjectProperty ; rdfs:label "mentors" .
+ex:worksFor a owl:ObjectProperty ; rdfs:label "works for" ;
+  rdfs:domain ex:Person ; rdfs:range ex:Organization .
