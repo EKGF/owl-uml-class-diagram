@@ -96,10 +96,4 @@ impl ClassBox {
 
     /// The drawn shape.
     pub fn shape(&self) -> BoxShape { self.shape }
-
-    pub(crate) fn add_member(&mut self, member: Member) {
-        if !self.members.contains(&member) {
-            self.members.push(member);
-        }
-    }
 }

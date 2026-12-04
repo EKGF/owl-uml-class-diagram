@@ -14,18 +14,21 @@ const TEXT_LIMIT: usize = 1024;
 /// What to draw: the focus box, its neighbours and their relations.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Scene {
-    pub(crate) boxes:     Vec<ClassBox>,
-    pub(crate) relations: Vec<Relation>,
-    pub(crate) limited:   bool,
+    pub(crate) boxes:       Vec<ClassBox>,
+    pub(crate) relations:   Vec<Relation>,
+    pub(crate) limited:     bool,
+    /// A description decided by the producer, replacing the derived one.
+    pub(crate) description: Option<String>,
 }
 impl Scene {
     /// A scene of the focus box alone.
     pub fn new(focus: ClassBox) -> Result<Self, Error> {
         Self::check_box(&focus)?;
         Ok(Self {
-            boxes:     vec![focus],
-            relations: Vec::new(),
-            limited:   false,
+            boxes:       vec![focus],
+            relations:   Vec::new(),
+            limited:     false,
+            description: None,
         })
     }
 
@@ -85,10 +88,6 @@ impl Scene {
     /// The box with identity `id`.
     pub fn find(&self, id: &BoxId) -> Option<&ClassBox> {
         self.boxes.iter().find(|b| &b.id == id)
-    }
-
-    pub(crate) fn find_mut(&mut self, id: &BoxId) -> Option<&mut ClassBox> {
-        self.boxes.iter_mut().find(|b| &b.id == id)
     }
 
     /// The index of the box with identity `id`.

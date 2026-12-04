@@ -32,7 +32,10 @@ impl Scene {
     /// Lays out and draws this scene.
     pub fn render(&self, theme: Theme) -> Result<Rendering, Error> {
         let layout = Layout::of(self);
-        let description = Description::of(self);
+        let description = self
+            .description
+            .clone()
+            .unwrap_or_else(|| Description::of(self));
         let title = format!("UML class diagram of {}", self.focus().name());
         let svg =
             Document::new(self, &layout, theme).write(&title, &description)?;

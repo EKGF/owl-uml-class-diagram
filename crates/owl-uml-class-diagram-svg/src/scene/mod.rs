@@ -2,9 +2,10 @@
 mod class_box;
 mod composition;
 mod end;
-mod from_neighborhood;
+mod from_projection;
 mod identity;
 mod member;
+mod notation;
 mod relation;
 mod stereotype;
 mod tag;
