@@ -8,7 +8,7 @@ use {
         PlantUml,
         Views,
         input::Triples,
-        plantuml_source::PlantUmlSource,
+        projection::{Projector, UmlProjection},
         read,
         schema::{Context, SCHEMA_VERSION},
         store::{Dataset, GraphRole, RevisionView},
@@ -64,6 +64,7 @@ impl ClassNeighborhood {
             focus,
             options.prefixes(),
             &documented,
+            options.fact_limit(),
         ))?;
         Ok(Self { schema: SCHEMA_VERSION, diagram })
     }
@@ -96,8 +97,12 @@ impl ClassNeighborhood {
     /// The PlantUML source of this neighbourhood and a plain-language
     /// description of what it draws. Node hyperlinks are written as
     /// `./owl-uml-node/n<index>` placeholders for a renderer to resolve.
-    pub fn to_plantuml(&self) -> PlantUml {
-        PlantUmlSource::new(&self.diagram).render()
+    pub fn to_plantuml(&self) -> PlantUml { self.projection().to_plantuml() }
+
+    /// The UML reading of this neighbourhood: boxes with members, lines with
+    /// their ends, notes and description sentences.
+    pub fn projection(&self) -> UmlProjection {
+        Projector::new(&self.diagram).project()
     }
 
     /// Serialize as schema JSON.

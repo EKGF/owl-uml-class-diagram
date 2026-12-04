@@ -1,0 +1,25 @@
+{
+  "schema": 3,
+  "nodes": [
+    {
+      "id": "https://www.omg.org/spec/DPROD/dprod/Enumeration",
+      "label": "enumeration",
+      "kind": "Class",
+      "link": "https://www.omg.org/spec/DPROD/dprod/Enumeration"
+    }
+  ],
+  "focus": 0,
+  "hierarchy": false,
+  "boxes": [
+    {
+      "class": {
+        "node": 0
+      }
+    }
+  ],
+  "relations": [],
+  "notes": [],
+  "description": [
+    "enumeration is a class."
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "schema": 3,
+  "nodes": [
+    {
+      "id": "https://ekgf.org/ontology/artifact-dependency#DependencyResolution",
+      "label": "Dependency resolution",
+      "kind": "Class",
+      "link": "https://ekgf.org/ontology/artifact-dependency#DependencyResolution"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-dependency#ResolutionStatus",
+      "label": "Resolution status",
+      "kind": "Class",
+      "link": "https://ekgf.org/ontology/artifact-dependency#ResolutionStatus"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-dependency#resolutionStatus",
+      "label": "resolution status",
+      "kind": "Object property",
+      "link": "https://ekgf.org/ontology/artifact-dependency#resolutionStatus"
+    }
+  ],
+  "focus": 1,
+  "hierarchy": false,
+  "boxes": [
+    {
+      "class": {
+        "node": 0
+      }
+    },
+    {
+      "class": {
+        "node": 1
+      }
+    }
+  ],
+  "relations": [
+    {
+      "association": {
+        "from": 0,
+        "to": 1,
+        "property": 2,
+        "placement": "free"
+      }
+    }
+  ],
+  "notes": [],
+  "description": [
+    "Dependency resolution is a class.",
+    "Resolution status is a class.",
+    "Dependency resolution is associated with Resolution status by resolution status."
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "schema": 3,
+  "nodes": [
+    {
+      "id": "https://ekgf.org/ontology/artifact-dependency#Dependency",
+      "label": "Dependency",
+      "kind": "Class",
+      "link": "https://ekgf.org/ontology/artifact-dependency#Dependency"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-dependency#DependencyKind",
+      "label": "Dependency kind",
+      "kind": "Class",
+      "link": "https://ekgf.org/ontology/artifact-dependency#DependencyKind"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-dependency#dependencyKind",
+      "label": "dependency kind",
+      "kind": "Object property",
+      "link": "https://ekgf.org/ontology/artifact-dependency#dependencyKind"
+    }
+  ],
+  "focus": 1,
+  "hierarchy": false,
+  "boxes": [
+    {
+      "class": {
+        "node": 0
+      }
+    },
+    {
+      "class": {
+        "node": 1
+      }
+    }
+  ],
+  "relations": [
+    {
+      "association": {
+        "from": 0,
+        "to": 1,
+        "property": 2,
+        "placement": "free"
+      }
+    }
+  ],
+  "notes": [],
+  "description": [
+    "Dependency is a class.",
+    "Dependency kind is a class.",
+    "Dependency is associated with Dependency kind by dependency kind."
+  ]
+}

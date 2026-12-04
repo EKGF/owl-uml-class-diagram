@@ -1,0 +1,76 @@
+{
+  "schema": 3,
+  "nodes": [
+    {
+      "id": "https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/ReligiousCorporation",
+      "label": "fibo-be:Corporations/Corporations/ReligiousCorporation",
+      "kind": "Class",
+      "link": "https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/ReligiousCorporation"
+    },
+    {
+      "id": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/ReligiousCorporation",
+      "label": "religious corporation (fibo-be:LegalEntities/CorporateBodies/ReligiousCorporation)",
+      "kind": "Class",
+      "link": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/ReligiousCorporation",
+      "imported": true
+    },
+    {
+      "id": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/ReligiousObjective",
+      "label": "religious objective (fibo-be:LegalEntities/LegalPersons/ReligiousObjective)",
+      "kind": "Class",
+      "link": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/ReligiousObjective",
+      "imported": true
+    },
+    {
+      "id": "https://spec.edmcouncil.org/fibo/ontology/FND/GoalsAndObjectives/Objectives/hasObjective",
+      "label": "fibo-fnd:GoalsAndObjectives/Objectives/hasObjective",
+      "kind": "Resource",
+      "link": "https://spec.edmcouncil.org/fibo/ontology/FND/GoalsAndObjectives/Objectives/hasObjective",
+      "imported": true
+    }
+  ],
+  "focus": 0,
+  "hierarchy": false,
+  "boxes": [
+    {
+      "class": {
+        "node": 0
+      }
+    },
+    {
+      "class": {
+        "node": 1,
+        "members": [
+          {
+            "name": "fibo-fnd:GoalsAndObjectives/Objectives/hasObjective",
+            "types": [
+              "religious objective (fibo-be:LegalEntities/LegalPersons/ReligiousObjective)"
+            ],
+            "multiplicity": "1..*",
+            "tags": [
+              "qualified"
+            ],
+            "link": 3
+          }
+        ]
+      }
+    }
+  ],
+  "relations": [
+    {
+      "constraint": {
+        "first": 0,
+        "second": 1,
+        "kind": "equivalent",
+        "placement": "free"
+      }
+    }
+  ],
+  "notes": [],
+  "description": [
+    "fibo-be:Corporations/Corporations/ReligiousCorporation is a class.",
+    "religious corporation (fibo-be:LegalEntities/CorporateBodies/ReligiousCorporation) is a class.",
+    "religious corporation (fibo-be:LegalEntities/CorporateBodies/ReligiousCorporation) has attribute fibo-fnd:GoalsAndObjectives/Objectives/hasObjective of type religious objective (fibo-be:LegalEntities/LegalPersons/ReligiousObjective), multiplicity 1..*, qualified.",
+    "fibo-be:Corporations/Corporations/ReligiousCorporation and religious corporation (fibo-be:LegalEntities/CorporateBodies/ReligiousCorporation) are equivalent."
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "schema": 3,
+  "nodes": [
+    {
+      "id": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/Association",
+      "label": "association",
+      "kind": "Class",
+      "link": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/Association"
+    },
+    {
+      "id": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/CooperativeSociety",
+      "label": "cooperative society",
+      "kind": "Class",
+      "link": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/CooperativeSociety"
+    },
+    {
+      "id": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/FormalBusinessOrganizations/NotForProfitOrganization",
+      "label": "not for profit organization (fibo-be:LegalEntities/FormalBusinessOrganizations/NotForProfitOrganization)",
+      "kind": "Class",
+      "link": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/FormalBusinessOrganizations/NotForProfitOrganization",
+      "imported": true
+    },
+    {
+      "id": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/NotForProfitObjective",
+      "label": "not for profit objective (fibo-be:LegalEntities/LegalPersons/NotForProfitObjective)",
+      "kind": "Class",
+      "link": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/NotForProfitObjective",
+      "imported": true
+    },
+    {
+      "id": "https://spec.edmcouncil.org/fibo/ontology/FND/GoalsAndObjectives/Objectives/hasObjective",
+      "label": "fibo-fnd:GoalsAndObjectives/Objectives/hasObjective",
+      "kind": "Resource",
+      "link": "https://spec.edmcouncil.org/fibo/ontology/FND/GoalsAndObjectives/Objectives/hasObjective",
+      "imported": true
+    },
+    {
+      "id": "https://www.omg.org/spec/Commons/RolesAndCompositions/playsRole",
+      "label": "cmns:RolesAndCompositions/playsRole",
+      "kind": "Resource",
+      "link": "https://www.omg.org/spec/Commons/RolesAndCompositions/playsRole",
+      "imported": true
+    }
+  ],
+  "focus": 0,
+  "hierarchy": true,
+  "boxes": [
+    {
+      "class": {
+        "node": 0
+      }
+    },
+    {
+      "class": {
+        "node": 2
+      }
+    }
+  ],
+  "relations": [
+    {
+      "generalization": {
+        "child": 0,
+        "parent": 2,
+        "placement": "up"
+      }
+    }
+  ],
+  "notes": [],
+  "description": [
+    "association is a class.",
+    "not for profit organization (fibo-be:LegalEntities/FormalBusinessOrganizations/NotForProfitOrganization) is a class.",
+    "association is a kind of not for profit organization (fibo-be:LegalEntities/FormalBusinessOrganizations/NotForProfitOrganization)."
+  ]
+}

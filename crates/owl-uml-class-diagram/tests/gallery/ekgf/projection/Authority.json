@@ -1,0 +1,137 @@
+{
+  "schema": 3,
+  "nodes": [
+    {
+      "id": "http://www.w3.org/2001/XMLSchema#anyURI",
+      "label": "anyURI",
+      "kind": "Resource",
+      "link": "http://www.w3.org/2001/XMLSchema#anyURI",
+      "imported": true,
+      "datatype": true
+    },
+    {
+      "id": "http://www.w3.org/2001/XMLSchema#boolean",
+      "label": "boolean",
+      "kind": "Resource",
+      "link": "http://www.w3.org/2001/XMLSchema#boolean",
+      "imported": true,
+      "datatype": true
+    },
+    {
+      "id": "http://www.w3.org/2001/XMLSchema#string",
+      "label": "string",
+      "kind": "Resource",
+      "link": "http://www.w3.org/2001/XMLSchema#string",
+      "imported": true,
+      "datatype": true
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-governance#Authority",
+      "label": "Authority",
+      "kind": "Class",
+      "link": "https://ekgf.org/ontology/artifact-governance#Authority"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-governance#authorityAcronym",
+      "label": "Authority acronym",
+      "kind": "Datatype property",
+      "link": "https://ekgf.org/ontology/artifact-governance#authorityAcronym"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-governance#authorityHost",
+      "label": "Authority host",
+      "kind": "Datatype property",
+      "link": "https://ekgf.org/ontology/artifact-governance#authorityHost"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-governance#autoLoad",
+      "label": "Auto-load",
+      "kind": "Datatype property",
+      "link": "https://ekgf.org/ontology/artifact-governance#autoLoad"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-governance#baseIri",
+      "label": "Base IRI",
+      "kind": "Datatype property",
+      "link": "https://ekgf.org/ontology/artifact-governance#baseIri"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-governance#communityOrganization",
+      "label": "Community organization",
+      "kind": "Object property",
+      "link": "https://ekgf.org/ontology/artifact-governance#communityOrganization"
+    },
+    {
+      "id": "https://www.omg.org/spec/Commons/Organizations/Organization",
+      "label": "Organization",
+      "kind": "Resource",
+      "link": "https://www.omg.org/spec/Commons/Organizations/Organization",
+      "imported": true
+    }
+  ],
+  "focus": 3,
+  "hierarchy": false,
+  "boxes": [
+    {
+      "class": {
+        "node": 3,
+        "members": [
+          {
+            "name": "Authority acronym",
+            "types": [
+              "string"
+            ],
+            "link": 4
+          },
+          {
+            "name": "Authority host",
+            "types": [
+              "string"
+            ],
+            "link": 5
+          },
+          {
+            "name": "Auto-load",
+            "types": [
+              "boolean"
+            ],
+            "link": 6
+          },
+          {
+            "name": "Base IRI",
+            "types": [
+              "anyURI"
+            ],
+            "link": 7
+          }
+        ]
+      }
+    },
+    {
+      "class": {
+        "node": 9,
+        "stereotype": "external"
+      }
+    }
+  ],
+  "relations": [
+    {
+      "association": {
+        "from": 3,
+        "to": 9,
+        "property": 8,
+        "placement": "free"
+      }
+    }
+  ],
+  "notes": [],
+  "description": [
+    "Authority is a class.",
+    "Authority has attribute Authority acronym of type string.",
+    "Authority has attribute Authority host of type string.",
+    "Authority has attribute Auto-load of type boolean.",
+    "Authority has attribute Base IRI of type anyURI.",
+    "Organization is a class, external.",
+    "Authority is associated with Organization by Community organization."
+  ]
+}

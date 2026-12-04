@@ -2,6 +2,7 @@ use {
     super::{Diagram, Edge, Node, NodeKind},
     crate::{
         anonymous_order::AnonymousOrder,
+        options::FactLimit,
         store::{Dataset, RevisionView},
     },
     anyhow::{Result, ensure},
@@ -25,6 +26,7 @@ pub(crate) async fn diagram(
     subject: &NamedNode,
     prefixes: &BTreeMap<String, String>,
     documented: &HashSet<NamedNode>,
+    fact_limit: FactLimit,
 ) -> Result<Diagram> {
     let view = views.assertions;
     let metadata = views.metadata;
@@ -182,7 +184,7 @@ BIND(<{RDFS}subClassOf> AS ?p) BIND(?s AS ?group)
     .await?;
     overflow |= axioms.limited;
     groups.extend(axioms.fallback);
-    let mut edges = Vec::new(); // bounded: eighteen facts in complete relationship groups.
+    let mut edges = Vec::new(); // bounded: the fact limit, in complete relationship groups.
     let mut group_ends = Vec::new(); // bounded: five complete groups.
     let mut unions = HashSet::new(); // bounded: at most five admitted union domains.
     for mut group in groups {
@@ -190,7 +192,8 @@ BIND(<{RDFS}subClassOf> AS ?p) BIND(?s AS ?group)
             dataset, metadata, &mut group, &nodes, prefixes, documented,
         )
         .await?;
-        if group_ends.len() == 5 || edges.len() + group.len() > 18 {
+        if group_ends.len() == 5 || edges.len() + group.len() > fact_limit.get()
+        {
             overflow = true;
             continue;
         }

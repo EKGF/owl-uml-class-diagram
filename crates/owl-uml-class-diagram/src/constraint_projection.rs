@@ -5,8 +5,14 @@ use {
         Diagram,
         Node,
         constraints::Field,
-        escape::Escaped,
         multiplicity::Cardinality,
+        projection::{
+            Association,
+            ClassConstraint,
+            Member,
+            NodeIndex,
+            Relation,
+        },
         restriction::Prohibition,
         verbalization::{Qualifiers, Verbalization},
     },
@@ -37,13 +43,6 @@ impl<'a> Property<'a> {
             object:   same_type && first.object,
             count:    same_count.then(|| first.cardinality()).flatten(),
         }
-    }
-
-    fn endpoint(&self) -> String {
-        self.count
-            .and_then(Cardinality::multiplicity)
-            .map(|m| format!("\"{m}\" "))
-            .unwrap_or_default()
     }
 
     /// A maximum of zero values, drawn as a class constraint.
@@ -77,9 +76,10 @@ pub(super) fn constrained(
             s.fields.iter().any(|f| f.property.id == property)
     })
 }
+/// The SHACL attribute rows and prohibitions of `node`.
 pub(super) fn members(
-    output: &mut String,
-    constraints: &mut String,
+    members: &mut Vec<Member>,
+    constraints: &mut Vec<ClassConstraint>,
     node: &Node,
     diagram: &Diagram,
     ids: &BTreeMap<&str, usize>,
@@ -93,7 +93,7 @@ pub(super) fn members(
         if field.prohibited() {
             let prohibition = Prohibition::new(field.property, None);
             words.constraint(node, &prohibition.text());
-            constraints.push_str(&prohibition.line(ids));
+            constraints.push(prohibition.row(ids));
             continue;
         }
         if field.object {
@@ -107,34 +107,35 @@ pub(super) fn members(
         {
             continue;
         }
-        let multiplicity = field.count.and_then(Cardinality::multiplicity);
+        let multiplicity = field
+            .count
+            .and_then(Cardinality::multiplicity)
+            .map(|m| m.to_string());
         words.attribute(
             node,
             &field.property.label,
             &field.range.map(|r| r.label.clone()).unwrap_or_default(),
             &Qualifiers {
-                multiplicity: multiplicity.map(|m| m.to_string()),
+                multiplicity: multiplicity.clone(),
                 tags:         &[],
             },
         );
-        let range = field
-            .range
-            .map(|r| format!(" : {}", Escaped::inline(&r.label)))
-            .unwrap_or_default();
-        let count = multiplicity.map(|m| format!(" [{m}]")).unwrap_or_default();
-        output.push_str(&format!(
-            "  {{field}} {}{range}{count} [[[./owl-uml-node/n{}]]]\n",
-            Escaped::inline(&field.property.label),
-            ids[field.property.id.as_str()]
-        ));
+        members.push(Member {
+            name: field.property.label.clone(),
+            types: field.range.map(|r| r.label.clone()).into_iter().collect(),
+            multiplicity,
+            tags: Vec::new(),
+            link: Some(NodeIndex(ids[field.property.id.as_str()])),
+        });
     }
 }
+/// The SHACL multiplicity of an association drawn from OWL.
 pub(super) fn association_count(
     diagram: &Diagram,
     class: &str,
     property: &str,
     range: &str,
-) -> String {
+) -> Option<String> {
     properties(diagram)
         .into_iter()
         .find(|(c, f)| {
@@ -142,11 +143,12 @@ pub(super) fn association_count(
                 f.property.id == property &&
                 f.range.is_none_or(|r| r.id == range)
         })
-        .map(|(_, f)| f.endpoint())
-        .unwrap_or_default()
+        .and_then(|(_, f)| f.count.and_then(Cardinality::multiplicity))
+        .map(|m| m.to_string())
 }
+/// Associations stated only by SHACL object property shapes.
 pub(super) fn associations(
-    output: &mut String,
+    relations: &mut Vec<Relation>,
     diagram: &Diagram,
     ids: &BTreeMap<&str, usize>,
     words: &mut Verbalization,
@@ -160,21 +162,22 @@ pub(super) fn associations(
         if field.prohibited() || has_owl(&class.id, &field) {
             continue;
         }
+        let multiplicity = field
+            .count
+            .and_then(Cardinality::multiplicity)
+            .map(|m| m.to_string());
         words.association(class, range, &field.property.label, &Qualifiers {
-            multiplicity: field
-                .count
-                .and_then(Cardinality::multiplicity)
-                .map(|m| m.to_string()),
+            multiplicity: multiplicity.clone(),
             tags:         &[],
         });
-        output.push_str(&format!(
-            "n{} {} {}n{} [[./owl-uml-node/n{}]] : {}\n",
-            ids[class.id.as_str()],
-            layout.association_arrow(&class.id, &range.id),
-            field.endpoint(),
-            ids[range.id.as_str()],
-            ids[field.property.id.as_str()],
-            Escaped::wrapped(&field.property.label)
-        ));
+        relations.push(Relation::Association(Association {
+            from:                NodeIndex(ids[class.id.as_str()]),
+            to:                  NodeIndex(ids[range.id.as_str()]),
+            property:            NodeIndex(ids[field.property.id.as_str()]),
+            source_multiplicity: None,
+            target_multiplicity: multiplicity,
+            tags:                Vec::new(),
+            placement:           layout.association(&class.id, &range.id),
+        }));
     }
 }

@@ -1,0 +1,76 @@
+{
+  "schema": 3,
+  "nodes": [
+    {
+      "id": "https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/RegistrationIdentifierScheme",
+      "label": "fibo-be:Corporations/Corporations/RegistrationIdentifierScheme",
+      "kind": "Class",
+      "link": "https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/RegistrationIdentifierScheme"
+    },
+    {
+      "id": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/RegistrationIdentifier",
+      "label": "registration identifier (fibo-be:LegalEntities/CorporateBodies/RegistrationIdentifier)",
+      "kind": "Class",
+      "link": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/RegistrationIdentifier",
+      "imported": true
+    },
+    {
+      "id": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/RegistrationIdentifierScheme",
+      "label": "registration identifier scheme (fibo-be:LegalEntities/CorporateBodies/RegistrationIdentifierScheme)",
+      "kind": "Class",
+      "link": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/RegistrationIdentifierScheme",
+      "imported": true
+    },
+    {
+      "id": "https://www.omg.org/spec/Commons/Designators/defines",
+      "label": "cmns:Designators/defines",
+      "kind": "Resource",
+      "link": "https://www.omg.org/spec/Commons/Designators/defines",
+      "imported": true
+    }
+  ],
+  "focus": 0,
+  "hierarchy": false,
+  "boxes": [
+    {
+      "class": {
+        "node": 0
+      }
+    },
+    {
+      "class": {
+        "node": 2,
+        "members": [
+          {
+            "name": "cmns:Designators/defines",
+            "types": [
+              "registration identifier (fibo-be:LegalEntities/CorporateBodies/RegistrationIdentifier)"
+            ],
+            "multiplicity": "1..*",
+            "tags": [
+              "qualified"
+            ],
+            "link": 3
+          }
+        ]
+      }
+    }
+  ],
+  "relations": [
+    {
+      "constraint": {
+        "first": 0,
+        "second": 2,
+        "kind": "equivalent",
+        "placement": "free"
+      }
+    }
+  ],
+  "notes": [],
+  "description": [
+    "fibo-be:Corporations/Corporations/RegistrationIdentifierScheme is a class.",
+    "registration identifier scheme (fibo-be:LegalEntities/CorporateBodies/RegistrationIdentifierScheme) is a class.",
+    "registration identifier scheme (fibo-be:LegalEntities/CorporateBodies/RegistrationIdentifierScheme) has attribute cmns:Designators/defines of type registration identifier (fibo-be:LegalEntities/CorporateBodies/RegistrationIdentifier), multiplicity 1..*, qualified.",
+    "fibo-be:Corporations/Corporations/RegistrationIdentifierScheme and registration identifier scheme (fibo-be:LegalEntities/CorporateBodies/RegistrationIdentifierScheme) are equivalent."
+  ]
+}

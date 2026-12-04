@@ -1,0 +1,128 @@
+{
+  "schema": 3,
+  "nodes": [
+    {
+      "id": "http://www.w3.org/2000/01/rdf-schema#Resource",
+      "label": "rdfs:Resource",
+      "kind": "Resource",
+      "link": "http://www.w3.org/2000/01/rdf-schema#Resource",
+      "imported": true
+    },
+    {
+      "id": "http://www.w3.org/2001/XMLSchema#anyURI",
+      "label": "anyURI",
+      "kind": "Resource",
+      "link": "http://www.w3.org/2001/XMLSchema#anyURI",
+      "imported": true,
+      "datatype": true
+    },
+    {
+      "id": "http://www.w3.org/2001/XMLSchema#string",
+      "label": "string",
+      "kind": "Resource",
+      "link": "http://www.w3.org/2001/XMLSchema#string",
+      "imported": true,
+      "datatype": true
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-dependency#Dependency",
+      "label": "Dependency",
+      "kind": "Class",
+      "link": "https://ekgf.org/ontology/artifact-dependency#Dependency"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-dependency#DependencyResolution",
+      "label": "Dependency resolution",
+      "kind": "Class",
+      "link": "https://ekgf.org/ontology/artifact-dependency#DependencyResolution"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-dependency#loadHint",
+      "label": "load hint",
+      "kind": "Datatype property",
+      "link": "https://ekgf.org/ontology/artifact-dependency#loadHint"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-dependency#resolution",
+      "label": "resolution",
+      "kind": "Object property",
+      "link": "https://ekgf.org/ontology/artifact-dependency#resolution"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-dependency#resolutionBranch",
+      "label": "resolution branch",
+      "kind": "Object property",
+      "link": "https://ekgf.org/ontology/artifact-dependency#resolutionBranch"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-dependency#resolutionCommit",
+      "label": "resolution commit",
+      "kind": "Object property",
+      "link": "https://ekgf.org/ontology/artifact-dependency#resolutionCommit"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-dependency#resolutionMessage",
+      "label": "resolution message",
+      "kind": "Datatype property",
+      "link": "https://ekgf.org/ontology/artifact-dependency#resolutionMessage"
+    }
+  ],
+  "focus": 4,
+  "hierarchy": false,
+  "boxes": [
+    {
+      "class": {
+        "node": 3
+      }
+    },
+    {
+      "class": {
+        "node": 4,
+        "members": [
+          {
+            "name": "load hint",
+            "types": [
+              "anyURI"
+            ],
+            "link": 5
+          },
+          {
+            "name": "resolution branch",
+            "link": 7
+          },
+          {
+            "name": "resolution commit",
+            "link": 8
+          },
+          {
+            "name": "resolution message",
+            "types": [
+              "string"
+            ],
+            "link": 9
+          }
+        ]
+      }
+    }
+  ],
+  "relations": [
+    {
+      "association": {
+        "from": 3,
+        "to": 4,
+        "property": 6,
+        "placement": "free"
+      }
+    }
+  ],
+  "notes": [],
+  "description": [
+    "Dependency is a class.",
+    "Dependency resolution is a class.",
+    "Dependency resolution has attribute load hint of type anyURI.",
+    "Dependency resolution has attribute resolution branch.",
+    "Dependency resolution has attribute resolution commit.",
+    "Dependency resolution has attribute resolution message of type string.",
+    "Dependency is associated with Dependency resolution by resolution."
+  ]
+}

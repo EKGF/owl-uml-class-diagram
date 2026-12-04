@@ -1,0 +1,140 @@
+{
+  "schema": 3,
+  "nodes": [
+    {
+      "id": "http://www.w3.org/2000/01/rdf-schema#Resource",
+      "label": "rdfs:Resource",
+      "kind": "Resource",
+      "link": "http://www.w3.org/2000/01/rdf-schema#Resource",
+      "imported": true
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-dependency#Dependency",
+      "label": "Dependency",
+      "kind": "Class",
+      "link": "https://ekgf.org/ontology/artifact-dependency#Dependency"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-dependency#DependencyEvidence",
+      "label": "Dependency evidence",
+      "kind": "Class",
+      "link": "https://ekgf.org/ontology/artifact-dependency#DependencyEvidence"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-dependency#DependencyKind",
+      "label": "Dependency kind",
+      "kind": "Class",
+      "link": "https://ekgf.org/ontology/artifact-dependency#DependencyKind"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-dependency#ExplicitDependency",
+      "label": "Explicit dependency",
+      "kind": "Class",
+      "link": "https://ekgf.org/ontology/artifact-dependency#ExplicitDependency"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-dependency#ImplicitDependency",
+      "label": "Implicit dependency",
+      "kind": "Class",
+      "link": "https://ekgf.org/ontology/artifact-dependency#ImplicitDependency"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-dependency#dependencyEvidence",
+      "label": "dependency evidence",
+      "kind": "Object property",
+      "link": "https://ekgf.org/ontology/artifact-dependency#dependencyEvidence"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-dependency#dependencyKind",
+      "label": "dependency kind",
+      "kind": "Object property",
+      "link": "https://ekgf.org/ontology/artifact-dependency#dependencyKind"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-dependency#dependencyTarget",
+      "label": "dependency target",
+      "kind": "Object property",
+      "link": "https://ekgf.org/ontology/artifact-dependency#dependencyTarget"
+    }
+  ],
+  "focus": 1,
+  "hierarchy": true,
+  "boxes": [
+    {
+      "class": {
+        "node": 1,
+        "members": [
+          {
+            "name": "dependency target",
+            "link": 8
+          }
+        ]
+      }
+    },
+    {
+      "class": {
+        "node": 2
+      }
+    },
+    {
+      "class": {
+        "node": 3
+      }
+    },
+    {
+      "class": {
+        "node": 4
+      }
+    },
+    {
+      "class": {
+        "node": 5
+      }
+    }
+  ],
+  "relations": [
+    {
+      "association": {
+        "from": 1,
+        "to": 2,
+        "property": 6,
+        "placement": "side"
+      }
+    },
+    {
+      "association": {
+        "from": 1,
+        "to": 3,
+        "property": 7,
+        "placement": "side"
+      }
+    },
+    {
+      "generalization": {
+        "child": 4,
+        "parent": 1,
+        "placement": "up"
+      }
+    },
+    {
+      "generalization": {
+        "child": 5,
+        "parent": 1,
+        "placement": "up"
+      }
+    }
+  ],
+  "notes": [],
+  "description": [
+    "Dependency is a class.",
+    "Dependency has attribute dependency target.",
+    "Dependency evidence is a class.",
+    "Dependency kind is a class.",
+    "Explicit dependency is a class.",
+    "Implicit dependency is a class.",
+    "Dependency is associated with Dependency evidence by dependency evidence.",
+    "Dependency is associated with Dependency kind by dependency kind.",
+    "Explicit dependency is a kind of Dependency.",
+    "Implicit dependency is a kind of Dependency."
+  ]
+}

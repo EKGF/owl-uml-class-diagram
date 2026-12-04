@@ -1,0 +1,179 @@
+{
+  "schema": 3,
+  "nodes": [
+    {
+      "id": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/CooperativeSociety",
+      "label": "cooperative society",
+      "kind": "Class",
+      "link": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/CooperativeSociety"
+    },
+    {
+      "id": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FamilyOffice",
+      "label": "family office",
+      "kind": "Class",
+      "link": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FamilyOffice"
+    },
+    {
+      "id": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalBusinessEntity",
+      "label": "functional business entity",
+      "kind": "Class",
+      "link": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalBusinessEntity"
+    },
+    {
+      "id": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalEntity",
+      "label": "functional entity",
+      "kind": "Class",
+      "link": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/FunctionalEntity"
+    },
+    {
+      "id": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/Merchant",
+      "label": "merchant",
+      "kind": "Class",
+      "link": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/Merchant"
+    },
+    {
+      "id": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/MerchantCategoryCode",
+      "label": "merchant category code",
+      "kind": "Class",
+      "link": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/MerchantCategoryCode"
+    },
+    {
+      "id": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/MerchantIdentifier",
+      "label": "merchant identifier",
+      "kind": "Class",
+      "link": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/MerchantIdentifier"
+    },
+    {
+      "id": "https://www.omg.org/spec/Commons/Classifiers/isClassifiedBy",
+      "label": "cmns:Classifiers/isClassifiedBy",
+      "kind": "Resource",
+      "link": "https://www.omg.org/spec/Commons/Classifiers/isClassifiedBy",
+      "imported": true
+    },
+    {
+      "id": "https://www.omg.org/spec/Commons/Identifiers/isIdentifiedBy",
+      "label": "cmns:Identifiers/isIdentifiedBy",
+      "kind": "Resource",
+      "link": "https://www.omg.org/spec/Commons/Identifiers/isIdentifiedBy",
+      "imported": true
+    },
+    {
+      "id": "https://www.omg.org/spec/Commons/Organizations/FormalOrganization",
+      "label": "cmns:Organizations/FormalOrganization",
+      "kind": "Resource",
+      "link": "https://www.omg.org/spec/Commons/Organizations/FormalOrganization",
+      "imported": true
+    },
+    {
+      "id": "https://www.omg.org/spec/Commons/PartiesAndSituations/Party",
+      "label": "cmns:PartiesAndSituations/Party",
+      "kind": "Resource",
+      "link": "https://www.omg.org/spec/Commons/PartiesAndSituations/Party",
+      "imported": true
+    },
+    {
+      "id": "https://www.omg.org/spec/Commons/RolesAndCompositions/isPlayedBy",
+      "label": "cmns:RolesAndCompositions/isPlayedBy",
+      "kind": "Resource",
+      "link": "https://www.omg.org/spec/Commons/RolesAndCompositions/isPlayedBy",
+      "imported": true
+    }
+  ],
+  "focus": 2,
+  "hierarchy": true,
+  "boxes": [
+    {
+      "class": {
+        "node": 0
+      }
+    },
+    {
+      "class": {
+        "node": 1
+      }
+    },
+    {
+      "class": {
+        "node": 2
+      }
+    },
+    {
+      "class": {
+        "node": 3
+      }
+    },
+    {
+      "class": {
+        "node": 4,
+        "members": [
+          {
+            "name": "cmns:Classifiers/isClassifiedBy",
+            "types": [
+              "merchant category code"
+            ],
+            "multiplicity": "1..*",
+            "tags": [
+              "qualified"
+            ],
+            "link": 7
+          },
+          {
+            "name": "cmns:Identifiers/isIdentifiedBy",
+            "types": [
+              "merchant identifier"
+            ],
+            "multiplicity": "1..*",
+            "tags": [
+              "qualified"
+            ],
+            "link": 8
+          }
+        ]
+      }
+    }
+  ],
+  "relations": [
+    {
+      "generalization": {
+        "child": 0,
+        "parent": 2,
+        "placement": "up"
+      }
+    },
+    {
+      "generalization": {
+        "child": 1,
+        "parent": 2,
+        "placement": "up"
+      }
+    },
+    {
+      "generalization": {
+        "child": 2,
+        "parent": 3,
+        "placement": "up"
+      }
+    },
+    {
+      "generalization": {
+        "child": 4,
+        "parent": 2,
+        "placement": "up"
+      }
+    }
+  ],
+  "notes": [],
+  "description": [
+    "cooperative society is a class.",
+    "family office is a class.",
+    "functional business entity is a class.",
+    "functional entity is a class.",
+    "merchant is a class.",
+    "merchant has attribute cmns:Classifiers/isClassifiedBy of type merchant category code, multiplicity 1..*, qualified.",
+    "merchant has attribute cmns:Identifiers/isIdentifiedBy of type merchant identifier, multiplicity 1..*, qualified.",
+    "cooperative society is a kind of functional business entity.",
+    "family office is a kind of functional business entity.",
+    "functional business entity is a kind of functional entity.",
+    "merchant is a kind of functional business entity."
+  ]
+}

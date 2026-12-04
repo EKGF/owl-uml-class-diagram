@@ -1,0 +1,32 @@
+{
+  "schema": 3,
+  "nodes": [
+    {
+      "id": "https://www.omg.org/spec/DPROD/dprod/SecuritySchemaType",
+      "label": "security schema type",
+      "kind": "Class",
+      "link": "https://www.omg.org/spec/DPROD/dprod/SecuritySchemaType"
+    },
+    {
+      "id": "https://www.omg.org/spec/DPROD/shapes/SecuritySchemaTypeShape",
+      "label": "security schema type shape (SecuritySchemaTypeShape)",
+      "kind": "Resource",
+      "link": "https://www.omg.org/spec/DPROD/shapes/SecuritySchemaTypeShape",
+      "imported": true
+    }
+  ],
+  "focus": 0,
+  "hierarchy": false,
+  "boxes": [
+    {
+      "class": {
+        "node": 0
+      }
+    }
+  ],
+  "relations": [],
+  "notes": [],
+  "description": [
+    "security schema type is a class."
+  ]
+}

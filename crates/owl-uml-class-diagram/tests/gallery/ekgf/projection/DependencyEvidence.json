@@ -1,0 +1,124 @@
+{
+  "schema": 3,
+  "nodes": [
+    {
+      "id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "label": "Property",
+      "kind": "Resource",
+      "link": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+      "imported": true
+    },
+    {
+      "id": "http://www.w3.org/2000/01/rdf-schema#Resource",
+      "label": "rdfs:Resource",
+      "kind": "Resource",
+      "link": "http://www.w3.org/2000/01/rdf-schema#Resource",
+      "imported": true
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-dependency#Dependency",
+      "label": "Dependency",
+      "kind": "Class",
+      "link": "https://ekgf.org/ontology/artifact-dependency#Dependency"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-dependency#DependencyEvidence",
+      "label": "Dependency evidence",
+      "kind": "Class",
+      "link": "https://ekgf.org/ontology/artifact-dependency#DependencyEvidence"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-dependency#dependencyEvidence",
+      "label": "dependency evidence",
+      "kind": "Object property",
+      "link": "https://ekgf.org/ontology/artifact-dependency#dependencyEvidence"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-dependency#evidenceGraph",
+      "label": "evidence graph",
+      "kind": "Object property",
+      "link": "https://ekgf.org/ontology/artifact-dependency#evidenceGraph"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-dependency#evidenceObject",
+      "label": "evidence object",
+      "kind": "Object property",
+      "link": "https://ekgf.org/ontology/artifact-dependency#evidenceObject"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-dependency#evidencePredicate",
+      "label": "evidence predicate",
+      "kind": "Annotation property",
+      "link": "https://ekgf.org/ontology/artifact-dependency#evidencePredicate"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-dependency#evidenceSubject",
+      "label": "evidence subject",
+      "kind": "Object property",
+      "link": "https://ekgf.org/ontology/artifact-dependency#evidenceSubject"
+    }
+  ],
+  "focus": 3,
+  "hierarchy": false,
+  "boxes": [
+    {
+      "class": {
+        "node": 0,
+        "stereotype": "metaclass"
+      }
+    },
+    {
+      "class": {
+        "node": 2
+      }
+    },
+    {
+      "class": {
+        "node": 3,
+        "members": [
+          {
+            "name": "evidence graph",
+            "link": 5
+          },
+          {
+            "name": "evidence object",
+            "link": 6
+          },
+          {
+            "name": "evidence subject",
+            "link": 8
+          }
+        ]
+      }
+    }
+  ],
+  "relations": [
+    {
+      "association": {
+        "from": 2,
+        "to": 3,
+        "property": 4,
+        "placement": "free"
+      }
+    },
+    {
+      "association": {
+        "from": 3,
+        "to": 0,
+        "property": 7,
+        "placement": "free"
+      }
+    }
+  ],
+  "notes": [],
+  "description": [
+    "Property is a class, metaclass.",
+    "Dependency is a class.",
+    "Dependency evidence is a class.",
+    "Dependency evidence has attribute evidence graph.",
+    "Dependency evidence has attribute evidence object.",
+    "Dependency evidence has attribute evidence subject.",
+    "Dependency is associated with Dependency evidence by dependency evidence.",
+    "Dependency evidence is associated with Property by evidence predicate."
+  ]
+}

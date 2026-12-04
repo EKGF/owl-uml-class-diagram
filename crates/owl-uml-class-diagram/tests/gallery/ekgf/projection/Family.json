@@ -1,0 +1,113 @@
+{
+  "schema": 3,
+  "nodes": [
+    {
+      "id": "http://www.w3.org/2001/XMLSchema#anyURI",
+      "label": "anyURI",
+      "kind": "Resource",
+      "link": "http://www.w3.org/2001/XMLSchema#anyURI",
+      "imported": true,
+      "datatype": true
+    },
+    {
+      "id": "http://www.w3.org/2001/XMLSchema#string",
+      "label": "string",
+      "kind": "Resource",
+      "link": "http://www.w3.org/2001/XMLSchema#string",
+      "imported": true,
+      "datatype": true
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-governance#Family",
+      "label": "Family",
+      "kind": "Class",
+      "link": "https://ekgf.org/ontology/artifact-governance#Family"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-governance#familyAcronym",
+      "label": "Family acronym",
+      "kind": "Datatype property",
+      "link": "https://ekgf.org/ontology/artifact-governance#familyAcronym"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-governance#filePathPrefix",
+      "label": "File path prefix",
+      "kind": "Datatype property",
+      "link": "https://ekgf.org/ontology/artifact-governance#filePathPrefix"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-governance#gitBranch",
+      "label": "Git branch",
+      "kind": "Datatype property",
+      "link": "https://ekgf.org/ontology/artifact-governance#gitBranch"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-governance#gitPath",
+      "label": "Git path",
+      "kind": "Datatype property",
+      "link": "https://ekgf.org/ontology/artifact-governance#gitPath"
+    },
+    {
+      "id": "https://ekgf.org/ontology/artifact-governance#gitRepositoryUrl",
+      "label": "Git repository URL",
+      "kind": "Datatype property",
+      "link": "https://ekgf.org/ontology/artifact-governance#gitRepositoryUrl"
+    }
+  ],
+  "focus": 2,
+  "hierarchy": false,
+  "boxes": [
+    {
+      "class": {
+        "node": 2,
+        "members": [
+          {
+            "name": "Family acronym",
+            "types": [
+              "string"
+            ],
+            "link": 3
+          },
+          {
+            "name": "File path prefix",
+            "types": [
+              "string"
+            ],
+            "link": 4
+          },
+          {
+            "name": "Git branch",
+            "types": [
+              "string"
+            ],
+            "link": 5
+          },
+          {
+            "name": "Git path",
+            "types": [
+              "string"
+            ],
+            "link": 6
+          },
+          {
+            "name": "Git repository URL",
+            "types": [
+              "anyURI"
+            ],
+            "link": 7
+          }
+        ]
+      }
+    }
+  ],
+  "relations": [],
+  "notes": [],
+  "description": [
+    "Family is a class.",
+    "Family has attribute Family acronym of type string.",
+    "Family has attribute File path prefix of type string.",
+    "Family has attribute Git branch of type string.",
+    "Family has attribute Git path of type string.",
+    "Family has attribute Git repository URL of type anyURI."
+  ]
+}

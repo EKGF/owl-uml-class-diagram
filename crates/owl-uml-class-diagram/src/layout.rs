@@ -4,6 +4,7 @@ use super::{
     Edge,
     NodeKind,
     axiom_plan::AxiomPlan,
+    projection::Placement,
     restriction::Scope,
 };
 
@@ -37,56 +38,42 @@ impl<'a> Layout<'a> {
 
     pub fn has_hierarchy(&self) -> bool { self.hierarchy }
 
-    pub fn generalization_arrow(
-        &self,
-        child: &str,
-        parent: &str,
-    ) -> &'static str {
+    pub fn generalization(&self, child: &str, parent: &str) -> Placement {
         // Mutually subclassed resources cannot both sit above one another.
         // Preserve their asserted arrows without contradictory ranking hints.
         if self.reaches(parent, child) {
-            "--|>"
+            Placement::Free
         } else {
-            "-up-|>"
+            Placement::Up
         }
     }
 
-    pub fn association_arrow(&self, from: &str, to: &str) -> &'static str {
+    pub fn association(&self, from: &str, to: &str) -> Placement {
         if !self.has_hierarchy() {
-            return "-->";
+            return Placement::Free;
         }
         // An unconstrained edge has its own default downward rank. When it
         // shares inheritance endpoints that rank can win over the triangle.
         // Align every edge with the known hierarchy rather than leaving two
         // contradictory rank requests for the layout engine to reconcile.
         match (self.reaches(from, to), self.reaches(to, from)) {
-            (true, false) => "-up->",
-            (false, true) => "-down->",
+            (true, false) => Placement::Up,
+            (false, true) => Placement::Down,
             // Cycles and self-relations have no vertical order.
-            (true, true) => "-->",
-            (false, false) => "-right->",
+            (true, true) => Placement::Free,
+            (false, false) => Placement::Side,
         }
     }
 
-    /// An undirected line placed like an association.
-    pub fn line(&self, from: &str, to: &str, dashed: bool) -> String {
-        let arrow = self.association_arrow(from, to).trim_end_matches('>');
-        if dashed {
-            arrow.replace('-', ".")
-        } else {
-            arrow.to_owned()
-        }
-    }
-
-    pub fn relation_arrow(&self, edge: &Edge) -> &'static str {
+    pub fn relation(&self, edge: &Edge) -> Placement {
         if edge.predicate.as_deref() == Some(SUBCLASS) && self.has_hierarchy() {
             if self.reaches(&edge.to.id, &edge.from.id) {
-                "-->"
+                Placement::Free
             } else {
-                "-up->"
+                Placement::Up
             }
         } else {
-            self.association_arrow(&edge.from.id, &edge.to.id)
+            self.association(&edge.from.id, &edge.to.id)
         }
     }
 

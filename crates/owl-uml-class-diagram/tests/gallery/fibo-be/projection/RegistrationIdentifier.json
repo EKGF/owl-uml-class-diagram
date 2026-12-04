@@ -1,0 +1,116 @@
+{
+  "schema": 3,
+  "nodes": [
+    {
+      "id": "https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/RegistrationIdentifier",
+      "label": "fibo-be:Corporations/Corporations/RegistrationIdentifier",
+      "kind": "Class",
+      "link": "https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/RegistrationIdentifier"
+    },
+    {
+      "id": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/RegistrationIdentifier",
+      "label": "registration identifier (fibo-be:LegalEntities/CorporateBodies/RegistrationIdentifier)",
+      "kind": "Class",
+      "link": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/RegistrationIdentifier",
+      "imported": true
+    },
+    {
+      "id": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/RegistrationIdentifierScheme",
+      "label": "registration identifier scheme (fibo-be:LegalEntities/CorporateBodies/RegistrationIdentifierScheme)",
+      "kind": "Class",
+      "link": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/RegistrationIdentifierScheme",
+      "imported": true
+    },
+    {
+      "id": "https://www.omg.org/spec/Commons/Designators/isDefinedIn",
+      "label": "cmns:Designators/isDefinedIn",
+      "kind": "Resource",
+      "link": "https://www.omg.org/spec/Commons/Designators/isDefinedIn",
+      "imported": true
+    },
+    {
+      "id": "https://www.omg.org/spec/Commons/Identifiers/identifies",
+      "label": "cmns:Identifiers/identifies",
+      "kind": "Resource",
+      "link": "https://www.omg.org/spec/Commons/Identifiers/identifies",
+      "imported": true
+    },
+    {
+      "id": "https://www.omg.org/spec/Commons/Organizations/FormalOrganization",
+      "label": "cmns:Organizations/FormalOrganization",
+      "kind": "Resource",
+      "link": "https://www.omg.org/spec/Commons/Organizations/FormalOrganization",
+      "imported": true
+    },
+    {
+      "id": "https://www.omg.org/spec/Commons/RegulatoryAgencies/Jurisdiction",
+      "label": "cmns:RegulatoryAgencies/Jurisdiction",
+      "kind": "Resource",
+      "link": "https://www.omg.org/spec/Commons/RegulatoryAgencies/Jurisdiction",
+      "imported": true
+    },
+    {
+      "id": "https://www.omg.org/spec/Commons/RegulatoryAgencies/isGovernedBy",
+      "label": "cmns:RegulatoryAgencies/isGovernedBy",
+      "kind": "Resource",
+      "link": "https://www.omg.org/spec/Commons/RegulatoryAgencies/isGovernedBy",
+      "imported": true
+    }
+  ],
+  "focus": 0,
+  "hierarchy": false,
+  "boxes": [
+    {
+      "class": {
+        "node": 0
+      }
+    },
+    {
+      "class": {
+        "node": 1,
+        "members": [
+          {
+            "name": "cmns:Designators/isDefinedIn",
+            "types": [
+              "registration identifier scheme (fibo-be:LegalEntities/CorporateBodies/RegistrationIdentifierScheme)"
+            ],
+            "multiplicity": "1..*",
+            "tags": [
+              "qualified"
+            ],
+            "link": 3
+          },
+          {
+            "name": "cmns:Identifiers/identifies",
+            "types": [
+              "cmns:Organizations/FormalOrganization"
+            ],
+            "multiplicity": "1",
+            "tags": [
+              "qualified"
+            ],
+            "link": 4
+          }
+        ]
+      }
+    }
+  ],
+  "relations": [
+    {
+      "constraint": {
+        "first": 0,
+        "second": 1,
+        "kind": "equivalent",
+        "placement": "free"
+      }
+    }
+  ],
+  "notes": [],
+  "description": [
+    "fibo-be:Corporations/Corporations/RegistrationIdentifier is a class.",
+    "registration identifier (fibo-be:LegalEntities/CorporateBodies/RegistrationIdentifier) is a class.",
+    "registration identifier (fibo-be:LegalEntities/CorporateBodies/RegistrationIdentifier) has attribute cmns:Designators/isDefinedIn of type registration identifier scheme (fibo-be:LegalEntities/CorporateBodies/RegistrationIdentifierScheme), multiplicity 1..*, qualified.",
+    "registration identifier (fibo-be:LegalEntities/CorporateBodies/RegistrationIdentifier) has attribute cmns:Identifiers/identifies of type cmns:Organizations/FormalOrganization, multiplicity 1, qualified.",
+    "fibo-be:Corporations/Corporations/RegistrationIdentifier and registration identifier (fibo-be:LegalEntities/CorporateBodies/RegistrationIdentifier) are equivalent."
+  ]
+}
