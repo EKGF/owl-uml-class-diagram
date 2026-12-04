@@ -10,12 +10,18 @@ repository = "https://github.com/EKGF/owl-uml-class-diagram"
 
 [workspace.dependencies]
 anyhow = "1"
+flate2 = "1"
 futures = { version = "0.3", default-features = false, features = ["std", "executor"] }
 hex = "0.4"
 oxigraph = { version = "0.5.4", default-features = false }
 oxrdf = "0.3.2"
 oxttl = "0.2"
 sha2 = "0.11.1"
+tar = "0.4"
+ureq = "2.12"
+wait-timeout = "0.2"
+xmlparser = "0.13"
+zip = { version = "2", default-features = false, features = ["deflate"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 thiserror = "2"
