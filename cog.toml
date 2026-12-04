@@ -3,6 +3,11 @@ ignore_merge_commits = true
 branch_whitelist = ["main"]
 tag_prefix = "v"
 
+pre_bump_hooks = [
+    "cargo set-version --workspace {{version}}",
+]
+post_bump_hooks = []
+
 [git_hooks.commit-msg]
 script = """#!/bin/sh
 cog verify --file "$1" || exit $?
@@ -10,3 +15,13 @@ cargo fmt --all --check || exit $?
 cargo clippy --lib -- -D warnings || exit $?
 cargo clippy --tests -- -D warnings || exit $?
 """
+
+[commit_types]
+release = { changelog_title = "Releases" }
+
+[changelog]
+path = "CHANGELOG.md"
+template = "remote"
+remote = "github.com"
+owner = "EKGF"
+repository = "owl-uml-class-diagram"
