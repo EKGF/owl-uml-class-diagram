@@ -582,6 +582,7 @@ name = "owl-uml-class-diagram-svg"
 version = "0.0.1"
 dependencies = [
  "owl-uml-class-diagram",
+ "oxrdf",
  "thiserror",
 ]
 

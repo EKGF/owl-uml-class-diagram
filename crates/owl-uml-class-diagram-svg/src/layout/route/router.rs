@@ -11,15 +11,17 @@ use crate::{
 
 /// Routed paths and labels of every relation.
 pub(crate) struct Router<'a> {
-    pub(super) scene:      &'a Scene,
-    pub(super) grid:       &'a Grid,
-    pub(crate) paths:      Vec<Path>, // bounded: relation budget.
-    pub(crate) labels:     Vec<Label>, // bounded: four per relation.
-    pub(super) routed:     Vec<bool>, // bounded: relation budget.
-    pub(super) ring_lanes: usize,
-    pub(super) ends:       Vec<[EndLines; 2]>, // bounded: relation budget.
+    pub(super) scene:       &'a Scene,
+    pub(super) grid:        &'a Grid,
+    pub(crate) paths:       Vec<Path>, // bounded: relation budget.
+    pub(crate) labels:      Vec<Label>, // bounded: four per relation.
+    pub(super) routed:      Vec<bool>, // bounded: relation budget.
+    pub(super) ring_lanes:  usize,
+    pub(super) ends:        Vec<[EndLines; 2]>, // bounded: relation budget.
     /// The source and target box of each relation.
-    pub(super) endpoints:  Vec<(usize, usize)>, // bounded: relation budget.
+    pub(super) endpoints:   Vec<(usize, usize)>, // bounded: relation budget.
+    /// Lateral lines leaving each box's right side.
+    pub(super) right_ports: Vec<usize>, // bounded: box budget.
 }
 impl<'a> Router<'a> {
     pub(crate) fn route(scene: &'a Scene, grid: &'a Grid) -> Self {
@@ -30,6 +32,7 @@ impl<'a> Router<'a> {
             labels: Vec::new(),
             routed: vec![false; scene.relations.len()],
             ring_lanes: 0,
+            right_ports: vec![0; grid.rects.len()],
             ends: scene
                 .relations
                 .iter()
@@ -48,6 +51,7 @@ impl<'a> Router<'a> {
         };
         router.trees();
         router.laterals();
+        router.self_loops();
         router.rings();
         router
     }

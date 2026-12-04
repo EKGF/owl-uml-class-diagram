@@ -13,5 +13,8 @@ categories = ["visualization", "rendering"]
 owl-uml-class-diagram = { path = "../owl-uml-class-diagram", version = "0.0.1" }
 thiserror.workspace = true
 
+[dev-dependencies]
+oxrdf.workspace = true
+
 [lints]
 workspace = true

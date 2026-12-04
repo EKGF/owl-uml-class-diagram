@@ -67,3 +67,38 @@ fn the_description_is_the_projection_description() {
 fn unsafe_links_are_refused() {
     assert!(Link::try_new("javascript:alert(1)").is_err());
 }
+
+#[test]
+fn a_class_associated_with_itself_is_drawn_as_a_self_loop() {
+    let scene = Fixture::all()
+        .into_iter()
+        .find(|f| f.name == "knows")
+        .unwrap()
+        .scene;
+    let focus = scene.focus().id().clone();
+    let loops: Vec<_> = scene
+        .relations()
+        .iter()
+        .filter(|r| r.source() == &focus && r.target() == &focus)
+        .collect();
+    assert_eq!(loops.len(), 2, "knows and mentors loop on Person");
+    let rendering = scene.render(Theme::Fixed).unwrap();
+    let focus_box = rendering.layout().boxes()[0];
+    for (relation, points) in rendering.layout().routes() {
+        let r = &scene.relations()[relation];
+        if r.source() == &focus && r.target() == &focus {
+            assert!(
+                points.len() >= 4,
+                "a loop has at least three segments"
+            );
+            assert!(
+                points.iter().any(|p| p.x > focus_box.right()),
+                "loop on the right"
+            );
+        }
+    }
+    assert!(
+        rendering.svg().contains(">knows<") &&
+            rendering.svg().contains(">mentors<")
+    );
+}

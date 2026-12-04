@@ -18,9 +18,6 @@ pub enum Error {
     /// A relation names a box that is not in the scene.
     #[error("relation endpoint {0} is not a box in the scene")]
     UnknownBox(String),
-    /// A relation joins a box to itself.
-    #[error("relation from {0} to itself")]
-    SelfRelation(String),
     /// A multiplicity is not UML notation such as `1..*`.
     #[error("invalid multiplicity {0:?}")]
     Multiplicity(String),
