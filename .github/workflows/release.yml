@@ -46,11 +46,16 @@ jobs:
             printf 'cog bump failed\n' >&2
             exit 1
           fi
-          printf 'version=%s\n' "$(cog get-version)" >> "$GITHUB_OUTPUT"
-          if ! git push --follow-tags origin HEAD:main; then
-            printf 'pushing the release commit failed\n' >&2
+          if ! version=$(cog get-version); then
+            printf 'reading the release version failed\n' >&2
             exit 1
           fi
+          tag="refs/tags/v${version}"
+          if ! git push --atomic origin HEAD:refs/heads/main "$tag:$tag"; then
+            printf 'pushing the release commit and tag failed\n' >&2
+            exit 1
+          fi
+          printf 'version=%s\n' "$version" >> "$GITHUB_OUTPUT"
   crates:
     if: inputs.publish_crates
     needs: version
