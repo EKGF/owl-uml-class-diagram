@@ -1,0 +1,23 @@
+[package]
+name = "owl-uml-class-diagram-python"
+description = "Python bindings for UML class neighbourhood diagrams from OWL/RDF"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+name = "_native"
+crate-type = ["cdylib"]
+
+[dependencies]
+owl-uml-class-diagram = { path = "../owl-uml-class-diagram", version = "0.0.1" }
+owl-uml-class-diagram-plantuml = { path = "../owl-uml-class-diagram-plantuml", version = "0.0.1" }
+owl-uml-class-diagram-svg = { path = "../owl-uml-class-diagram-svg", version = "0.0.1" }
+oxrdf.workspace = true
+pyo3 = { version = "0.25", features = ["abi3-py39", "extension-module"] }
+serde_json.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,136 @@
+name: Release
+# Manual only: a maintainer starts it after CI on main is green. It bumps the
+# patch version, publishes the crates to crates.io and the wheels to PyPI
+# through trusted publishing, and tags the release.
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Type "publish" to release the next patch version
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: release
+  cancel-in-progress: false
+jobs:
+  ci:
+    if: inputs.confirm == 'publish' && github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/ci.yml
+  version:
+    needs: ci
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      version: ${{ steps.bump.outputs.version }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Install the pinned toolchain and tools
+        run: |
+          rustup show active-toolchain || rustup toolchain install
+          cargo install --locked cargo-edit cocogitto
+      - id: bump
+        name: Bump the patch version, commit and tag
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! cog bump --patch; then
+            printf 'cog bump failed\n' >&2
+            exit 1
+          fi
+          printf 'version=%s\n' "$(cog get-version)" >> "$GITHUB_OUTPUT"
+          if ! git push --follow-tags origin HEAD:main; then
+            printf 'pushing the release commit failed\n' >&2
+            exit 1
+          fi
+  crates:
+    needs: version
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: v${{ needs.version.outputs.version }}
+      - name: Install the pinned toolchain
+        run: rustup show active-toolchain || rustup toolchain install
+      - id: auth
+        uses: rust-lang/crates-io-auth-action@v1
+      - name: Publish the crates in dependency order
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+        run: |
+          for crate in owl-uml-class-diagram owl-uml-class-diagram-svg owl-uml-class-diagram-plantuml; do
+            if ! cargo publish --locked -p "$crate"; then
+              printf 'publishing %s failed\n' "$crate" >&2
+              exit 1
+            fi
+          done
+  wheels:
+    needs: version
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64
+            manylinux: auto
+          - os: ubuntu-latest
+            target: aarch64
+            manylinux: auto
+          - os: macos-latest
+            target: aarch64
+          - os: macos-13
+            target: x86_64
+          - os: windows-latest
+            target: x64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: v${{ needs.version.outputs.version }}
+      - name: Install the pinned toolchain
+        shell: bash
+        run: rustup show active-toolchain || rustup toolchain install
+      - uses: PyO3/maturin-action@v1
+        with:
+          command: build
+          target: ${{ matrix.target }}
+          manylinux: ${{ matrix.manylinux }}
+          args: --release --out dist --manifest-path crates/owl-uml-class-diagram-python/Cargo.toml
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheel-${{ matrix.os }}-${{ matrix.target }}
+          path: dist
+  sdist:
+    needs: version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: v${{ needs.version.outputs.version }}
+      - uses: PyO3/maturin-action@v1
+        with:
+          command: sdist
+          args: --out dist --manifest-path crates/owl-uml-class-diagram-python/Cargo.toml
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sdist
+          path: dist
+  pypi:
+    needs: [crates, wheels, sdist]
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - uses: pypa/gh-action-pypi-publish@release/v1
