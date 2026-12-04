@@ -68,6 +68,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "owl-uml-class-diagram-svg"
+version = "0.0.1"
+dependencies = [
+ "owl-uml-class-diagram",
+ "thiserror",
+]
+
+[[package]]
 name = "oxilangtag"
 version = "0.1.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"

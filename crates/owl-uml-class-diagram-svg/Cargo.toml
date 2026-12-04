@@ -1,0 +1,17 @@
+[package]
+name = "owl-uml-class-diagram-svg"
+description = "Native, deterministic SVG rendering of OWL UML class neighbourhoods"
+version.workspace = true
+edition.workspace = true
+license = "MIT AND OFL-1.1"
+repository.workspace = true
+readme = "README.md"
+keywords = ["owl", "uml", "svg", "diagram", "ontology"]
+categories = ["visualization", "rendering"]
+
+[dependencies]
+owl-uml-class-diagram = { path = "../owl-uml-class-diagram", version = "0.0.1" }
+thiserror.workspace = true
+
+[lints]
+workspace = true
