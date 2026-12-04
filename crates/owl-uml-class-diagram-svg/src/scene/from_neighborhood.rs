@@ -1,4 +1,4 @@
-//! The UML shorthand of a schema-1 class neighbourhood.
+//! The UML shorthand of a class neighbourhood.
 //!
 //! Generalizations, disjointness and equivalence become UML lines. A
 //! property with a declared domain and range is one association per
@@ -29,7 +29,7 @@ const EQUIVALENT: &str = "http://www.w3.org/2002/07/owl#equivalentClass";
 const ANY: &str = "urn:owl-uml-class-diagram:any";
 
 impl Scene {
-    /// The UML scene of a validated schema-1 neighbourhood.
+    /// The UML scene of a validated neighbourhood.
     pub fn from_neighborhood(
         neighborhood: &ClassNeighborhood,
     ) -> Result<Self, Error> {
@@ -47,6 +47,7 @@ impl<'a> Shorthand<'a> {
     fn new(neighborhood: &'a ClassNeighborhood) -> Self {
         let mut shorthand = Self { neighborhood, folded: BTreeSet::new() };
         let properties: BTreeMap<&str, &Node> = neighborhood
+            .diagram()
             .nodes()
             .filter(|n| n.kind.is_property())
             .map(|n| (n.id.as_str(), n))
@@ -64,12 +65,13 @@ impl<'a> Shorthand<'a> {
     /// range reached from the «any» placeholder.
     fn foldable(&self, property: &Node) -> bool {
         let id = property.id.as_str();
-        let only_declarations = self.neighborhood.edges.iter().all(|edge| {
-            let touches = edge.from.id == id || edge.to.id == id;
-            let declares = edge.from.id == id &&
-                (edge.declares_domain() || edge.declares_range());
-            !touches || declares
-        });
+        let only_declarations =
+            self.neighborhood.diagram().edges.iter().all(|edge| {
+                let touches = edge.from.id == id || edge.to.id == id;
+                let declares = edge.from.id == id &&
+                    (edge.declares_domain() || edge.declares_range());
+                !touches || declares
+            });
         only_declarations &&
             (!self.domains(id).is_empty() ||
                 !self.data(property, &self.ranges(id)))
@@ -96,6 +98,7 @@ impl<'a> Shorthand<'a> {
         test: fn(&Edge) -> bool,
     ) -> Vec<&'a Node> {
         self.neighborhood
+            .diagram()
             .edges
             .iter()
             .filter(|e| e.from.id == property && test(e))
@@ -104,8 +107,10 @@ impl<'a> Shorthand<'a> {
     }
 
     fn scene(self) -> Result<Scene, Error> {
-        let mut scene = Scene::new(Self::class_box(&self.neighborhood.focus)?)?;
-        if self.neighborhood.limited {
+        let mut scene = Scene::new(Self::class_box(
+            &self.neighborhood.diagram().focus,
+        )?)?;
+        if self.neighborhood.diagram().limited {
             scene.mark_limited();
         }
         for property in &self.folded {
@@ -118,6 +123,7 @@ impl<'a> Shorthand<'a> {
     fn fold(&self, scene: &mut Scene, property: &str) -> Result<(), Error> {
         let node = self
             .neighborhood
+            .diagram()
             .nodes()
             .find(|n| n.id == property)
             .ok_or_else(|| Error::UnknownBox(property.into()))?;
@@ -181,7 +187,7 @@ impl<'a> Shorthand<'a> {
                 .insert(&edge.to.id);
         }
         let mut disjoint_parents = BTreeSet::new(); // bounded: eighteen facts.
-        for edge in &self.neighborhood.edges {
+        for edge in &self.neighborhood.diagram().edges {
             if self.folded.contains(edge.from.id.as_str()) {
                 continue;
             }
@@ -230,6 +236,7 @@ impl<'a> Shorthand<'a> {
 
     fn edges(&self, predicate: &'a str) -> impl Iterator<Item = &'a Edge> {
         self.neighborhood
+            .diagram()
             .edges
             .iter()
             .filter(move |e| e.predicate.as_deref() == Some(predicate))

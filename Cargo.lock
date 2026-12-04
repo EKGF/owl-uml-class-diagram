@@ -288,6 +288,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "owl-uml-class-diagram-svg"
+version = "0.0.1"
+dependencies = [
+ "owl-uml-class-diagram",
+ "thiserror",
+]
+
+[[package]]
 name = "oxigraph"
 version = "0.5.13"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -306,14 +314,6 @@ dependencies = [
  "sparesults",
  "spareval",
  "spargebra",
- "thiserror",
-]
-
-[[package]]
-name = "owl-uml-class-diagram-svg"
-version = "0.0.1"
-dependencies = [
- "owl-uml-class-diagram",
  "thiserror",
 ]
 

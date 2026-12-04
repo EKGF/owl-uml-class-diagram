@@ -3,13 +3,14 @@ use {
     crate::{
         Diagram,
         Error,
+        Node,
         Options,
         PlantUml,
         Views,
         input::Triples,
         plantuml_source::PlantUmlSource,
         read,
-        schema::SCHEMA_VERSION,
+        schema::{Context, SCHEMA_VERSION},
         store::{Dataset, GraphRole, RevisionView},
     },
     oxrdf::NamedNode,
@@ -26,6 +27,21 @@ pub struct ClassNeighborhood {
     diagram: Diagram,
 }
 impl ClassNeighborhood {
+    /// The neighbourhood of an isolated `focus` class.
+    pub fn new(focus: Node) -> Self {
+        Self {
+            schema:  SCHEMA_VERSION,
+            diagram: Diagram {
+                focus,
+                edges: Vec::new(),
+                shapes: Vec::new(),
+                axioms: Vec::new(),
+                limited: false,
+                context: Context::default(),
+            },
+        }
+    }
+
     /// Read the neighbourhood of `focus` from `triples`.
     pub fn from_triples(
         triples: Triples,
@@ -55,19 +71,25 @@ impl ClassNeighborhood {
     /// The typed neighbourhood.
     pub fn diagram(&self) -> &Diagram { &self.diagram }
 
+    /// Check the schema version and the diagram's budgets and identities.
+    pub fn validate(&self) -> Result<(), Error> {
+        if self.schema != SCHEMA_VERSION {
+            return Err(Error::SchemaVersion {
+                found:    self.schema,
+                expected: SCHEMA_VERSION,
+            });
+        }
+        Diagram::parse(&serde_json::to_string(&self.diagram)?)?;
+        Ok(())
+    }
+
     /// Parse and validate a serialized neighbourhood.
     pub fn parse(source: &str) -> Result<Self, Error> {
         if source.len() > MAX_BYTES {
             return Err(Error::TooLarge { limit: MAX_BYTES });
         }
         let parsed: Self = serde_json::from_str(source)?;
-        if parsed.schema != SCHEMA_VERSION {
-            return Err(Error::SchemaVersion {
-                found:    parsed.schema,
-                expected: SCHEMA_VERSION,
-            });
-        }
-        Diagram::parse(&serde_json::to_string(&parsed.diagram)?)?;
+        parsed.validate()?;
         Ok(parsed)
     }
 

@@ -38,11 +38,12 @@ pub enum NodeKind {
 }
 impl NodeKind {
     /// A named class or an otherwise untyped resource used as one.
-    pub(crate) fn is_class_like(self) -> bool {
+    pub fn is_class_like(self) -> bool {
         matches!(self, Self::Class | Self::Resource)
     }
 
-    pub(crate) fn is_property(self) -> bool {
+    /// A property of any RDF or OWL flavour.
+    pub fn is_property(self) -> bool {
         matches!(
             self,
             Self::RdfProperty |
@@ -53,10 +54,10 @@ impl NodeKind {
     }
 
     /// A property declared to relate individuals to data values only.
-    pub(crate) fn is_data(self) -> bool { self == Self::DatatypeProperty }
+    pub fn is_data(self) -> bool { self == Self::DatatypeProperty }
 
     /// Anonymous OWL syntax drawn as its own box.
-    pub(crate) fn is_expression(self) -> bool {
+    pub fn is_expression(self) -> bool {
         matches!(self, Self::OwlExpression | Self::OwlUnion)
     }
 

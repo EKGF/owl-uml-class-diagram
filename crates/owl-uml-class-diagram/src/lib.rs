@@ -36,16 +36,15 @@ mod store;
 mod union_domain;
 mod verbalization;
 
+pub(crate) use read::Views;
 pub use {
     error::Error,
     input::Triples,
+    kind::NodeKind,
+    model::{Diagram, Edge, Node},
+    multiplicity::{Cardinality, Multiplicity},
     neighborhood::ClassNeighborhood,
     options::Options,
     plantuml_source::Rendering as PlantUml,
     schema::SCHEMA_VERSION,
-};
-pub(crate) use {
-    kind::NodeKind,
-    model::{Diagram, Edge, Node},
-    read::Views,
 };

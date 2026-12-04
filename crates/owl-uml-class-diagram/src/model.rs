@@ -108,7 +108,7 @@ impl Node {
     }
 
     /// The name of a datatype or class used as a member type.
-    pub(crate) fn type_label(&self) -> String {
+    pub fn type_label(&self) -> String {
         if let Some(metaclass) = self.metaclass() {
             return metaclass.name().to_owned();
         }
@@ -119,11 +119,13 @@ impl Node {
     }
 }
 impl Edge {
-    pub(crate) fn declares_domain(&self) -> bool {
+    /// Whether this edge states `rdfs:domain`.
+    pub fn declares_domain(&self) -> bool {
         self.predicate.as_deref() == Some(DOMAIN)
     }
 
-    pub(crate) fn declares_range(&self) -> bool {
+    /// Whether this edge states `rdfs:range`.
+    pub fn declares_range(&self) -> bool {
         self.predicate.as_deref() == Some(RANGE)
     }
 
@@ -183,7 +185,8 @@ impl Diagram {
         Ok(diagram)
     }
 
-    pub(crate) fn nodes(&self) -> impl Iterator<Item = &Node> {
+    /// Every node, focus first, then edge, shape, axiom and context order.
+    pub fn nodes(&self) -> impl Iterator<Item = &Node> {
         std::iter::once(&self.focus)
             .chain(self.edges.iter().flat_map(|e| [&e.from, &e.to]))
             .chain(self.shapes.iter().flat_map(|s| s.nodes()))
