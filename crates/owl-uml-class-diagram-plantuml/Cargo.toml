@@ -1,0 +1,27 @@
+[package]
+name = "owl-uml-class-diagram-plantuml"
+description = "Render PlantUML to SVG with a provisioned Java runtime and pinned PlantUML jar"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+keywords = ["plantuml", "uml", "svg", "diagram", "java"]
+categories = ["visualization", "rendering"]
+include = ["src/**", "fonts/**", "README.md", "Cargo.toml"]
+
+[dependencies]
+flate2.workspace = true
+hex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tar.workspace = true
+thiserror.workspace = true
+ureq.workspace = true
+wait-timeout.workspace = true
+xmlparser.workspace = true
+zip.workspace = true
+
+[lints]
+workspace = true
