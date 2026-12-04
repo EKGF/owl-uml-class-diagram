@@ -8,13 +8,13 @@ use std::fmt;
 
 /// Cardinality bounds that are not a prohibition.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct Multiplicity {
+pub(super) struct Multiplicity {
     lower: u64,
     upper: Option<u64>,
 }
 /// What a pair of cardinality bounds means in a class diagram.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Cardinality {
+pub(super) enum Cardinality {
     /// No value may exist: drawn as a class constraint.
     Prohibited,
     /// Values are bounded as stated.
@@ -31,17 +31,14 @@ impl Cardinality {
         }
     }
 
-    /// At least `lower` values.
     pub fn at_least(lower: u64) -> Self {
         Self::Bounded(Multiplicity { lower, upper: None })
     }
 
-    /// Exactly `count` values.
     pub fn exactly(count: u64) -> Self {
         Self::try_new(count, Some(count)).unwrap_or(Self::Prohibited)
     }
 
-    /// At most `upper` values.
     pub fn at_most(upper: u64) -> Self {
         Self::try_new(0, Some(upper)).unwrap_or(Self::Prohibited)
     }

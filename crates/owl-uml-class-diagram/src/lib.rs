@@ -1,16 +1,51 @@
 #![doc = include_str!("../README.md")]
-mod edge;
+mod anonymous_order;
+mod axiom_plan;
+mod constraint_projection;
+mod constraints;
+mod context;
+mod context_read;
+mod datatype;
+mod display;
 mod error;
+mod escape;
+mod expression;
+mod expression_label;
+mod generalization;
+mod input;
 mod kind;
+mod label_lines;
+mod labels;
+mod layout;
+mod metaclass;
+mod model;
 mod multiplicity;
 mod neighborhood;
-mod node;
+mod ontology;
+mod options;
+mod origin;
+mod plantuml_source;
+mod property_declaration;
+mod read;
+mod restriction;
+pub mod schema;
+mod shacl_class_view;
+mod shorthand;
+mod sources;
+mod store;
+mod union_domain;
+mod verbalization;
 
 pub use {
-    edge::Edge,
     error::Error,
+    input::Triples,
+    neighborhood::ClassNeighborhood,
+    options::Options,
+    plantuml_source::Rendering as PlantUml,
+    schema::SCHEMA_VERSION,
+};
+pub(crate) use {
     kind::NodeKind,
-    multiplicity::{Cardinality, Multiplicity},
-    neighborhood::{ClassNeighborhood, FACT_LIMIT, SCHEMA_VERSION},
-    node::Node,
+    model::{Diagram, Edge, Node},
+    read::Views,
 };

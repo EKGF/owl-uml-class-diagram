@@ -7,43 +7,42 @@ use {
 /// The role a diagram node plays.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum NodeKind {
-    /// `Class`.
+    /// A declared `owl:Class`.
     Class,
-    /// `Resource`.
+    /// A resource used as a class without a declaration.
     Resource,
-    /// `RdfProperty`.
+    /// An `rdf:Property` or a property with conflicting OWL types.
     #[serde(rename = "RDF property")]
     RdfProperty,
-    /// `ObjectProperty`.
+    /// An `owl:ObjectProperty`.
     #[serde(rename = "Object property")]
     ObjectProperty,
-    /// `DatatypeProperty`.
+    /// An `owl:DatatypeProperty`.
     #[serde(rename = "Datatype property")]
     DatatypeProperty,
-    /// `AnnotationProperty`.
+    /// An `owl:AnnotationProperty`.
     #[serde(rename = "Annotation property")]
     AnnotationProperty,
-    /// `OwlRestriction`.
+    /// A named `owl:Restriction`.
     #[serde(rename = "OWL restriction")]
     OwlRestriction,
-    /// `OwlExpression`.
+    /// An anonymous OWL class expression.
     #[serde(rename = "OWL expression")]
     OwlExpression,
-    /// `OwlUnion`.
+    /// An anonymous `owl:unionOf` used as a domain.
     #[serde(rename = "OWL union")]
     OwlUnion,
-    /// `LiteralValue`.
+    /// A literal value.
     #[serde(rename = "Literal value")]
     LiteralValue,
 }
 impl NodeKind {
     /// A named class or an otherwise untyped resource used as one.
-    pub fn is_class_like(self) -> bool {
+    pub(crate) fn is_class_like(self) -> bool {
         matches!(self, Self::Class | Self::Resource)
     }
 
-    /// A property of any RDF or OWL flavour.
-    pub fn is_property(self) -> bool {
+    pub(crate) fn is_property(self) -> bool {
         matches!(
             self,
             Self::RdfProperty |
@@ -54,15 +53,14 @@ impl NodeKind {
     }
 
     /// A property declared to relate individuals to data values only.
-    pub fn is_data(self) -> bool { self == Self::DatatypeProperty }
+    pub(crate) fn is_data(self) -> bool { self == Self::DatatypeProperty }
 
     /// Anonymous OWL syntax drawn as its own box.
-    pub fn is_expression(self) -> bool {
+    pub(crate) fn is_expression(self) -> bool {
         matches!(self, Self::OwlExpression | Self::OwlUnion)
     }
 
-    /// The schema name of this kind.
-    pub fn caption(self) -> &'static str {
+    fn caption(self) -> &'static str {
         match self {
             Self::Class => "Class",
             Self::Resource => "Resource",
