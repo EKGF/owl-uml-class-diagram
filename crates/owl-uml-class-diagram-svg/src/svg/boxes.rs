@@ -19,7 +19,8 @@ impl Document<'_> {
         rect: Rect,
         focus: bool,
     ) {
-        let open = self.open_link(class_box.link.as_ref(), &class_box.name);
+        let open =
+            self.open_link(class_box.link.as_ref(), &class_box.name, rect);
         let (fill, stroke) = match (focus, content.note) {
             (_, true) => (Role::Note, Role::NoteStroke),
             (true, false) => (Role::Focus, Role::FocusStroke),
@@ -77,7 +78,16 @@ impl Document<'_> {
         }
         // Member rows carry their own links, outside the box link.
         for line in content.lines.iter().filter(|l| !l.centred) {
-            let open = self.open_link(line.link.as_ref(), &line.text);
+            let open = self.open_link(
+                line.link.as_ref(),
+                &line.text,
+                Rect::new(
+                    rect.x + line.indent,
+                    rect.y + line.baseline - line.font.ascent(),
+                    line.font.width(&line.text),
+                    line.font.line_height(),
+                ),
+            );
             self.line(line, rect);
             if open {
                 self.out.push_str("</a>");
