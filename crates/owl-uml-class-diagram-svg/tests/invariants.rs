@@ -173,3 +173,47 @@ fn linked_regions_retain_measured_bounds_for_document_consumers() {
         "exercise class, member and association links"
     );
 }
+
+#[test]
+fn generalizations_take_placement_precedence_over_associations() {
+    use {
+        owl_uml_class_diagram::{ClassNeighborhood, Options, Triples},
+        owl_uml_class_diagram_svg::Scene,
+        oxrdf::NamedNode,
+    };
+    for reverse in [
+        "",
+        "ex:context a owl:ObjectProperty; rdfs:domain ex:Entity; rdfs:range \
+         ex:Core.",
+    ] {
+        let source = format!(
+            r#"
+@prefix ex:<https://example.org/>.
+@prefix owl:<http://www.w3.org/2002/07/owl#>.
+@prefix rdfs:<http://www.w3.org/2000/01/rdf-schema#>.
+ex:Core a owl:Class; rdfs:subClassOf ex:Entity.
+ex:state a owl:ObjectProperty; rdfs:domain ex:Core; rdfs:range ex:Entity.
+{reverse}
+"#
+        );
+        let neighborhood = ClassNeighborhood::from_triples(
+            Triples::from_turtle(&source).unwrap(),
+            &NamedNode::new("https://example.org/Core").unwrap(),
+            &Options::default(),
+        )
+        .unwrap();
+        let scene = Scene::from_neighborhood(&neighborhood).unwrap();
+        let drawing = scene.render(Theme::Fixed).unwrap();
+        let index = scene
+            .boxes()
+            .iter()
+            .position(|node| node.id().as_str() == "https://example.org/Entity")
+            .unwrap();
+        let parent = drawing.layout().boxes()[index];
+        let child = drawing.layout().boxes()[0];
+        assert!(
+            parent.bottom() < child.y,
+            "parent {parent:?} must be above child {child:?}"
+        );
+    }
+}

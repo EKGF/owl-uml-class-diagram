@@ -79,7 +79,18 @@ impl Band {
         let mut sides = Sides::default();
         loop {
             let mut changed = false;
-            for relation in &scene.relations {
+            // Hierarchy must claim its endpoints before an association can
+            // place the same class beside the focus.
+            for relation in scene
+                .relations
+                .iter()
+                .filter(|relation| {
+                    relation.kind == RelationKind::Generalization
+                })
+                .chain(scene.relations.iter().filter(|relation| {
+                    relation.kind != RelationKind::Generalization
+                }))
+            {
                 let (Some(s), Some(t)) = (
                     scene.index(&relation.source),
                     scene.index(&relation.target),
