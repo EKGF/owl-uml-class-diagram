@@ -97,7 +97,7 @@ impl Document<'_> {
 
     pub(super) fn label(&mut self, label: &Label) {
         let text = label.lines.join(" ");
-        let open = self.open_link(label.link.as_ref(), &text);
+        let open = self.open_link(label.link.as_ref(), &text, label.bounds);
         let anchor = match label.align {
             Align::Start => "",
             Align::End => " text-anchor=\"end\"",

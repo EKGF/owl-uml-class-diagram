@@ -131,3 +131,45 @@ fn documents_are_accessible_and_self_contained() {
         assert!(adaptive.svg().contains("prefers-color-scheme:dark"));
     }
 }
+
+#[test]
+fn linked_regions_retain_measured_bounds_for_document_consumers() {
+    let mut links = 0;
+    for fixture in Fixture::all() {
+        let drawing = fixture.scene.render(Theme::Fixed).unwrap();
+        for anchor in drawing.svg().split("<a ").skip(1) {
+            links += 1;
+            let header = anchor.split('>').next().unwrap();
+            let value = header
+                .split("data-ouc-hitbox=\"")
+                .nth(1)
+                .expect(
+                    "every linked box, member and label retains its measured \
+                     hit region",
+                )
+                .split('"')
+                .next()
+                .unwrap();
+            let values: Vec<f64> = value
+                .split_whitespace()
+                .map(|n| n.parse().unwrap())
+                .collect();
+            assert_eq!(values.len(), 4);
+            assert!(values.iter().all(|n| n.is_finite()));
+            assert!(values[2] > 0.0 && values[3] > 0.0);
+            assert!(
+                drawing
+                    .layout()
+                    .view_box()
+                    .inflated(0.1)
+                    .contains(&Rect::new(
+                        values[0], values[1], values[2], values[3]
+                    ))
+            );
+        }
+    }
+    assert!(
+        links > 5,
+        "exercise class, member and association links"
+    );
+}

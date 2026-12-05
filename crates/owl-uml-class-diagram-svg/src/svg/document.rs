@@ -3,7 +3,7 @@ use {
     super::{Theme, number::Num},
     crate::{
         Error,
-        layout::Layout,
+        layout::{Layout, Rect},
         scene::{Link, Scene},
         text::{Escaped, FAMILY},
     },
@@ -81,14 +81,19 @@ impl<'a> Document<'a> {
         &mut self,
         link: Option<&Link>,
         title: &str,
+        bounds: Rect,
     ) -> bool {
         let Some(link) = link else {
             return false;
         };
         let _ = write!(
             self.out,
-            "<a href=\"{}\"><title>{}</title>",
+            "<a href=\"{}\" data-ouc-hitbox=\"{} {} {} {}\"><title>{}</title>",
             Escaped(link.as_str()),
+            Num(bounds.x),
+            Num(bounds.y),
+            Num(bounds.width),
+            Num(bounds.height),
             Escaped(title)
         );
         true
