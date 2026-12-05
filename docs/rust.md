@@ -11,7 +11,7 @@ cargo add --git https://github.com/EKGF/owl-uml-class-diagram.git \
 cargo add oxrdf@0.3
 ```
 
-Put this in `src/main.rs`, keep `[`example.ttl`](example-input.md)` at the project root, and run
+Put this in `src/main.rs`, keep [`example.ttl`](example-input.md) at the project root, and run
 `cargo run`.
 
 ```rust

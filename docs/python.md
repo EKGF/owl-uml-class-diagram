@@ -8,7 +8,7 @@ a project dependency, add `"owl-uml-class-diagram"` to
 python -m pip install owl-uml-class-diagram
 ```
 
-Save this as `example.py` beside `[`example.ttl`](example-input.md)` and run `python example.py`.
+Save this as `example.py` beside [`example.ttl`](example-input.md) and run `python example.py`.
 
 ```python
 from pathlib import Path

@@ -1,7 +1,7 @@
 # owl-uml-class-diagram
 
 [![CI](https://github.com/EKGF/owl-uml-class-diagram/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/EKGF/owl-uml-class-diagram/actions/workflows/ci.yml)
-[![Documentation](https://github.com/EKGF/owl-uml-class-diagram/actions/workflows/grapharch.yml/badge.svg?branch=main)](https://ekgf.github.io/owl-uml-class-diagram/)
+[![GraphArch](https://img.shields.io/badge/GraphArch-2563eb)](https://ekgf.github.io/owl-uml-class-diagram/)
 [![PyPI](https://img.shields.io/pypi/v/owl-uml-class-diagram)](https://pypi.org/project/owl-uml-class-diagram/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/EKGF/owl-uml-class-diagram/blob/main/LICENSE)
 
