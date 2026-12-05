@@ -1,6 +1,8 @@
 name: GraphArch documentation
 
 on:
+  schedule:
+    - cron: '33 3 * * 4'
   push:
     branches: [main]
   pull_request:
@@ -12,7 +14,7 @@ permissions:
 
 jobs:
   documentation:
-    uses: EKGF/grapharch/.github/workflows/publish-repository-pages.yml@5872f45b42c497868e4c514de1507f083cf009db
+    uses: EKGF/grapharch/.github/workflows/publish-repository-pages.yml@latest
     with:
       source: "."
       deploy: true
