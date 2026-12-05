@@ -2,6 +2,14 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.0.2](https://github.com/EKGF/owl-uml-class-diagram/compare/5ca33e92b481b5254e6c0d82f2b7c3099024399b..v0.0.2) - 2026-12-05
+#### Bug Fixes
+- (**release**) push the version commit and tag atomically (#12) - ([8ef4685](https://github.com/EKGF/owl-uml-class-diagram/commit/8ef46851618b1759c456e2b9f28dc8ea2bcf6113)) - Jacobus Geluk
+#### Documentation
+- (**gallery**) add usage guides, badges, and example diagrams (#11) - ([5ca33e9](https://github.com/EKGF/owl-uml-class-diagram/commit/5ca33e92b481b5254e6c0d82f2b7c3099024399b)) - Jacobus Geluk
+
+- - -
+
 ## [v0.0.1](https://github.com/EKGF/owl-uml-class-diagram/compare/a8bd5739f6cafaab24b170139892292ec37db02f..v0.0.1) - 2026-12-04
 #### Features
 - (**core**) project neighbourhoods to a typed UML projection (#4) - ([012b55b](https://github.com/EKGF/owl-uml-class-diagram/commit/012b55bd8111861e29568888cad063157fc7a904)) - Jacobus Geluk, Claude Opus 5.5
