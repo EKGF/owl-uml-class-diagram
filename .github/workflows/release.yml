@@ -1,8 +1,14 @@
 name: Release
-# Manual only: a maintainer starts it after CI on main is green. It bumps the
-# patch version, tags the release, and publishes to PyPI and optionally
-# crates.io through trusted publishing.
+# Automatic: after CI on main passes for a push, release the next patch version
+# when commits since the last tag include a releasable change (feat, fix, perf,
+# refactor, revert or build). The release's own chore(release) commit is not
+# releasable, so it never starts another release. A maintainer can also start
+# a release by hand. Publishing to crates.io and PyPI uses trusted publishing.
 on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       confirm:
@@ -20,10 +26,16 @@ concurrency:
   cancel-in-progress: false
 jobs:
   ci:
-    if: inputs.confirm == 'publish' && github.ref == 'refs/heads/main'
+    # A dispatched release runs CI itself; an automatic one follows a passed run.
+    if: github.event_name == 'workflow_dispatch' && inputs.confirm == 'publish' && github.ref == 'refs/heads/main'
     uses: ./.github/workflows/ci.yml
   version:
     needs: ci
+    if: >-
+      ${{ !cancelled() && (needs.ci.result == 'success' ||
+      (github.event_name == 'workflow_run' && needs.ci.result == 'skipped' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push')) }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -32,13 +44,44 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
+          ref: main
           fetch-depth: 0
+      - id: releasable
+        name: Decide whether main has a releasable change
+        env:
+          TESTED: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: |
+          set -u -o pipefail
+          head=$(git rev-parse HEAD)
+          if [ "$head" != "$TESTED" ]; then
+            # A newer push has its own CI run, which releases it.
+            printf 'main moved past the tested commit %s; skipping\n' "$TESTED"
+            printf 'release=false\n' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if ! last=$(git describe --tags --abbrev=0 --match 'v*'); then
+            printf 'no previous release tag found\n' >&2
+            exit 1
+          fi
+          pattern='^(feat|fix|perf|refactor|revert|build)(\([^)]*\))?!?: '
+          if ! subjects=$(git log --format=%s "$last..HEAD"); then
+            printf 'reading the commits since %s failed\n' "$last" >&2
+            exit 1
+          fi
+          if printf '%s\n' "$subjects" | grep -Eq "$pattern"; then
+            printf 'release=true\n' >> "$GITHUB_OUTPUT"
+          else
+            printf 'no releasable commit since %s\n' "$last"
+            printf 'release=false\n' >> "$GITHUB_OUTPUT"
+          fi
       - name: Install the pinned toolchain and tools
+        if: steps.releasable.outputs.release == 'true'
         run: |
           rustup show active-toolchain || rustup toolchain install
           cargo install --locked cargo-edit cocogitto
       - id: bump
         name: Bump the patch version, commit and tag
+        if: steps.releasable.outputs.release == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -57,7 +100,7 @@ jobs:
           fi
           printf 'version=%s\n' "$version" >> "$GITHUB_OUTPUT"
   crates:
-    if: inputs.publish_crates
+    if: needs.version.outputs.version != '' && (github.event_name == 'workflow_run' || inputs.publish_crates)
     needs: version
     runs-on: ubuntu-latest
     environment: release
@@ -83,6 +126,7 @@ jobs:
           done
   wheels:
     needs: version
+    if: needs.version.outputs.version != ''
     strategy:
       fail-fast: true
       matrix:
@@ -119,6 +163,7 @@ jobs:
           path: dist
   sdist:
     needs: version
+    if: needs.version.outputs.version != ''
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -136,7 +181,8 @@ jobs:
     needs: [crates, wheels, sdist]
     if: >-
       ${{ !cancelled() && needs.wheels.result == 'success' && needs.sdist.result == 'success' &&
-      (needs.crates.result == 'success' || (!inputs.publish_crates && needs.crates.result == 'skipped')) }}
+      (needs.crates.result == 'success' ||
+      (github.event_name == 'workflow_dispatch' && !inputs.publish_crates && needs.crates.result == 'skipped')) }}
     runs-on: ubuntu-latest
     environment: release
     permissions:
