@@ -2,6 +2,20 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.0.3](https://github.com/EKGF/owl-uml-class-diagram/compare/4363b3dc3eda6e56f39dc7617ce944e981878960..v0.0.3) - 2026-12-09
+#### Bug Fixes
+- (**layout**) place hierarchy before association endpoints (#16) - ([7b0e924](https://github.com/EKGF/owl-uml-class-diagram/commit/7b0e924e5c358915f4b9a45e1e9271d6704ea00b)) - Jacobus Geluk
+- (**svg**) retain exact measured regions for diagram links (#15) - ([bc173ed](https://github.com/EKGF/owl-uml-class-diagram/commit/bc173edf26ccdb55242623a2cace4fbe76579550)) - Jacobus Geluk
+#### Documentation
+- (**gallery**) embed theme-aware inline SVG diagrams (#14) - ([a884ffb](https://github.com/EKGF/owl-uml-class-diagram/commit/a884ffbaa14a01fe93379c283ebc48b0ec467399)) - Jacobus Geluk
+- split the guides and expand the diagram gallery (#13) - ([4363b3d](https://github.com/EKGF/owl-uml-class-diagram/commit/4363b3dc3eda6e56f39dc7617ce944e981878960)) - Jacobus Geluk
+#### Continuous Integration
+- (**docs**) standardize grapharch repository configuration (#18) - ([6f63762](https://github.com/EKGF/owl-uml-class-diagram/commit/6f637629aac28e32103614bc59a2f28e994c40c6)) - Jacobus Geluk
+- (**docs**) refresh GraphArch documentation weekly (#17) - ([eba5cd5](https://github.com/EKGF/owl-uml-class-diagram/commit/eba5cd552105ce1db3e3ae50bd617f919931c53e)) - Jacobus Geluk
+- (**release**) release automatically after CI passes on main (#20) - ([e5fd4d8](https://github.com/EKGF/owl-uml-class-diagram/commit/e5fd4d89b1edfb62c53b18b8a7c20341d77c3fcc)) - Jacobus Geluk, Claude Opus 5.5
+
+- - -
+
 ## [v0.0.2](https://github.com/EKGF/owl-uml-class-diagram/compare/5ca33e92b481b5254e6c0d82f2b7c3099024399b..v0.0.2) - 2026-12-05
 #### Bug Fixes
 - (**release**) push the version commit and tag atomically (#12) - ([8ef4685](https://github.com/EKGF/owl-uml-class-diagram/commit/8ef46851618b1759c456e2b9f28dc8ea2bcf6113)) - Jacobus Geluk
