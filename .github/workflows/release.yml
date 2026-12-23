@@ -68,7 +68,7 @@ jobs:
             printf 'reading the commits since %s failed\n' "$last" >&2
             exit 1
           fi
-          if printf '%s\n' "$subjects" | grep -Eq "$pattern"; then
+          if grep -Eq "$pattern" <<< "$subjects"; then
             printf 'release=true\n' >> "$GITHUB_OUTPUT"
           else
             printf 'no releasable commit since %s\n' "$last"
@@ -100,7 +100,11 @@ jobs:
           fi
           printf 'version=%s\n' "$version" >> "$GITHUB_OUTPUT"
   crates:
-    if: needs.version.outputs.version != '' && (github.event_name == 'workflow_run' || inputs.publish_crates)
+    # An automatic release skips ci, and a skipped ancestor skips every job whose
+    # condition has no status function.
+    if: >-
+      ${{ !cancelled() && needs.version.result == 'success' && needs.version.outputs.version != '' &&
+      (github.event_name == 'workflow_run' || inputs.publish_crates) }}
     needs: version
     runs-on: ubuntu-latest
     environment: release
@@ -126,7 +130,7 @@ jobs:
           done
   wheels:
     needs: version
-    if: needs.version.outputs.version != ''
+    if: ${{ !cancelled() && needs.version.result == 'success' && needs.version.outputs.version != '' }}
     strategy:
       fail-fast: true
       matrix:
@@ -163,7 +167,7 @@ jobs:
           path: dist
   sdist:
     needs: version
-    if: needs.version.outputs.version != ''
+    if: ${{ !cancelled() && needs.version.result == 'success' && needs.version.outputs.version != '' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
