@@ -33,7 +33,7 @@ ex:name a owl:DatatypeProperty ; rdfs:domain ex:Core ; rdfs:range xsd:string .
 
 fn neighborhood(options: &Options) -> Result<ClassNeighborhood> {
     Ok(ClassNeighborhood::from_triples(
-        Triples::from_turtle(ONTOLOGY)?,
+        futures::executor::block_on(Triples::from_turtle(ONTOLOGY))?,
         &NamedNode::new("https://example.org/Core")?,
         options,
     )?)
@@ -140,7 +140,7 @@ fn gallery_projections_match_their_golden_documents() -> Result<()> {
                 serde_json::from_str(&std::fs::read_to_string(&path)?)?;
             let focus = expected["focus"].as_str().expect("a focus IRI");
             let projection = ClassNeighborhood::from_triples(
-                Triples::from_turtle(&input)?,
+                futures::executor::block_on(Triples::from_turtle(&input))?,
                 &NamedNode::new(focus)?,
                 &options,
             )?

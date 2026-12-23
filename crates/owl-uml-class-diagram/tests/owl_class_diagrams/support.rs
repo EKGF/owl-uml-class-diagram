@@ -19,7 +19,7 @@ pub(super) async fn diagram_with_prefixes(
 {source}
 "#
     );
-    let triples = Triples::from_turtle(&text)?;
+    let triples = Triples::from_turtle(&text).await?;
     let focus = NamedNode::new(format!("https://example.org/{focus}"))?;
     if !triples.declares_class(&focus) {
         return Ok(String::new());

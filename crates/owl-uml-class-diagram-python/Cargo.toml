@@ -15,6 +15,7 @@ crate-type = ["cdylib"]
 owl-uml-class-diagram = { path = "../owl-uml-class-diagram", version = "0.0.3" }
 owl-uml-class-diagram-plantuml = { path = "../owl-uml-class-diagram-plantuml", version = "0.0.3" }
 owl-uml-class-diagram-svg = { path = "../owl-uml-class-diagram-svg", version = "0.0.3" }
+futures.workspace = true
 oxrdf.workspace = true
 pyo3 = { version = "0.25", features = ["abi3-py39", "extension-module"] }
 serde_json.workspace = true

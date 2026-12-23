@@ -197,7 +197,7 @@ ex:state a owl:ObjectProperty; rdfs:domain ex:Core; rdfs:range ex:Entity.
 "#
         );
         let neighborhood = ClassNeighborhood::from_triples(
-            Triples::from_turtle(&source).unwrap(),
+            futures::executor::block_on(Triples::from_turtle(&source)).unwrap(),
             &NamedNode::new("https://example.org/Core").unwrap(),
             &Options::default(),
         )

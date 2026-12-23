@@ -13,9 +13,12 @@ anyhow = "1"
 flate2 = "1"
 futures = { version = "0.3", default-features = false, features = ["std", "executor"] }
 hex = "0.4"
+iri-rfc3987 = "0.3.24"
 oxigraph = { version = "0.5.4", default-features = false }
 oxrdf = "0.3.2"
-oxttl = "0.2"
+rdf-line-codec = "0.0.22"
+rdf-structural-model = "0.7.33"
+rdf-turtle-codec = "0.0.14"
 sha2 = "0.11.1"
 tar = "0.4"
 ureq = "2.12"

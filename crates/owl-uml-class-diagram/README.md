@@ -18,13 +18,13 @@ The crate has no file system or network access and builds for
 use owl_uml_class_diagram::{ClassNeighborhood, Options, Triples};
 use oxrdf::NamedNode;
 
-let triples = Triples::from_turtle(r#"
+let triples = futures::executor::block_on(Triples::from_turtle(r#"
     @prefix ex: <https://example.org/> .
     @prefix owl: <http://www.w3.org/2002/07/owl#> .
     @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
     ex:Person a owl:Class ; rdfs:subClassOf ex:Agent .
     ex:Agent a owl:Class .
-"#).unwrap();
+"#)).unwrap();
 let focus = NamedNode::new("https://example.org/Person").unwrap();
 let options = Options::default().with_prefix("ex", "https://example.org/");
 let neighborhood =

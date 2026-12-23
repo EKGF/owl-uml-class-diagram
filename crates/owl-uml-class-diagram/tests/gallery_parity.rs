@@ -58,7 +58,7 @@ fn gallery_classes_match_grapharch() -> Result<()> {
             let expected: Expected =
                 serde_json::from_str(&std::fs::read_to_string(&path)?)?;
             let neighborhood = ClassNeighborhood::from_triples(
-                Triples::from_turtle(&input)?,
+                futures::executor::block_on(Triples::from_turtle(&input))?,
                 &NamedNode::new(expected.focus.clone())?,
                 &options,
             )

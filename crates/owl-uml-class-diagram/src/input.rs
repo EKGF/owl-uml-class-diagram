@@ -3,9 +3,9 @@ use {
     crate::{
         Error,
         store::{Dataset, GraphRole, RDF_TYPE},
+        turtle::TurtleDocument,
     },
     oxrdf::{NamedNode, NamedNodeRef, NamedOrBlankNodeRef, TermRef, Triple},
-    oxttl::TurtleParser,
 };
 
 const OWL_CLASS: NamedNodeRef<'static> =
@@ -29,8 +29,10 @@ impl Triples {
     }
 
     /// Parse asserted triples from Turtle or N-Triples text.
-    pub fn from_turtle(text: &str) -> Result<Self, Error> {
-        Ok(Self::asserted(parse(text)?))
+    pub async fn from_turtle(text: &str) -> Result<Self, Error> {
+        Ok(Self::asserted(
+            TurtleDocument::new(text).triples().await?,
+        ))
     }
 
     /// Add triples a reasoner derived; drawn as inferred unless asserted.
@@ -72,11 +74,4 @@ impl Triples {
         }
         Ok(())
     }
-}
-/// Parse Turtle or N-Triples text into triples.
-pub(crate) fn parse(text: &str) -> Result<Vec<Triple>, Error> {
-    TurtleParser::new()
-        .for_slice(text.as_bytes())
-        .map(|triple| triple.map_err(Error::from))
-        .collect()
 }
