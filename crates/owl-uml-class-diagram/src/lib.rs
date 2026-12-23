@@ -33,6 +33,7 @@ mod shacl_class_view;
 mod shorthand;
 mod sources;
 mod store;
+mod turtle;
 mod union_domain;
 mod verbalization;
 

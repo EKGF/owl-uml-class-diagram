@@ -36,7 +36,8 @@ impl Fixture {
         let path = Self::dir().join("fixtures").join(format!("{name}.ttl"));
         let text = std::fs::read_to_string(&path).expect("fixture is readable");
         let neighborhood = ClassNeighborhood::from_triples(
-            Triples::from_turtle(&text).expect("fixture is Turtle"),
+            futures::executor::block_on(Triples::from_turtle(&text))
+                .expect("fixture is Turtle"),
             &NamedNode::new("https://example.org/Person").expect("an IRI"),
             &Options::default().with_prefix("ex", "https://example.org/"),
         )

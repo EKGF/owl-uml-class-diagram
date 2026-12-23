@@ -14,6 +14,7 @@ owl-uml-class-diagram = { path = "../owl-uml-class-diagram", version = "0.0.3" }
 thiserror.workspace = true
 
 [dev-dependencies]
+futures.workspace = true
 oxrdf.workspace = true
 
 [lints]

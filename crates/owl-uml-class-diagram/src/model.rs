@@ -8,6 +8,9 @@ use {
         options::FactLimit,
     },
     anyhow::{Result, ensure},
+    iri_rfc3987::Iri,
+    rdf_line_codec::{LineSyntax, RdfVersion},
+    rdf_structural_model::{Literal, Term},
     serde::{Deserialize, Serialize},
 };
 
@@ -76,6 +79,22 @@ pub struct Diagram {
     #[serde(default, skip_serializing_if = "Context::is_empty")]
     pub context: Context,
 }
+/// The identifier of a literal value endpoint: its N-Triples form.
+struct LiteralId<'a>(&'a str);
+impl LiteralId<'_> {
+    /// The literal the identifier names, if it names one.
+    fn literal(&self) -> Option<Literal> {
+        let scope = Iri::parse_owned("urn:owl-uml-class-diagram:id".to_owned());
+        let record = format!("<urn:s> <urn:p> {} .", self.0);
+        let triple = LineSyntax::new(scope.ok()?, RdfVersion::V11, 0)
+            .parse_ntriple(record.as_bytes())
+            .ok()??;
+        match triple.object() {
+            Term::Literal(literal) => Some(literal.clone()),
+            _ => None,
+        }
+    }
+}
 impl Node {
     /// A literal value endpoint, identified by its typed RDF form.
     pub(crate) fn literal(value: &oxrdf::Literal) -> Node {
@@ -97,15 +116,15 @@ impl Node {
         if self.kind != NodeKind::LiteralValue {
             return None;
         }
-        let literal = self.id.parse::<oxrdf::Literal>().ok()?;
+        let literal = LiteralId(&self.id).literal()?;
         if !matches!(
-            literal.datatype().as_str(),
+            literal.metadata().datatype().as_str(),
             "http://www.w3.org/2001/XMLSchema#nonNegativeInteger" |
                 "http://www.w3.org/2001/XMLSchema#integer"
         ) {
             return None;
         }
-        literal.value().parse().ok()
+        literal.lexical().parse().ok()
     }
 
     /// The UML metaclass this resource names, if any.

@@ -30,7 +30,7 @@ pub enum Error {
     },
     /// The input RDF text could not be parsed.
     #[error("invalid RDF input: {0}")]
-    Syntax(#[from] oxttl::TurtleSyntaxError),
+    Syntax(#[from] rdf_turtle_codec::ReadError),
     /// The triples violate a neighbourhood invariant or budget.
     #[error(transparent)]
     Neighborhood(#[from] anyhow::Error),

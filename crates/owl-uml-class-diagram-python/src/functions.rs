@@ -38,7 +38,8 @@ fn neighborhood(
         let focus = NamedNode::new(focus)
             .map_err(|e| errors::OwlUmlError::new_err(e.to_string()))?;
         ClassNeighborhood::from_triples(
-            Triples::from_turtle(&triples).map_err(errors::core)?,
+            futures::executor::block_on(Triples::from_turtle(&triples))
+                .map_err(errors::core)?,
             &focus,
             &options,
         )
