@@ -2,6 +2,14 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.0.4](https://github.com/EKGF/owl-uml-class-diagram/compare/8aeddc2cdf618bd1fc08d518c96cd19f44809913..v0.0.4) - 2026-12-23
+#### Continuous Integration
+- (**docs**) publish with the latest GraphArch release daily (#21) - ([8aeddc2](https://github.com/EKGF/owl-uml-class-diagram/commit/8aeddc2cdf618bd1fc08d518c96cd19f44809913)) - Jacobus Geluk, Claude Opus 5.5
+#### Refactoring
+- (**core**) read Turtle with rdf-turtle-codec (#22) - ([5af0742](https://github.com/EKGF/owl-uml-class-diagram/commit/5af0742b9c38c5940d2a8ff4a99d67531edc4fa2)) - Jacobus Geluk, Claude Opus 5.6
+
+- - -
+
 ## [v0.0.3](https://github.com/EKGF/owl-uml-class-diagram/compare/4363b3dc3eda6e56f39dc7617ce944e981878960..v0.0.3) - 2026-12-09
 #### Bug Fixes
 - (**layout**) place hierarchy before association endpoints (#16) - ([7b0e924](https://github.com/EKGF/owl-uml-class-diagram/commit/7b0e924e5c358915f4b9a45e1e9271d6704ea00b)) - Jacobus Geluk

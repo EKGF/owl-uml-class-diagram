@@ -10,7 +10,7 @@ keywords = ["owl", "uml", "svg", "diagram", "ontology"]
 categories = ["visualization", "rendering"]
 
 [dependencies]
-owl-uml-class-diagram = { path = "../owl-uml-class-diagram", version = "0.0.3" }
+owl-uml-class-diagram = { path = "../owl-uml-class-diagram", version = "0.0.4" }
 thiserror.workspace = true
 
 [dev-dependencies]
