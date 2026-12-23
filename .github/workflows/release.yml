@@ -3,7 +3,9 @@ name: Release
 # when commits since the last tag include a releasable change (feat, fix, perf,
 # refactor, revert or build). The release's own chore(release) commit is not
 # releasable, so it never starts another release. A maintainer can also start
-# a release by hand. Publishing to crates.io and PyPI uses trusted publishing.
+# a release by hand. Publishing to crates.io and PyPI uses trusted publishing,
+# which crates.io refuses in a run started by workflow_run. The automatic run
+# therefore only starts a dispatched run, which does the release.
 on:
   workflow_run:
     workflows: [CI]
@@ -19,29 +21,65 @@ on:
         description: Also publish the Rust crates to crates.io
         default: true
         type: boolean
+      tested_run:
+        description: A passed CI run of this commit on main, instead of running CI again
+        default: ""
+        type: string
 permissions:
   contents: read
 concurrency:
   group: release
   cancel-in-progress: false
 jobs:
+  start:
+    if: >-
+      github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Start the release of the tested commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TESTED_RUN: ${{ github.event.workflow_run.id }}
+        run: >-
+          gh workflow run release.yml --repo "$GITHUB_REPOSITORY" --ref main
+          -f confirm=publish -f publish_crates=true -f tested_run="$TESTED_RUN"
   ci:
-    # A dispatched release runs CI itself; an automatic one follows a passed run.
-    if: github.event_name == 'workflow_dispatch' && inputs.confirm == 'publish' && github.ref == 'refs/heads/main'
+    if: >-
+      github.event_name == 'workflow_dispatch' && inputs.confirm == 'publish' &&
+      github.ref == 'refs/heads/main' && inputs.tested_run == ''
     uses: ./.github/workflows/ci.yml
   version:
     needs: ci
     if: >-
       ${{ !cancelled() && (needs.ci.result == 'success' ||
-      (github.event_name == 'workflow_run' && needs.ci.result == 'skipped' &&
-      github.event.workflow_run.conclusion == 'success' &&
-      github.event.workflow_run.event == 'push')) }}
+      (github.event_name == 'workflow_dispatch' && inputs.confirm == 'publish' &&
+      github.ref == 'refs/heads/main' && inputs.tested_run != '' && needs.ci.result == 'skipped')) }}
     runs-on: ubuntu-latest
     permissions:
+      actions: read
       contents: write
     outputs:
       version: ${{ steps.bump.outputs.version }}
     steps:
+      - name: Check that CI passed for this commit
+        if: inputs.tested_run != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TESTED_RUN: ${{ inputs.tested_run }}
+        run: |
+          set -u -o pipefail
+          if ! run=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$TESTED_RUN" \
+            --jq '[.path, .event, .conclusion, .head_sha] | join(" ")'); then
+            printf 'reading CI run %s failed\n' "$TESTED_RUN" >&2
+            exit 1
+          fi
+          if [ "$run" != ".github/workflows/ci.yml push success $GITHUB_SHA" ]; then
+            printf 'run %s is not a passed CI run of %s: %s\n' "$TESTED_RUN" "$GITHUB_SHA" "$run" >&2
+            exit 1
+          fi
       - uses: actions/checkout@v5
         with:
           ref: main
@@ -49,7 +87,7 @@ jobs:
       - id: releasable
         name: Decide whether main has a releasable change
         env:
-          TESTED: ${{ github.event.workflow_run.head_sha || github.sha }}
+          TESTED: ${{ github.sha }}
         run: |
           set -u -o pipefail
           head=$(git rev-parse HEAD)
@@ -100,11 +138,11 @@ jobs:
           fi
           printf 'version=%s\n' "$version" >> "$GITHUB_OUTPUT"
   crates:
-    # An automatic release skips ci, and a skipped ancestor skips every job whose
-    # condition has no status function.
+    # A release of a tested commit skips ci, and a skipped ancestor skips every
+    # job whose condition has no status function.
     if: >-
       ${{ !cancelled() && needs.version.result == 'success' && needs.version.outputs.version != '' &&
-      (github.event_name == 'workflow_run' || inputs.publish_crates) }}
+      inputs.publish_crates }}
     needs: version
     runs-on: ubuntu-latest
     environment: release
@@ -186,7 +224,7 @@ jobs:
     if: >-
       ${{ !cancelled() && needs.wheels.result == 'success' && needs.sdist.result == 'success' &&
       (needs.crates.result == 'success' ||
-      (github.event_name == 'workflow_dispatch' && !inputs.publish_crates && needs.crates.result == 'skipped')) }}
+      (!inputs.publish_crates && needs.crates.result == 'skipped')) }}
     runs-on: ubuntu-latest
     environment: release
     permissions:
