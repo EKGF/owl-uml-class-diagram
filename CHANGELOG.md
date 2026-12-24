@@ -2,6 +2,12 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.0.6](https://github.com/EKGF/owl-uml-class-diagram/compare/bb9ad1bcd06b6a5b508a5c77e80711abfa144249..v0.0.6) - 2026-12-23
+#### Bug Fixes
+- (**release**) publish from a dispatched run (#24) - ([bb9ad1b](https://github.com/EKGF/owl-uml-class-diagram/commit/bb9ad1bcd06b6a5b508a5c77e80711abfa144249)) - Jacobus Geluk, Claude Opus 5.6
+
+- - -
+
 ## [v0.0.5](https://github.com/EKGF/owl-uml-class-diagram/compare/22e893b03ff875e1b67ff4c663ae873ae3533902..v0.0.5) - 2026-12-23
 #### Bug Fixes
 - (**release**) publish the packages after an automatic release (#23) - ([22e893b](https://github.com/EKGF/owl-uml-class-diagram/commit/22e893b03ff875e1b67ff4c663ae873ae3533902)) - Jacobus Geluk, Claude Opus 5.6
