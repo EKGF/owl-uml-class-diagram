@@ -2,6 +2,14 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.0.7](https://github.com/EKGF/owl-uml-class-diagram/compare/d091643439d167faa259c793982b5154825c097a..v0.0.7) - 2026-12-27
+#### Bug Fixes
+- (**plantuml**) unpack the Java runtime with zip 9 (#26) - ([f86d633](https://github.com/EKGF/owl-uml-class-diagram/commit/f86d633411d398ad4dd434095761e388847ca5f9)) - Jacobus Geluk
+#### Continuous Integration
+- (**deps**) keep the Rust dependencies up to date with Dependabot (#25) - ([d091643](https://github.com/EKGF/owl-uml-class-diagram/commit/d091643439d167faa259c793982b5154825c097a)) - Jacobus Geluk
+
+- - -
+
 ## [v0.0.6](https://github.com/EKGF/owl-uml-class-diagram/compare/bb9ad1bcd06b6a5b508a5c77e80711abfa144249..v0.0.6) - 2026-12-23
 #### Bug Fixes
 - (**release**) publish from a dispatched run (#24) - ([bb9ad1b](https://github.com/EKGF/owl-uml-class-diagram/commit/bb9ad1bcd06b6a5b508a5c77e80711abfa144249)) - Jacobus Geluk, Claude Opus 5.6
