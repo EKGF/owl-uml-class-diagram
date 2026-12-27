@@ -174,3 +174,83 @@ fn java_home(unpacked: &Path) -> Result<PathBuf, Error> {
     let mac = top.join("Contents").join("Home");
     Ok(if mac.is_dir() { mac } else { top.clone() })
 }
+#[cfg(test)]
+mod tests {
+    use {
+        super::{java_home, unpack},
+        crate::Error,
+        std::{
+            fs,
+            io::Write,
+            path::{Path, PathBuf},
+        },
+        zip::write::SimpleFileOptions,
+    };
+
+    /// A scratch folder that goes away with the test.
+    struct Scratch(PathBuf);
+    impl Scratch {
+        fn new(name: &str) -> Self {
+            let path = std::env::temp_dir()
+                .join(format!("owl-uml-{name}-{}", std::process::id()));
+            fs::create_dir_all(&path).expect("scratch folder");
+            Self(path)
+        }
+
+        /// Pack `files` in a zip and unpack that as a runtime.
+        fn unpack_zip(&self, files: &[(&str, &str)]) -> Result<(), Error> {
+            let archive = self.0.join("runtime.zip");
+            let mut zip = zip::ZipWriter::new(
+                fs::File::create(&archive).expect("archive"),
+            );
+            for (name, text) in files {
+                zip.start_file(*name, SimpleFileOptions::default())
+                    .expect("entry");
+                zip.write_all(text.as_bytes()).expect("content");
+            }
+            zip.finish().expect("archive");
+            unpack(
+                &archive,
+                &self.0.join("runtime.partial"),
+                &self.runtime(),
+            )
+        }
+
+        fn runtime(&self) -> PathBuf { self.0.join("runtime") }
+    }
+    impl Drop for Scratch {
+        fn drop(&mut self) {
+            // Test scratch space; a leftover directory is harmless.
+            let _ = fs::remove_dir_all(&self.0);
+        }
+    }
+
+    #[test]
+    fn a_zip_becomes_a_java_home() -> Result<(), Error> {
+        let scratch = Scratch::new("zip");
+        let release = "JAVA_VERSION=21\n".repeat(200);
+        scratch.unpack_zip(&[
+            ("jre/release", &release),
+            ("jre/bin/java.exe", "java"),
+        ])?;
+        let home = java_home(&scratch.runtime())?;
+        assert_eq!(home, scratch.runtime().join("jre"));
+        let read = |path: &Path| fs::read_to_string(path).expect("file");
+        assert_eq!(read(&home.join("release")), release);
+        assert_eq!(read(&home.join("bin").join("java.exe")), "java");
+        Ok(())
+    }
+
+    #[test]
+    fn a_zip_cannot_write_outside_its_folder() {
+        let scratch = Scratch::new("zip-outside");
+        let result = scratch
+            .unpack_zip(&[("jre/release", "21"), ("../outside", "text")]);
+        assert!(
+            matches!(result, Err(Error::Archive(_))),
+            "{result:?}"
+        );
+        assert!(!scratch.0.join("outside").exists());
+        assert!(!scratch.runtime().exists());
+    }
+}
