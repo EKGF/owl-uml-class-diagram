@@ -1071,9 +1071,9 @@ dependencies = [
 
 [[package]]
 name = "rdf-turtle-codec"
-version = "0.0.14"
+version = "0.0.15"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d7753a51851fdbdf6bdc03479d93654bf5eebf7fa471dc45e611787ff00e4672"
+checksum = "c88dd7434d247480e0b38b36e30abb1548e880ed71fa4a0dd1c7c7677be2ead6"
 dependencies = [
  "borrow-or-share",
  "iri-namespace",
@@ -1477,7 +1477,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.3.4",
+ "getrandom 0.4.4",
  "once_cell",
  "rustix",
  "windows-sys 0.61.2",
