@@ -25,7 +25,7 @@ fn neighborhood(
     fact_limit: Option<usize>,
     prefixes: BTreeMap<String, String>,
 ) -> PyResult<String> {
-    py.allow_threads(|| {
+    py.detach(|| {
         let mut options = Options::default().with_language(language);
         if let Some(limit) = fact_limit {
             options = options.with_fact_limit(
@@ -87,7 +87,7 @@ fn render_plantuml_svg(
     source: String,
     cache: PathBuf,
 ) -> PyResult<String> {
-    py.allow_threads(|| {
+    py.detach(|| {
         let renderer = PlantUmlRenderer::provision(
             &cache,
             &JreSource::default(),

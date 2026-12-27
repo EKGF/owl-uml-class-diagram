@@ -17,7 +17,7 @@ owl-uml-class-diagram-plantuml = { path = "../owl-uml-class-diagram-plantuml", v
 owl-uml-class-diagram-svg = { path = "../owl-uml-class-diagram-svg", version = "0.0.6" }
 futures.workspace = true
 oxrdf.workspace = true
-pyo3 = { version = "0.25", features = ["abi3-py39", "extension-module"] }
+pyo3 = { version = "0.30", features = ["abi3-py39", "extension-module"] }
 serde_json.workspace = true
 
 [lints]
