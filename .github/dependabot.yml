@@ -1,0 +1,53 @@
+version: 2
+updates:
+  - package-ecosystem: cargo
+    directory: /
+    # Works around dependabot-core#17352, as in EKGF/grapharch: grouped updates
+    # of a workspace fail with "No Cargo.toml!". GitHub drops patterns that
+    # contain "..", so ".?" stands in for it.
+    exclude-paths:
+      - ".?/Cargo.toml"
+    schedule:
+      interval: cron
+      cronjob: "2 16 * * *"
+      timezone: Etc/UTC
+    # Our own crates do not wait the three days that others do.
+    cooldown:
+      default-days: 3
+      exclude:
+        - async-fs-io
+        - 'iri-*'
+        - memory-budget
+        - 'owl-*'
+        - 'rdf-*'
+        - rhusky
+        - sort-governor
+    allow:
+      - dependency-type: all
+    groups:
+      compatible:
+        update-types: [minor, patch]
+        patterns: ['*']
+      security:
+        applies-to: security-updates
+        patterns: ['*']
+    commit-message:
+      prefix: build
+      include: scope
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: cron
+      cronjob: "2 16 * * *"
+      timezone: Etc/UTC
+    groups:
+      compatible-updates:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: [minor, patch]
+      security-updates:
+        applies-to: security-updates
+        patterns: ["*"]
+    commit-message:
+      prefix: ci
+      include: scope
