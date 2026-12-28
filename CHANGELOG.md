@@ -2,6 +2,19 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.0.8](https://github.com/EKGF/owl-uml-class-diagram/compare/401330a9d816e785ba395eae9708a3cd54df4642..v0.0.8) - 2026-12-28
+#### Build system
+- (**deps**) bump the compatible group across 1 directory with 41 updates (#36) - ([287ce58](https://github.com/EKGF/owl-uml-class-diagram/commit/287ce584ffe224376cd7825d203e1cb740cd21bb)) - dependabot[bot], dependabot[bot]
+- (**deps**) bump rdf-line-codec from 0.0.22 to 0.0.23 (#33) - ([c7c9853](https://github.com/EKGF/owl-uml-class-diagram/commit/c7c9853a4b6bcb7d7d23ddbecf64e3d587552bcc)) - dependabot[bot], dependabot[bot]
+- (**deps**) bump rdf-turtle-codec from 0.0.14 to 0.0.15 (#32) - ([515287b](https://github.com/EKGF/owl-uml-class-diagram/commit/515287b9a21f203d7914cc6c16e84ea8447feee0)) - dependabot[bot], dependabot[bot]
+#### Continuous Integration
+- (**deps**) bump actions/checkout from 5 to 7 (#30) - ([895abf0](https://github.com/EKGF/owl-uml-class-diagram/commit/895abf026ed82b618423bd02145f2cd24bac10da)) - dependabot[bot], dependabot[bot]
+- (**deps**) bump actions/upload-artifact from 4 to 7 (#29) - ([c59a461](https://github.com/EKGF/owl-uml-class-diagram/commit/c59a461edb2a66f2b34ce5509c658c09049cbdbd)) - dependabot[bot], dependabot[bot]
+- (**deps**) bump actions/download-artifact from 4 to 8 (#28) - ([3a2163f](https://github.com/EKGF/owl-uml-class-diagram/commit/3a2163f6a7c6166cb6538d158dc2308fbc5d8e8d)) - dependabot[bot], dependabot[bot]
+- (**deps**) bump actions/setup-python from 6 to 7 (#27) - ([401330a](https://github.com/EKGF/owl-uml-class-diagram/commit/401330a9d816e785ba395eae9708a3cd54df4642)) - dependabot[bot], dependabot[bot]
+
+- - -
+
 ## [v0.0.7](https://github.com/EKGF/owl-uml-class-diagram/compare/d091643439d167faa259c793982b5154825c097a..v0.0.7) - 2026-12-27
 #### Bug Fixes
 - (**plantuml**) unpack the Java runtime with zip 9 (#26) - ([f86d633](https://github.com/EKGF/owl-uml-class-diagram/commit/f86d633411d398ad4dd434095761e388847ca5f9)) - Jacobus Geluk
