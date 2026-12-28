@@ -31,6 +31,12 @@ updates:
       - dependency-name: getrandom
         versions: ['>=0.4']
     groups:
+      # Dependabot leaves 0.0.x out of `compatible`. On their own our codecs
+      # stop at the last version that fits the other crates in the lock file,
+      # so they move together with the crates that they build on.
+      codecs:
+        applies-to: version-updates
+        patterns: ['iri-*', memory-budget, 'owl-*', 'rdf-*']
       compatible:
         update-types: [minor, patch]
         patterns: ['*']

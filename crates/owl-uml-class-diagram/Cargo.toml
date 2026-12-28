@@ -36,3 +36,5 @@ workspace = true
 # oxrdf draws random blank-node identifiers; browsers supply the entropy.
 [target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dependencies]
 getrandom = { version = "0.3", features = ["wasm_js"] }
+# oxigraph takes 0.3 or 0.4 of the same crate; this serves whichever it gets.
+oxigraph = { workspace = true, features = ["js"] }
