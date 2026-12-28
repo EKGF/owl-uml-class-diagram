@@ -145,6 +145,23 @@ mod tests {
         assert_ne!(first[0].subject, second[0].subject);
     }
 
+    /// Some editors write one at the start of a file.
+    #[tokio::test]
+    async fn a_byte_order_mark_is_no_part_of_the_text() {
+        let text = "<urn:s> <urn:p> <urn:o> .";
+        let marked = format!("\u{FEFF}{text}");
+        assert_eq!(triples(&marked).await, triples(text).await);
+    }
+
+    #[tokio::test]
+    async fn a_name_may_follow_a_blank_node_label_directly() {
+        let prefix = "@prefix : <urn:> .";
+        assert_eq!(
+            triples(&format!("{prefix} _:s:p :o .")).await,
+            triples(&format!("{prefix} _:s :p :o .")).await
+        );
+    }
+
     #[tokio::test]
     async fn rejects_relative_iris_without_a_base() {
         assert!(
