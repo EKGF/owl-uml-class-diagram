@@ -24,6 +24,12 @@ updates:
         - sort-governor
     allow:
       - dependency-type: all
+    # This entry only turns on the browser support of the getrandom that oxrdf
+    # uses, so it has to stay on the same version line. Remove this when oxrdf
+    # uses 0.4.
+    ignore:
+      - dependency-name: getrandom
+        versions: ['>=0.4']
     groups:
       compatible:
         update-types: [minor, patch]
