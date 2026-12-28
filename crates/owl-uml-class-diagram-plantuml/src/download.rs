@@ -114,7 +114,7 @@ fn write(url: &str, pending: &Path, limit: u64) -> Result<(), Error> {
             message: error.to_string(),
         }
     })?;
-    let mut reader = response.into_reader().take(limit + 1);
+    let mut reader = response.into_body().into_reader().take(limit + 1);
     let mut output = fs::File::create(pending).map_err(Error::io(format!(
         "cannot create {}",
         pending.display()
