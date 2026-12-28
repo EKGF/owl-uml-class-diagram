@@ -80,7 +80,7 @@ jobs:
             printf 'run %s is not a passed CI run of %s: %s\n' "$TESTED_RUN" "$GITHUB_SHA" "$run" >&2
             exit 1
           fi
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           ref: main
           fetch-depth: 0
@@ -149,7 +149,7 @@ jobs:
     permissions:
       id-token: write
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           ref: v${{ needs.version.outputs.version }}
       - name: Install the pinned toolchain
@@ -187,7 +187,7 @@ jobs:
             target: x64
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           ref: v${{ needs.version.outputs.version }}
       - name: Install the pinned toolchain
@@ -208,7 +208,7 @@ jobs:
     if: ${{ !cancelled() && needs.version.result == 'success' && needs.version.outputs.version != '' }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           ref: v${{ needs.version.outputs.version }}
       - uses: PyO3/maturin-action@v1
