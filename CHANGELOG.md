@@ -2,6 +2,14 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.0.9](https://github.com/EKGF/owl-uml-class-diagram/compare/d1d20ddeb956c31e400746839eb606d6edd88fed..v0.0.9) - 2026-12-28
+#### Bug Fixes
+- (**turtle**) read documents with the newest codecs (#43) - ([4a1e5b3](https://github.com/EKGF/owl-uml-class-diagram/commit/4a1e5b397bd75d1738956d5ca68957390193fbff)) - Jacobus Geluk
+#### Continuous Integration
+- (**deps**) keep getrandom on the version that oxrdf uses (#38) - ([d1d20dd](https://github.com/EKGF/owl-uml-class-diagram/commit/d1d20ddeb956c31e400746839eb606d6edd88fed)) - Jacobus Geluk
+
+- - -
+
 ## [v0.0.8](https://github.com/EKGF/owl-uml-class-diagram/compare/401330a9d816e785ba395eae9708a3cd54df4642..v0.0.8) - 2026-12-28
 #### Build system
 - (**deps**) bump the compatible group across 1 directory with 41 updates (#36) - ([287ce58](https://github.com/EKGF/owl-uml-class-diagram/commit/287ce584ffe224376cd7825d203e1cb740cd21bb)) - dependabot[bot], dependabot[bot]
