@@ -2,6 +2,15 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.0.12](https://github.com/EKGF/owl-uml-class-diagram/compare/c80d2ef90d262abdc3ccea5b2f69cf2333d9bc73..v0.0.12) - 2026-12-29
+#### Bug Fixes
+- (**plantuml**) give up on a connection after 30 seconds (#52) - ([c80d2ef](https://github.com/EKGF/owl-uml-class-diagram/commit/c80d2ef90d262abdc3ccea5b2f69cf2333d9bc73)) - Jacobus Geluk, Claude Opus 5.6
+- (**turtle**) keep the nodes without a name of two documents apart with the newest codecs (#53) - ([eaa2e73](https://github.com/EKGF/owl-uml-class-diagram/commit/eaa2e7306fcfb3b4a2d4784d9e1c7c9488e13cf4)) - Jacobus Geluk, Claude Opus 5.6
+#### Build system
+- (**deps**) bump windows-sys from 0.52.0 to 0.61.2 (#51) - ([83e8b69](https://github.com/EKGF/owl-uml-class-diagram/commit/83e8b6987925d2aba19e19ff62cc8e5f8e869cc4)) - dependabot[bot], dependabot[bot]
+
+- - -
+
 ## [v0.0.11](https://github.com/EKGF/owl-uml-class-diagram/compare/5a21b7653bde6b085f29a7bf4d73927bc67cf66c..v0.0.11) - 2026-12-29
 #### Documentation
 - (**grapharch**) state the title and group of this repository (#48) - ([5a21b76](https://github.com/EKGF/owl-uml-class-diagram/commit/5a21b7653bde6b085f29a7bf4d73927bc67cf66c)) - Jacobus Geluk, Claude Opus 5.6, Claude Opus 5.6, Claude Opus 5.6
