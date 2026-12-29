@@ -1,5 +1,9 @@
+@prefix dct: <http://purl.org/dc/terms/> .
 @prefix artgov: <https://ekgf.org/ontology/artifact-governance#> .
 
 # Family "Tools", described in https://github.com/EKGF/.github/blob/main/.grapharch/families.ttl
 <https://github.com/EKGF/owl-uml-class-diagram> a artgov:Repository ;
-    artgov:inFamily <urn:uuid:0d353cbb-242f-4215-ac19-ed1d2cc95ac6> .
+    dct:title "OWL UML class diagrams" ;
+    artgov:inFamily <urn:uuid:0d353cbb-242f-4215-ac19-ed1d2cc95ac6> ;
+    # Below the main tools, in the group "Supporting tools".
+    artgov:inModule <urn:uuid:b922d90d-8f7e-423e-82c8-0007eb90439e> .
