@@ -1,6 +1,6 @@
 //! Bounded, checksum-verified downloads into a cache directory.
 use {
-    crate::Error,
+    crate::{Error, client::Client},
     sha2::{Digest, Sha256},
     std::{
         fs,
@@ -108,13 +108,8 @@ pub(crate) fn fetch(
     result
 }
 fn write(url: &str, pending: &Path, limit: u64) -> Result<(), Error> {
-    let response = ureq::get(url).call().map_err(|error| {
-        Error::Download {
-            url:     url.to_owned(),
-            message: error.to_string(),
-        }
-    })?;
-    let mut reader = response.into_body().into_reader().take(limit + 1);
+    let body = Client::new().get(url)?;
+    let mut reader = body.into_reader().take(limit + 1);
     let mut output = fs::File::create(pending).map_err(Error::io(format!(
         "cannot create {}",
         pending.display()
@@ -122,12 +117,9 @@ fn write(url: &str, pending: &Path, limit: u64) -> Result<(), Error> {
     let mut buffer = [0_u8; 64 * 1024];
     let mut total = 0_u64;
     loop {
-        let count = reader.read(&mut buffer).map_err(|error| {
-            Error::Download {
-                url:     url.to_owned(),
-                message: error.to_string(),
-            }
-        })?;
+        let count = reader
+            .read(&mut buffer)
+            .map_err(|error| Client::refused(url, error))?;
         if count == 0 {
             break;
         }

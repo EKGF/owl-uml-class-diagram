@@ -3,6 +3,7 @@ use {
     crate::{
         Error,
         JavaRuntime,
+        client::Client,
         download::{Sha256Digest, fetch},
     },
     serde::Deserialize,
@@ -62,14 +63,12 @@ impl JreSource {
                      vendor=eclipse",
                     api.trim_end_matches('/')
                 );
-                let text = ureq::get(&url)
-                    .call()
-                    .map_err(|e| download(&url, e))?
-                    .into_body()
+                let text = Client::new()
+                    .get(&url)?
                     .read_to_string()
-                    .map_err(|e| download(&url, e))?;
+                    .map_err(|e| Client::refused(&url, e))?;
                 let assets: Vec<Asset> = serde_json::from_str(&text)
-                    .map_err(|e| download(&url, e))?;
+                    .map_err(|e| Client::refused(&url, e))?;
                 let package = assets
                     .into_iter()
                     .next()
@@ -102,12 +101,6 @@ impl JavaRuntime {
             unpack(&archive, &root.join("runtime.partial"), &unpacked)?;
         }
         Self::from_home(java_home(&unpacked)?)
-    }
-}
-fn download(url: &str, error: impl std::fmt::Display) -> Error {
-    Error::Download {
-        url:     url.to_owned(),
-        message: error.to_string(),
     }
 }
 fn platform() -> Result<(&'static str, &'static str), Error> {
