@@ -65,7 +65,8 @@ impl JreSource {
                 let text = ureq::get(&url)
                     .call()
                     .map_err(|e| download(&url, e))?
-                    .into_string()
+                    .into_body()
+                    .read_to_string()
                     .map_err(|e| download(&url, e))?;
                 let assets: Vec<Asset> = serde_json::from_str(&text)
                     .map_err(|e| download(&url, e))?;
