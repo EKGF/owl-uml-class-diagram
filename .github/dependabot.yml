@@ -30,6 +30,13 @@ updates:
     ignore:
       - dependency-name: getrandom
         versions: ['>=0.4']
+      # oxsdatatypes 0.2.5 does not compile with wasm-bindgen 0.2.131 (error
+      # E0283), and js-sys 0.3.108 needs exactly that version. The repair is in
+      # oxigraph#2179. Remove these when oxsdatatypes after 0.2.5 is out.
+      - dependency-name: 'wasm-bindgen*'
+        versions: ['>=0.2.131']
+      - dependency-name: js-sys
+        versions: ['>=0.3.108']
     groups:
       # Dependabot leaves 0.0.x out of `compatible`. On their own our codecs
       # stop at the last version that fits the other crates in the lock file,
