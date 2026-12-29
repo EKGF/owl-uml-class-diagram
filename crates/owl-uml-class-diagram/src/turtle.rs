@@ -16,9 +16,6 @@ use {
 
 /// The scope of the blank nodes the codec reads; they are renamed below.
 const SCOPE: &str = "urn:owl-uml-class-diagram:document";
-/// How the codec labels `[]` and collection nodes. No `_:label` can start
-/// with it.
-const ANONYMOUS: &str = "[]";
 
 /// One document held in memory.
 pub(crate) struct TurtleDocument<'a> {
@@ -91,8 +88,9 @@ impl Terms {
     /// The codec validated the IRI.
     fn iri(iri: &str) -> NamedNode { NamedNode::new_unchecked(iri) }
 
+    /// The codec numbers `[]` and collection nodes from zero in every document.
     fn blank(&mut self, label: &str) -> BlankNode {
-        if label.starts_with(ANONYMOUS) {
+        if model::BlankNodeLabel::origin(label).is_anonymous() {
             self.anonymous.entry(label.to_owned()).or_default().clone()
         } else {
             BlankNode::new_unchecked(label)
@@ -143,6 +141,19 @@ mod tests {
         assert_eq!(first[0].subject, first[1].subject);
         assert_ne!(first[0].object, first[1].object);
         assert_ne!(first[0].subject, second[0].subject);
+    }
+
+    /// The codec labels its own nodes `_-0`, `_-1` and so on.
+    #[tokio::test]
+    async fn a_label_like_those_of_the_codec_is_still_the_documents_own() {
+        let text = "_:_-0 <urn:p> [] .";
+        let (first, second) = (triples(text).await, triples(text).await);
+        assert_eq!(first[0].subject, second[0].subject);
+        assert_ne!(first[0].object, second[0].object);
+        assert_ne!(
+            first[0].subject.to_string(),
+            first[0].object.to_string()
+        );
     }
 
     /// Some editors write one at the start of a file.
