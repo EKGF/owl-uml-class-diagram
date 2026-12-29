@@ -2,6 +2,14 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.0.11](https://github.com/EKGF/owl-uml-class-diagram/compare/5a21b7653bde6b085f29a7bf4d73927bc67cf66c..v0.0.11) - 2026-12-29
+#### Documentation
+- (**grapharch**) state the title and group of this repository (#48) - ([5a21b76](https://github.com/EKGF/owl-uml-class-diagram/commit/5a21b7653bde6b085f29a7bf4d73927bc67cf66c)) - Jacobus Geluk, Claude Opus 5.6, Claude Opus 5.6, Claude Opus 5.6
+#### Build system
+- (**deps**) take the compatible updates without wasm-bindgen 0.2.131 (#49) - ([5018938](https://github.com/EKGF/owl-uml-class-diagram/commit/501893805253191a8fe8e119fe43ca2ee443727e)) - Jacobus Geluk, Claude Opus 5.6
+
+- - -
+
 ## [v0.0.10](https://github.com/EKGF/owl-uml-class-diagram/compare/07e0ed65779f1cdeb2809c3fb87e358fe94eb7c9..v0.0.10) - 2026-12-29
 #### Documentation
 - (**grapharch**) state the family of this repository (#46) - ([07e0ed6](https://github.com/EKGF/owl-uml-class-diagram/commit/07e0ed65779f1cdeb2809c3fb87e358fe94eb7c9)) - Jacobus Geluk, Claude Opus 5.6
