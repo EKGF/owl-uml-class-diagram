@@ -2,6 +2,17 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.0.10](https://github.com/EKGF/owl-uml-class-diagram/compare/07e0ed65779f1cdeb2809c3fb87e358fe94eb7c9..v0.0.10) - 2026-12-29
+#### Documentation
+- (**grapharch**) state the family of this repository (#46) - ([07e0ed6](https://github.com/EKGF/owl-uml-class-diagram/commit/07e0ed65779f1cdeb2809c3fb87e358fe94eb7c9)) - Jacobus Geluk, Claude Opus 5.6
+#### Build system
+- (**deps**) bump ureq from 2.12.1 to 3.6.0 (#35) - ([a935158](https://github.com/EKGF/owl-uml-class-diagram/commit/a9351580c7dd46e9cf9df89c4addffa2503d65c7)) - dependabot[bot], dependabot[bot], Jacobus Geluk
+- (**deps**) bump rand from 0.9.5 to 0.10.5 (#41) - ([b880c0c](https://github.com/EKGF/owl-uml-class-diagram/commit/b880c0cf9b40b320aab5a40fa36ec22ccc3e9257)) - dependabot[bot], dependabot[bot]
+- (**deps**) bump windows-sys from 0.61.2 to 0.101.0 (#42) - ([d8b0b01](https://github.com/EKGF/owl-uml-class-diagram/commit/d8b0b0180491dce24385ad15836f01bb89ca4011)) - dependabot[bot], dependabot[bot]
+- (**deps**) bump the codecs group with 3 updates (#45) - ([e7412c2](https://github.com/EKGF/owl-uml-class-diagram/commit/e7412c206ca3bb3daaff3aa52fe9aae4a15c0257)) - dependabot[bot], dependabot[bot]
+
+- - -
+
 ## [v0.0.9](https://github.com/EKGF/owl-uml-class-diagram/compare/d1d20ddeb956c31e400746839eb606d6edd88fed..v0.0.9) - 2026-12-28
 #### Bug Fixes
 - (**turtle**) read documents with the newest codecs (#43) - ([4a1e5b3](https://github.com/EKGF/owl-uml-class-diagram/commit/4a1e5b397bd75d1738956d5ca68957390193fbff)) - Jacobus Geluk
