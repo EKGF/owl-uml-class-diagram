@@ -2,6 +2,12 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.0.13](https://github.com/EKGF/owl-uml-class-diagram/compare/d6d6d59ea066231debd3a48089d9b2ed71c11446..v0.0.13) - 2026-12-30
+#### Build system
+- (**deps**) bump rdf-line-codec (#54) - ([d6d6d59](https://github.com/EKGF/owl-uml-class-diagram/commit/d6d6d59ea066231debd3a48089d9b2ed71c11446)) - dependabot[bot], dependabot[bot]
+
+- - -
+
 ## [v0.0.12](https://github.com/EKGF/owl-uml-class-diagram/compare/c80d2ef90d262abdc3ccea5b2f69cf2333d9bc73..v0.0.12) - 2026-12-29
 #### Bug Fixes
 - (**plantuml**) give up on a connection after 30 seconds (#52) - ([c80d2ef](https://github.com/EKGF/owl-uml-class-diagram/commit/c80d2ef90d262abdc3ccea5b2f69cf2333d9bc73)) - Jacobus Geluk, Claude Opus 5.6
