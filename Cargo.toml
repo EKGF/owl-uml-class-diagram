@@ -16,7 +16,7 @@ hex = "0.4"
 iri-rfc3987 = "0.3.24"
 oxigraph = { version = "0.5.4", default-features = false }
 oxrdf = "0.3.2"
-rdf-line-codec = "0.0.41"
+rdf-line-codec = "0.0.42"
 rdf-structural-model = "0.7.33"
 rdf-turtle-codec = "0.0.66"
 sha2 = "0.11.1"
