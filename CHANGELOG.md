@@ -2,6 +2,12 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.0.15](https://github.com/EKGF/owl-uml-class-diagram/compare/0abe47f31318c9d80bec885283c29b08a6a32c6a..v0.0.15) - 2026-12-31
+#### Build system
+- (**deps**) bump the codecs group across 1 directory with 3 updates (#55) - ([0abe47f](https://github.com/EKGF/owl-uml-class-diagram/commit/0abe47f31318c9d80bec885283c29b08a6a32c6a)) - dependabot[bot], dependabot[bot]
+
+- - -
+
 ## [v0.0.14](https://github.com/EKGF/owl-uml-class-diagram/compare/3c4fd01865042314daa051d4e7407c6c4657a47a..v0.0.14) - 2026-12-31
 #### Bug Fixes
 - (**build**) enable getrandom 0.4 wasm_js for wasm32 builds (#57) - ([3c4fd01](https://github.com/EKGF/owl-uml-class-diagram/commit/3c4fd01865042314daa051d4e7407c6c4657a47a)) - Jacobus Geluk
