@@ -2,6 +2,13 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.0.16](https://github.com/EKGF/owl-uml-class-diagram/compare/1b03ef99d4bed9f351e39c158afd2b6cb1bac0d6..v0.0.16) - 2027-01-01
+#### Build system
+- (**deps**) bump the compatible group across 1 directory with 6 updates (#58) - ([08dffd0](https://github.com/EKGF/owl-uml-class-diagram/commit/08dffd05b98e46319bb7323510c210404de729cb)) - dependabot[bot], dependabot[bot]
+- (**deps**) bump the codecs group with 2 updates (#59) - ([1b03ef9](https://github.com/EKGF/owl-uml-class-diagram/commit/1b03ef99d4bed9f351e39c158afd2b6cb1bac0d6)) - dependabot[bot], dependabot[bot]
+
+- - -
+
 ## [v0.0.15](https://github.com/EKGF/owl-uml-class-diagram/compare/0abe47f31318c9d80bec885283c29b08a6a32c6a..v0.0.15) - 2026-12-31
 #### Build system
 - (**deps**) bump the codecs group across 1 directory with 3 updates (#55) - ([0abe47f](https://github.com/EKGF/owl-uml-class-diagram/commit/0abe47f31318c9d80bec885283c29b08a6a32c6a)) - dependabot[bot], dependabot[bot]
